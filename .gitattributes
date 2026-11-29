@@ -12,3 +12,4 @@ scripts/v3/snapshots.py text eol=lf
 scripts/v3/symbols.py text eol=lf
 scripts/v3/temporal.py text eol=lf
 backend/src/neural_cartographer/graph/relations.py text eol=lf
+*.patch text eol=lf
