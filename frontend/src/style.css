@@ -1681,3 +1681,86 @@ pre {
     font-size: 10px;
   }
 }
+
+.v3-panel {
+  margin-block: 1rem;
+  min-width: 0;
+}
+.v3-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+}
+.v3-fields label {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+}
+.v3-fields select, .v3-fields textarea {
+  width: 100%;
+  max-width: 100%;
+}
+.v3-fields textarea {
+  resize: vertical;
+}
+.v3-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.v3-panel h4 {
+  margin: 1rem 0 .5rem;
+}
+.v3-table {
+  max-width: 100%;
+  overflow: auto;
+  margin-block: .75rem;
+}
+.v3-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.v3-table th, .v3-table td {
+  padding: .5rem .65rem;
+  border-bottom: 1px solid rgba(166, 192, 206, .2);
+  vertical-align: top;
+}
+.v3-table button, .v3-panel li {
+  overflow-wrap: anywhere;
+}
+.v3-model-details {
+  margin-block: .8rem;
+}
+.v3-twin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 1rem;
+}
+.v3-twin-grid > div {
+  min-width: 0;
+}
+.v3-twin-grid .city-canvas {
+  height: 330px;
+}
+.v3-panel pre {
+  overflow: auto;
+}
+.v3-projection {
+  display: block;
+  width: min(100%, 600px);
+  background: rgba(15, 28, 43, .55);
+  border: 1px solid rgba(166, 192, 206, .2);
+}
+.v3-projection circle {
+  cursor: pointer;
+}
+.v3-propagation-flow {
+  height: clamp(240px, 43vh, 430px);
+  margin-block: .8rem;
+  border: 1px solid rgba(166, 192, 206, .2);
+}

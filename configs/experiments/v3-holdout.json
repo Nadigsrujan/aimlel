@@ -1,0 +1,18 @@
+{
+  "protocol": "v3-fresh-project-holdout-v1",
+  "scope": "Bounded evaluation of partial-change file and symbol prediction on repositories absent from the V1, V2 and V3 development splits",
+  "seed": 31,
+  "recent_eligible_commits_per_repository": 300,
+  "queries_per_repository": 10,
+  "bootstrap_draws": 4000,
+  "file_repositories": {
+    "python-attrs/attrs": {"tag": "25.3.0", "revision": "3dca08ce5bbe673d7df25f44f3dda92505d1043d"},
+    "python-babel/babel": {"tag": "v2.17.0", "revision": "b50a1d2186c20f3359f7e10853d2b2225a46ed40"},
+    "pypa/packaging": {"tag": "25.0", "revision": "f58537628042c7f29780b9d33f31597e7fc9d664"},
+    "PyCQA/isort": {"tag": "6.0.1", "revision": "c8ab4a5b21bac924d106e3103dd7c979fdd0f9bc"}
+  },
+  "sampling": "Among the 300 most recent non-merge ancestors with two to fifty semantically changed Python files and at least two modified files, sort commits by SHA-256(seed, NUL, repo, NUL, commit). Pick the first readable substantive seed ordered by SHA-256(commit, NUL, path). Use the first ten usable commits. Other changed files remain hidden until the parent feature matrices are computed.",
+  "primary": "Repository-macro Recall@5 difference between the frozen V3 file model and frozen V2 LambdaMART, with a paired within-repository percentile bootstrap interval",
+  "secondary": "File NDCG@10, co-change, V3 change-input ablation and per-repository scores. Symbol Recall@5 and Recall@10 against static propagation with candidate retrieval coverage and handling time. Symbol recall denominator includes all identified exact parent edits, including missed candidates.",
+  "limitations": "Small, recent-commit sample with bounded Python parsing. Co-edits are historical proxies for impact; no tests from these projects are executed. Symbol metrics omit queries with zero exact observed symbols and report their counts. Pure issue localization and test-failure prediction are outside this evaluation."
+}

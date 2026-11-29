@@ -1,0 +1,1786 @@
+{
+  "file": {
+    "macro": {
+      "change-ltr-v3": {
+        "ndcg_at_10": 0.4856156034555859,
+        "recall_at_5": 0.5009523809523809
+      },
+      "change-ltr-v3-mask-change": {
+        "ndcg_at_10": 0.5002737371726219,
+        "recall_at_5": 0.5009523809523809
+      },
+      "cochange-v1": {
+        "ndcg_at_10": 0.4537905829981706,
+        "recall_at_5": 0.5247619047619048
+      },
+      "xgboost-ltr-v2": {
+        "ndcg_at_10": 0.6064083485920386,
+        "recall_at_5": 0.583452380952381
+      }
+    },
+    "per_repository": {
+      "PyCQA/isort": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.4912960098871179,
+          "recall_at_5": 0.51
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.48092621644469824,
+          "recall_at_5": 0.51
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.2824948701464838,
+          "recall_at_5": 0.24
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.5485788001851436,
+          "recall_at_5": 0.48
+        }
+      },
+      "pypa/packaging": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6865139041076319,
+          "recall_at_5": 0.6238095238095238
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.7535239283168842,
+          "recall_at_5": 0.6238095238095238
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.6425812651283584,
+          "recall_at_5": 0.719047619047619
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.7744113001521749,
+          "recall_at_5": 0.8738095238095238
+        }
+      },
+      "python-attrs/attrs": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.42196152660401964,
+          "recall_at_5": 0.4
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.4230571260011412,
+          "recall_at_5": 0.4
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.37720030372553764,
+          "recall_at_5": 0.45
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.4296456163306774,
+          "recall_at_5": 0.3
+        }
+      },
+      "python-babel/babel": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.34269097322357417,
+          "recall_at_5": 0.47
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.34358767792776396,
+          "recall_at_5": 0.47
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.5128858929923026,
+          "recall_at_5": 0.69
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.6729976777001586,
+          "recall_at_5": 0.68
+        }
+      }
+    }
+  },
+  "file_paired_recall_at_5": {
+    "ci_95": [
+      -0.195,
+      0.024999999999999998
+    ],
+    "difference": -0.08249999999999999,
+    "kind": "paired within-repository bootstrap, projects fixed"
+  },
+  "freeze_sha256": "a93d248462634dafcc816705e962a301288565d41a72fb9799e262bc7695b492",
+  "mean_query_seconds": 6.2787428625044415,
+  "protocol": {
+    "bootstrap_draws": 4000,
+    "file_repositories": {
+      "PyCQA/isort": {
+        "revision": "c8ab4a5b21bac924d106e3103dd7c979fdd0f9bc",
+        "tag": "6.0.1"
+      },
+      "pypa/packaging": {
+        "revision": "f58537628042c7f29780b9d33f31597e7fc9d664",
+        "tag": "25.0"
+      },
+      "python-attrs/attrs": {
+        "revision": "3dca08ce5bbe673d7df25f44f3dda92505d1043d",
+        "tag": "25.3.0"
+      },
+      "python-babel/babel": {
+        "revision": "b50a1d2186c20f3359f7e10853d2b2225a46ed40",
+        "tag": "v2.17.0"
+      }
+    },
+    "limitations": "Small, recent-commit sample with bounded Python parsing. Co-edits are historical proxies for impact; no tests from these projects are executed. Symbol metrics omit queries with zero exact observed symbols and report their counts. Pure issue localization and test-failure prediction are outside this evaluation.",
+    "primary": "Repository-macro Recall@5 difference between the frozen V3 file model and frozen V2 LambdaMART, with a paired within-repository percentile bootstrap interval",
+    "protocol": "v3-fresh-project-holdout-v1",
+    "queries_per_repository": 10,
+    "recent_eligible_commits_per_repository": 300,
+    "sampling": "Among the 300 most recent non-merge ancestors with two to fifty semantically changed Python files and at least two modified files, sort commits by SHA-256(seed, NUL, repo, NUL, commit). Pick the first readable substantive seed ordered by SHA-256(commit, NUL, path). Use the first ten usable commits. Other changed files remain hidden until the parent feature matrices are computed.",
+    "scope": "Bounded evaluation of partial-change file and symbol prediction on repositories absent from the V1, V2 and V3 development splits",
+    "secondary": "File NDCG@10, co-change, V3 change-input ablation and per-repository scores. Symbol Recall@5 and Recall@10 against static propagation with candidate retrieval coverage and handling time. Symbol recall denominator includes all identified exact parent edits, including missed candidates.",
+    "seed": 31
+  },
+  "queries": [
+    {
+      "file_candidate_count": 50,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.3333333333333333,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.3333333333333333,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.31546487678572877,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.3010299956639812,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "bef1386f22693a963e6b321b16342e1f701a5382",
+      "repo": "python-attrs/attrs",
+      "seconds": 5.30635309999343,
+      "seed": "setup.py",
+      "symbol_candidate_count": 1396,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "95841fc93e3c7d27cb5aab386c8540c13e899f4e",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 26,
+      "file_label_count": 2,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.20438239758848611,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.20438239758848611,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.23719771276929622,
+          "recall_at_5": 0.5
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.20438239758848611,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 2,
+      "parent": "dcfcf5e02289a3b46522520c05f5280abc7930f8",
+      "repo": "python-attrs/attrs",
+      "seconds": 5.3479113999637775,
+      "seed": "setup.py",
+      "symbol_candidate_count": 656,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "290cf2a3f0b2aa0bf2c32d6f1ee1bbfe278122cb",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 29,
+      "file_label_count": 2,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.23719771276929622,
+          "recall_at_5": 0.5
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.23719771276929622,
+          "recall_at_5": 0.5
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.36181498356361597,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.21840743681816419,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 2,
+      "parent": "c42bf9ebb928b551a2c34d39ba59c9c765ebc842",
+      "repo": "python-attrs/attrs",
+      "seconds": 5.7527570000384,
+      "seed": "src/attr/_make.py",
+      "symbol_candidate_count": 834,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "3aa497d02bd9e9406c96c5195a6da62e38134732",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 18,
+      "file_label_count": 2,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.19342640361727081,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.20438239758848611,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.2640681225725909,
+          "recall_at_5": 0.5
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.42177340954886444,
+          "recall_at_5": 0.5
+        }
+      },
+      "file_retrieved_labels": 2,
+      "parent": "871bb64cc093f48de166c135429e51ea027c5029",
+      "repo": "python-attrs/attrs",
+      "seconds": 4.753512699971907,
+      "seed": "src/attr/_make.py",
+      "symbol_candidate_count": 245,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "dbaba50e68b238fbb3eec267f615fdf5551923fd",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 51,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.43067655807339306,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.3333333333333333,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "a365cdc5fe17cb8147042e3c554f4b920f4bbd9c",
+      "repo": "python-attrs/attrs",
+      "seconds": 5.5893164000008255,
+      "seed": "src/attr/_make.py",
+      "symbol_candidate_count": 1466,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "b78abadbbff85fdf16d31f6a98abaddc1e73627c",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 50,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "20453b1a61b514b13d1023edb7d42ba6950076e0",
+      "repo": "python-attrs/attrs",
+      "seconds": 5.940210099972319,
+      "seed": "tests/test_dunders.py",
+      "symbol_candidate_count": 1272,
+      "symbol_label_count": 2,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "symbol_retrieved_labels": 2,
+      "target": "c860e9dd2548e634c83f8e425ced3aede15d316a",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 50,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "9ba7fad855996da483674fc59d9432ec7080e0f8",
+      "repo": "python-attrs/attrs",
+      "seconds": 5.623276799975429,
+      "seed": "src/attr/__init__.py",
+      "symbol_candidate_count": 1445,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "a08bfb90ef5104675d96b427858063a638774484",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 33,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.3562071871080222,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "3147e8460384fd14b1cabc41c26db4ab8849a515",
+      "repo": "python-attrs/attrs",
+      "seconds": 5.039830899972003,
+      "seed": "setup.py",
+      "symbol_candidate_count": 1146,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "0a6f8075eb8d9d52d9316e9d6e5ec2d12ff2e1a7",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 26,
+      "file_label_count": 2,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.8315546295836225,
+          "recall_at_5": 0.5
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.8315546295836225,
+          "recall_at_5": 0.5
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.3065735963827292,
+          "recall_at_5": 0.5
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.8175295903539445,
+          "recall_at_5": 0.5
+        }
+      },
+      "file_retrieved_labels": 2,
+      "parent": "daf2bc8182a681ed0c85271bafbd24c2ca5ea70b",
+      "repo": "python-attrs/attrs",
+      "seconds": 5.272705000010319,
+      "seed": "tests/typing_example.py",
+      "symbol_candidate_count": 707,
+      "symbol_label_count": 3,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.6666666666666666,
+          "recall_at_5": 0.6666666666666666
+        }
+      },
+      "symbol_retrieved_labels": 3,
+      "target": "0b913645c593ce2ed838b70dd06640ed16065eb3",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 24,
+      "file_label_count": 2,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.9197207891481876,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.9197207891481876,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 2,
+      "parent": "dc6040f9d531475d9f03f85caa792a7536887d49",
+      "repo": "python-attrs/attrs",
+      "seconds": 5.377497399982531,
+      "seed": "src/attr/_make.py",
+      "symbol_candidate_count": 481,
+      "symbol_label_count": 4,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.25
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.5,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 4,
+      "target": "b47c6ce8b1fea884867d58f6c312d216a308b2fa",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 51,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.43067655807339306,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.43067655807339306,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "98fa4b6ca174e1ef3b0fbd9557b2006d38a52f60",
+      "repo": "python-babel/babel",
+      "seconds": 5.722446800034959,
+      "seed": "babel/core.py",
+      "symbol_candidate_count": 813,
+      "symbol_label_count": 4,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.5,
+          "recall_at_5": 0.25
+        }
+      },
+      "symbol_retrieved_labels": 4,
+      "target": "04f7d471effb948aaec22208a912ea6e36ea2e74",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 61,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.2890648263178879,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.2890648263178879,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.38685280723454163,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "9a7034018cc24b2d324880f9c9fa4fe73383007a",
+      "repo": "python-babel/babel",
+      "seconds": 6.426084399980027,
+      "seed": "tests/test_date_intervals.py",
+      "symbol_candidate_count": 1095,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "227d1ec9e44bb95fb77fe5611815cc13be27e164",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 62,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "9d6803a2700df9228f0b6a9614ec7a44a3ad27bb",
+      "repo": "python-babel/babel",
+      "seconds": 6.032089700049255,
+      "seed": "babel/support.py",
+      "symbol_candidate_count": 1044,
+      "symbol_label_count": 2,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 2,
+      "target": "120f3b489dc5cd419c6b9e68fff12ffe27ad138a",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 59,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "d36f0fe57c897ba55d6efe48011681b791b9a717",
+      "repo": "python-babel/babel",
+      "seconds": 5.753752499993425,
+      "seed": "babel/dates.py",
+      "symbol_candidate_count": 927,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "9f223b42e90fb80eedf33a6c09ccd2237c3eb344",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 61,
+      "file_label_count": 2,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6131471927654584,
+          "recall_at_5": 0.5
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.6131471927654584,
+          "recall_at_5": 0.5
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.6131471927654584,
+          "recall_at_5": 0.5
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.6131471927654584,
+          "recall_at_5": 0.5
+        }
+      },
+      "file_retrieved_labels": 2,
+      "parent": "a5ecaa321817d3705cbda1476f6e9f06daa1e847",
+      "repo": "python-babel/babel",
+      "seconds": 6.717187800037209,
+      "seed": "tests/test_numbers.py",
+      "symbol_candidate_count": 1044,
+      "symbol_label_count": 2,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.5,
+          "recall_at_5": 0.5
+        }
+      },
+      "symbol_retrieved_labels": 2,
+      "target": "772b8402a77dab1ee683e0f715eb9db52fc66936",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 60,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "5c37e6afe6d1978a9672b707ba28a5fd932cf222",
+      "repo": "python-babel/babel",
+      "seconds": 6.607629799982533,
+      "seed": "babel/dates.py",
+      "symbol_candidate_count": 952,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "bece010dd32fbb5f4bbcd6a667800bdab662ddf6",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 67,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.31546487678572877,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.31546487678572877,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "42d793cb4408a296e5618e1bce8d176fc588ce57",
+      "repo": "python-babel/babel",
+      "seconds": 7.438006000011228,
+      "seed": "babel/messages/checkers.py",
+      "symbol_candidate_count": 1181,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "4d3fd0e0198185cd023f4d3cd1495bda211867f4",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 53,
+      "file_label_count": 10,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.39170347105873193,
+          "recall_at_5": 0.2
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.40067051810063004,
+          "recall_at_5": 0.2
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.6051399156371955,
+          "recall_at_5": 0.4
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.6168295842361274,
+          "recall_at_5": 0.3
+        }
+      },
+      "file_retrieved_labels": 10,
+      "parent": "9ab038fb0556d20788397a450f52f6cd6e94b6c7",
+      "repo": "python-babel/babel",
+      "seconds": 13.14384480001172,
+      "seed": "babel/messages/extract.py",
+      "symbol_candidate_count": 882,
+      "symbol_label_count": 18,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 18,
+      "target": "62a368c31e5136ee1c33b4cf305fbb2a82778887",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 62,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "8fcffaf9abffff2c57e414e8bc2db4481261cc6f",
+      "repo": "python-babel/babel",
+      "seconds": 6.978502499987371,
+      "seed": "docs/conf.py",
+      "symbol_candidate_count": 1094,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "469cce913c0a7d7f028a3701450dc0d27cc18323",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 61,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.38685280723454163,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.38685280723454163,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "d3cea2adda7688e56a3cbfbfe98f8003a299a56e",
+      "repo": "python-babel/babel",
+      "seconds": 6.993347300041933,
+      "seed": "babel/dates.py",
+      "symbol_candidate_count": 1036,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "7aee5b8ff1c911322a9615e911b3bd205259aa00",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 22,
+      "file_label_count": 2,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.18457569677956817,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.18457569677956817,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.23719771276929622,
+          "recall_at_5": 0.5
+        }
+      },
+      "file_retrieved_labels": 2,
+      "parent": "36984ad684dae7d14add4d0db99f8bf51586ee64",
+      "repo": "pypa/packaging",
+      "seconds": 4.920888799999375,
+      "seed": "packaging/tags.py",
+      "symbol_candidate_count": 355,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "3731ce275df3061d84a6014ec732747e5ae5819e",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 30,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.38685280723454163,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "ead9d34f9b6a5e504a4563d9246f76d37a112e85",
+      "repo": "pypa/packaging",
+      "seconds": 4.843170900014229,
+      "seed": "src/packaging/markers.py",
+      "symbol_candidate_count": 616,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "c385b58c4d0e4d66f5c8273ebb155801c92aadf3",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 24,
+      "file_label_count": 21,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 0.23809523809523808
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 0.23809523809523808
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.914856882358379,
+          "recall_at_5": 0.19047619047619047
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.9266360779006398,
+          "recall_at_5": 0.23809523809523808
+        }
+      },
+      "file_retrieved_labels": 21,
+      "parent": "c8a2f0b234251518319bff900bba4d6a8a7690a1",
+      "repo": "pypa/packaging",
+      "seconds": 16.613278200034983,
+      "seed": "packaging/specifiers.py",
+      "symbol_candidate_count": 467,
+      "symbol_label_count": 75,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.013333333333333334,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 75,
+      "target": "4d60352aaf95137e15dc1c8c6f8a0b720d387a30",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 22,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "b32f7446b80359167dbc40b77081dee883da7bb9",
+      "repo": "pypa/packaging",
+      "seconds": 4.692209600005299,
+      "seed": "packaging/tags.py",
+      "symbol_candidate_count": 472,
+      "symbol_label_count": 2,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "symbol_retrieved_labels": 2,
+      "target": "746aff4b98b4e26f11cae3ef314fa61f18bf9ba5",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 29,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.3562071871080222,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.3562071871080222,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.38685280723454163,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "258d252c33c825838788f2d4267b6cc585cddb3e",
+      "repo": "pypa/packaging",
+      "seconds": 4.611737800005358,
+      "seed": "tests/test_requirements.py",
+      "symbol_candidate_count": 482,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "7930b73d5815f475028a2600c47fb340ad72f40c",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 24,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.3010299956639812,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.43067655807339306,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "c4e10743c37e33cfe7b0eafc5138b5cff578979e",
+      "repo": "pypa/packaging",
+      "seconds": 4.5893892999738455,
+      "seed": "tests/test_tags.py",
+      "symbol_candidate_count": 381,
+      "symbol_label_count": 6,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 6,
+      "target": "c2c9aef57ba9a7b0de5cf45294eeab604a78f572",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 20,
+      "file_label_count": 2,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6934264036172708,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.6934264036172708,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.6934264036172708,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.6934264036172708,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 2,
+      "parent": "4705f83b4a0e0b0fa35c0288bdf42c9cdaac46ff",
+      "repo": "pypa/packaging",
+      "seconds": 4.753001800039783,
+      "seed": "packaging/specifiers.py",
+      "symbol_candidate_count": 208,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "06108b869045fefe5840203810164755e707e30c",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 23,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "f92c8eb22dac0c893bc43ac9099dabd865cf3bcd",
+      "repo": "pypa/packaging",
+      "seconds": 4.501920600014273,
+      "seed": "packaging/tags.py",
+      "symbol_candidate_count": 380,
+      "symbol_label_count": 59,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.1694915254237288,
+          "recall_at_5": 0.0847457627118644
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.13559322033898305,
+          "recall_at_5": 0.05084745762711865
+        }
+      },
+      "symbol_retrieved_labels": 59,
+      "target": "41b0ad532bc3520cf0b800de1e94e1bfa94fe0a3",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 24,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "1a7f729d3b01acb0357a0a37b88c9befeceece22",
+      "repo": "pypa/packaging",
+      "seconds": 4.456084100005683,
+      "seed": "tests/test_utils.py",
+      "symbol_candidate_count": 512,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "34ec49f0b75990bae4db75769b49508bf8791513",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 14,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "02b5d22ad82eb16663037b94e13ea437c7b7d48a",
+      "repo": "pypa/packaging",
+      "seconds": 4.215848799969535,
+      "seed": "tests/test_specifiers.py",
+      "symbol_candidate_count": 148,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "74b85940add59442c01c9773e36fefcfd7fa8cd4",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 106,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "43cfa4752acf9a64124aadfcbc11747afd0d9391",
+      "repo": "PyCQA/isort",
+      "seconds": 7.057303400011733,
+      "seed": "isort/settings.py",
+      "symbol_candidate_count": 864,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "a6222a8a125ec719724e628a5d3d0d5c60923281",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 101,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "940d74abbb08a1a8d3e86d94d38d655201b590ba",
+      "repo": "PyCQA/isort",
+      "seconds": 6.252762600022834,
+      "seed": "tests/unit/test_main.py",
+      "symbol_candidate_count": 824,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "dc6020b2ffb6a1cccca8a16108ca7984a4aa7841",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 66,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.5,
+          "recall_at_5": 1.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "eacda16775ce067fac22785f06804d9490ed4fb0",
+      "repo": "PyCQA/isort",
+      "seconds": 5.4483039000188,
+      "seed": "tests/test_settings.py",
+      "symbol_candidate_count": 576,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "ef2d3933087eb115ae7dc818de919c7263a3f49d",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 69,
+      "file_label_count": 4,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.7030861797445797,
+          "recall_at_5": 0.5
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.5855700749881525,
+          "recall_at_5": 0.5
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.7598336331031966,
+          "recall_at_5": 0.5
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.3973220069685352,
+          "recall_at_5": 0.5
+        }
+      },
+      "file_retrieved_labels": 4,
+      "parent": "74967cf60bdf347f320d186bc7d1ccc2da446b8f",
+      "repo": "PyCQA/isort",
+      "seconds": 7.802839899959508,
+      "seed": "isort/main.py",
+      "symbol_candidate_count": 602,
+      "symbol_label_count": 5,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.2,
+          "recall_at_5": 0.2
+        }
+      },
+      "symbol_retrieved_labels": 5,
+      "target": "a996689f239a5d434d99d3a731cf378c41899020",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 74,
+      "file_label_count": 2,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6240505200038379,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.6240505200038379,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.7903864795495061,
+          "recall_at_5": 0.5
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.5640920940185894,
+          "recall_at_5": 0.5
+        }
+      },
+      "file_retrieved_labels": 2,
+      "parent": "65f9e94281a346aafb2092770e1e5808a4f04301",
+      "repo": "PyCQA/isort",
+      "seconds": 6.412106400006451,
+      "seed": "isort/parse.py",
+      "symbol_candidate_count": 663,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "c9c176082cc8df37b8187c444ad85942704fad9c",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 55,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "70281c6c3f0b3d2f932df25db594328954ccc49b",
+      "repo": "PyCQA/isort",
+      "seconds": 5.130274700000882,
+      "seed": "isort/deprecated/finders.py",
+      "symbol_candidate_count": 432,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "b2ca491cde4bcd15bc4139d640ed19e10f3649af",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 110,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "754b55a4b7ab14f98aa0ec308d176a0265885d03",
+      "repo": "PyCQA/isort",
+      "seconds": 6.157326699991245,
+      "seed": "isort/_vendored/toml/encoder.py",
+      "symbol_candidate_count": 889,
+      "symbol_label_count": 1,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 1,
+      "target": "09690f0b7b0d72145ab4ed10bcc37709e146b288",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 65,
+      "file_label_count": 1,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.2890648263178879,
+          "recall_at_5": 0.0
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.3010299956639812,
+          "recall_at_5": 0.0
+        }
+      },
+      "file_retrieved_labels": 1,
+      "parent": "d744e7f8faab8d3d7914431af95154b0b4dcdbd1",
+      "repo": "PyCQA/isort",
+      "seconds": 5.5210424000397325,
+      "seed": "isort/hooks.py",
+      "symbol_candidate_count": 575,
+      "symbol_label_count": 0,
+      "symbol_metrics": null,
+      "symbol_retrieved_labels": 0,
+      "target": "776978111fe47fb036836d155d342dc859af68f8",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 105,
+      "file_label_count": 5,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.5087403079104241,
+          "recall_at_5": 0.4
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.5087403079104241,
+          "recall_at_5": 0.4
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.16958010263680806,
+          "recall_at_5": 0.2
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.7760551678305495,
+          "recall_at_5": 0.4
+        }
+      },
+      "file_retrieved_labels": 5,
+      "parent": "f89dbc9405e391b02d2bea9dce6eb162bff814b3",
+      "repo": "PyCQA/isort",
+      "seconds": 8.399669700011145,
+      "seed": "tests/unit/test_settings.py",
+      "symbol_candidate_count": 840,
+      "symbol_label_count": 8,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.125,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.125,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 8,
+      "target": "5e9ad2b867c8bb061bee2ba844a1b26e7fa0dcab",
+      "unreadable_symbol_label_files": []
+    },
+    {
+      "file_candidate_count": 108,
+      "file_label_count": 5,
+      "file_metrics": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.44615333764087994,
+          "recall_at_5": 0.2
+        },
+        "change-ltr-v3-mask-change": {
+          "ndcg_at_10": 0.4599715079731103,
+          "recall_at_5": 0.2
+        },
+        "cochange-v1": {
+          "ndcg_at_10": 0.31608365985743925,
+          "recall_at_5": 0.2
+        },
+        "xgboost-ltr-v2": {
+          "ndcg_at_10": 0.44728873736978103,
+          "recall_at_5": 0.4
+        }
+      },
+      "file_retrieved_labels": 5,
+      "parent": "b0007e703a67d0939a4fd123fe594ee04a7a03e5",
+      "repo": "PyCQA/isort",
+      "seconds": 8.954292500042357,
+      "seed": "isort/pylama_isort.py",
+      "symbol_candidate_count": 885,
+      "symbol_label_count": 5,
+      "symbol_metrics": {
+        "static-propagation": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "symbol_retrieved_labels": 5,
+      "target": "dff5e9105320ae39cbce4f375ef33803d0f3a593",
+      "unreadable_symbol_label_files": []
+    }
+  ],
+  "status": "completed bounded fresh-project holdout",
+  "symbol": {
+    "macro": {
+      "static-propagation": {
+        "recall_at_10": 0.2060480982647296,
+        "recall_at_5": 0.10979116222760289
+      },
+      "symbol-ltr-v3": {
+        "recall_at_10": 0.3462387762308313,
+        "recall_at_5": 0.21914850686037127
+      }
+    },
+    "per_repository": {
+      "PyCQA/isort": {
+        "static-propagation": {
+          "recall_at_10": 0.265625,
+          "recall_at_5": 0.0
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.415625,
+          "recall_at_5": 0.15
+        }
+      },
+      "pypa/packaging": {
+        "static-propagation": {
+          "recall_at_10": 0.27285310734463275,
+          "recall_at_5": 0.260593220338983
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.5169491525423728,
+          "recall_at_5": 0.3813559322033898
+        }
+      },
+      "python-attrs/attrs": {
+        "static-propagation": {
+          "recall_at_10": 0.14285714285714285,
+          "recall_at_5": 0.03571428571428571
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.30952380952380953,
+          "recall_at_5": 0.23809523809523808
+        }
+      },
+      "python-babel/babel": {
+        "static-propagation": {
+          "recall_at_10": 0.14285714285714285,
+          "recall_at_5": 0.14285714285714285
+        },
+        "symbol-ltr-v3": {
+          "recall_at_10": 0.14285714285714285,
+          "recall_at_5": 0.10714285714285714
+        }
+      }
+    }
+  },
+  "symbol_evaluable_queries": 30,
+  "symbol_label_count": 211,
+  "symbol_retrieved_labels": 211
+}

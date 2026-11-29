@@ -6,6 +6,8 @@ The learned system uses typed GraphSAGE, CodeBERT file vectors, and seed/candida
 
 ## Daily start (already installed in this folder)
 
+The [V3 implementation and demo guide](docs/v3/README.md) covers Change Intelligence, live v2 LambdaMART and the V3 development pilot.
+
 Double-click **START_NEURAL_CARTOGRAPHER.cmd**, or run from PowerShell:
 
 ```powershell

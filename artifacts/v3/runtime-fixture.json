@@ -1,0 +1,669 @@
+{
+  "repo": "fixture/observed-regression",
+  "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1",
+  "verification": {
+    "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+    "image": "sha256:fd2bc71dc30c30bb6307fbeda0d6af65e70eef2ea0e88423126a4cf6e78e1941",
+    "baseline": [
+      {
+        "test": "test_pricing.py::test_bulk_price",
+        "status": "passed",
+        "pytest_code": 0,
+        "duration_seconds": 0.2414681269999619,
+        "reports": [
+          {
+            "id": "test_pricing.py::test_bulk_price",
+            "phase": "setup",
+            "status": "passed",
+            "duration": 0.0003179189999968912,
+            "failure": ""
+          },
+          {
+            "id": "test_pricing.py::test_bulk_price",
+            "phase": "call",
+            "status": "passed",
+            "duration": 0.0003910949999976765,
+            "failure": ""
+          },
+          {
+            "id": "test_pricing.py::test_bulk_price",
+            "phase": "teardown",
+            "status": "passed",
+            "duration": 0.00023536599996987206,
+            "failure": ""
+          }
+        ],
+        "coverage": {
+          "pricing.py": [
+            1,
+            2
+          ],
+          "test_pricing.py": [
+            1,
+            4,
+            5,
+            8,
+            12
+          ]
+        },
+        "coverage_files_omitted": 0,
+        "coverage_line_cap": 3000
+      },
+      {
+        "test": "test_pricing.py::test_unrelated",
+        "status": "passed",
+        "pytest_code": 0,
+        "duration_seconds": 0.22819711200003212,
+        "reports": [
+          {
+            "id": "test_pricing.py::test_unrelated",
+            "phase": "setup",
+            "status": "passed",
+            "duration": 0.00041793500002995643,
+            "failure": ""
+          },
+          {
+            "id": "test_pricing.py::test_unrelated",
+            "phase": "call",
+            "status": "passed",
+            "duration": 0.00036763199994993556,
+            "failure": ""
+          },
+          {
+            "id": "test_pricing.py::test_unrelated",
+            "phase": "teardown",
+            "status": "passed",
+            "duration": 0.00042983700001286707,
+            "failure": ""
+          }
+        ],
+        "coverage": {
+          "pricing.py": [
+            1
+          ],
+          "test_pricing.py": [
+            1,
+            4,
+            8,
+            9,
+            12
+          ]
+        },
+        "coverage_files_omitted": 0,
+        "coverage_line_cap": 3000
+      },
+      {
+        "test": "test_pricing.py::test_existing_failure",
+        "status": "failed",
+        "pytest_code": 1,
+        "duration_seconds": 0.2512888079999698,
+        "reports": [
+          {
+            "id": "test_pricing.py::test_existing_failure",
+            "phase": "setup",
+            "status": "passed",
+            "duration": 0.0004942260000007082,
+            "failure": ""
+          },
+          {
+            "id": "test_pricing.py::test_existing_failure",
+            "phase": "call",
+            "status": "failed",
+            "duration": 0.0009705890000191175,
+            "failure": "def test_existing_failure():\n>       assert 1 == 2\nE       assert 1 == 2\n\ntest_pricing.py:13: AssertionError"
+          },
+          {
+            "id": "test_pricing.py::test_existing_failure",
+            "phase": "teardown",
+            "status": "passed",
+            "duration": 0.0004897180000398293,
+            "failure": ""
+          }
+        ],
+        "coverage": {
+          "pricing.py": [
+            1
+          ],
+          "test_pricing.py": [
+            1,
+            4,
+            8,
+            12,
+            13
+          ]
+        },
+        "coverage_files_omitted": 0,
+        "coverage_line_cap": 3000
+      }
+    ],
+    "patched": [
+      {
+        "test": "test_pricing.py::test_bulk_price",
+        "status": "failed",
+        "pytest_code": 1,
+        "duration_seconds": 0.27145328199998175,
+        "reports": [
+          {
+            "id": "test_pricing.py::test_bulk_price",
+            "phase": "setup",
+            "status": "passed",
+            "duration": 0.00038320000004432586,
+            "failure": ""
+          },
+          {
+            "id": "test_pricing.py::test_bulk_price",
+            "phase": "call",
+            "status": "failed",
+            "duration": 0.0009502519999955439,
+            "failure": "def test_bulk_price():\n>       assert total(5, 3) == 15\nE       assert 8 == 15\nE        +  where 8 = total(5, 3)\n\ntest_pricing.py:5: AssertionError"
+          },
+          {
+            "id": "test_pricing.py::test_bulk_price",
+            "phase": "teardown",
+            "status": "passed",
+            "duration": 0.0003894019999961529,
+            "failure": ""
+          }
+        ],
+        "coverage": {
+          "pricing.py": [
+            1,
+            2
+          ],
+          "test_pricing.py": [
+            1,
+            4,
+            5,
+            8,
+            12
+          ]
+        },
+        "coverage_files_omitted": 0,
+        "coverage_line_cap": 3000
+      },
+      {
+        "test": "test_pricing.py::test_unrelated",
+        "status": "passed",
+        "pytest_code": 0,
+        "duration_seconds": 0.20231917899997143,
+        "reports": [
+          {
+            "id": "test_pricing.py::test_unrelated",
+            "phase": "setup",
+            "status": "passed",
+            "duration": 0.00030069700000012745,
+            "failure": ""
+          },
+          {
+            "id": "test_pricing.py::test_unrelated",
+            "phase": "call",
+            "status": "passed",
+            "duration": 0.0002414279999811697,
+            "failure": ""
+          },
+          {
+            "id": "test_pricing.py::test_unrelated",
+            "phase": "teardown",
+            "status": "passed",
+            "duration": 0.0002885040000251138,
+            "failure": ""
+          }
+        ],
+        "coverage": {
+          "pricing.py": [
+            1
+          ],
+          "test_pricing.py": [
+            1,
+            4,
+            8,
+            9,
+            12
+          ]
+        },
+        "coverage_files_omitted": 0,
+        "coverage_line_cap": 3000
+      },
+      {
+        "test": "test_pricing.py::test_existing_failure",
+        "status": "failed",
+        "pytest_code": 1,
+        "duration_seconds": 0.24511916500000552,
+        "reports": [
+          {
+            "id": "test_pricing.py::test_existing_failure",
+            "phase": "setup",
+            "status": "passed",
+            "duration": 0.00030449400003362825,
+            "failure": ""
+          },
+          {
+            "id": "test_pricing.py::test_existing_failure",
+            "phase": "call",
+            "status": "failed",
+            "duration": 0.0008044510000217997,
+            "failure": "def test_existing_failure():\n>       assert 1 == 2\nE       assert 1 == 2\n\ntest_pricing.py:13: AssertionError"
+          },
+          {
+            "id": "test_pricing.py::test_existing_failure",
+            "phase": "teardown",
+            "status": "passed",
+            "duration": 0.00035190299996656904,
+            "failure": ""
+          }
+        ],
+        "coverage": {
+          "pricing.py": [
+            1
+          ],
+          "test_pricing.py": [
+            1,
+            4,
+            8,
+            12,
+            13
+          ]
+        },
+        "coverage_files_omitted": 0,
+        "coverage_line_cap": 3000
+      }
+    ],
+    "outcomes": {
+      "newly_failed": [
+        "test_pricing.py::test_bulk_price"
+      ],
+      "already_failed": [
+        "test_pricing.py::test_existing_failure"
+      ],
+      "still_passing": [
+        "test_pricing.py::test_unrelated"
+      ],
+      "recovered": [],
+      "skipped": [],
+      "inconclusive": []
+    },
+    "affected_parent_lines": [
+      [
+        "pricing.py",
+        2
+      ]
+    ],
+    "coverage_graph": {
+      "baseline": {
+        "links": [
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_bulk_price",
+            "path": "pricing.py",
+            "symbol": "total",
+            "kind": "function",
+            "symbol_id": "131b61f79dfd10c427c159ced22cbf8884d9776e0ecd96551120ffd2c615f2e5",
+            "lines": [
+              1,
+              2
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_unrelated",
+            "path": "pricing.py",
+            "symbol": "total",
+            "kind": "function",
+            "symbol_id": "131b61f79dfd10c427c159ced22cbf8884d9776e0ecd96551120ffd2c615f2e5",
+            "lines": [
+              1
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_existing_failure",
+            "path": "pricing.py",
+            "symbol": "total",
+            "kind": "function",
+            "symbol_id": "131b61f79dfd10c427c159ced22cbf8884d9776e0ecd96551120ffd2c615f2e5",
+            "lines": [
+              1
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_bulk_price",
+            "path": "test_pricing.py",
+            "symbol": "test_bulk_price",
+            "kind": "function",
+            "symbol_id": "b878847e464f655dace2c9f2297ffe23b57b920379e98f1973115c7366f39078",
+            "lines": [
+              4,
+              5
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_unrelated",
+            "path": "test_pricing.py",
+            "symbol": "test_bulk_price",
+            "kind": "function",
+            "symbol_id": "b878847e464f655dace2c9f2297ffe23b57b920379e98f1973115c7366f39078",
+            "lines": [
+              4
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_existing_failure",
+            "path": "test_pricing.py",
+            "symbol": "test_bulk_price",
+            "kind": "function",
+            "symbol_id": "b878847e464f655dace2c9f2297ffe23b57b920379e98f1973115c7366f39078",
+            "lines": [
+              4
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_bulk_price",
+            "path": "test_pricing.py",
+            "symbol": "test_unrelated",
+            "kind": "function",
+            "symbol_id": "fc14799dc994935331de47e25b0113494bcb3aeb8dfdb2c6e1c3551c5481cd42",
+            "lines": [
+              8
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_unrelated",
+            "path": "test_pricing.py",
+            "symbol": "test_unrelated",
+            "kind": "function",
+            "symbol_id": "fc14799dc994935331de47e25b0113494bcb3aeb8dfdb2c6e1c3551c5481cd42",
+            "lines": [
+              8,
+              9
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_existing_failure",
+            "path": "test_pricing.py",
+            "symbol": "test_unrelated",
+            "kind": "function",
+            "symbol_id": "fc14799dc994935331de47e25b0113494bcb3aeb8dfdb2c6e1c3551c5481cd42",
+            "lines": [
+              8
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_bulk_price",
+            "path": "test_pricing.py",
+            "symbol": "test_existing_failure",
+            "kind": "function",
+            "symbol_id": "57ea28d67952631c3573859be36b6c4b3572b9f1313310653de95818526a74ce",
+            "lines": [
+              12
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_unrelated",
+            "path": "test_pricing.py",
+            "symbol": "test_existing_failure",
+            "kind": "function",
+            "symbol_id": "57ea28d67952631c3573859be36b6c4b3572b9f1313310653de95818526a74ce",
+            "lines": [
+              12
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_existing_failure",
+            "path": "test_pricing.py",
+            "symbol": "test_existing_failure",
+            "kind": "function",
+            "symbol_id": "57ea28d67952631c3573859be36b6c4b3572b9f1313310653de95818526a74ce",
+            "lines": [
+              12,
+              13
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": null
+          }
+        ],
+        "truncated": false
+      },
+      "patched": {
+        "links": [
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_bulk_price",
+            "path": "pricing.py",
+            "symbol": "total",
+            "kind": "function",
+            "symbol_id": "98ca32108b13a83eecc50731886e01ad2e2b391cfb6a56d452c8a029a4ce1004",
+            "lines": [
+              1,
+              2
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_unrelated",
+            "path": "pricing.py",
+            "symbol": "total",
+            "kind": "function",
+            "symbol_id": "98ca32108b13a83eecc50731886e01ad2e2b391cfb6a56d452c8a029a4ce1004",
+            "lines": [
+              1
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_existing_failure",
+            "path": "pricing.py",
+            "symbol": "total",
+            "kind": "function",
+            "symbol_id": "98ca32108b13a83eecc50731886e01ad2e2b391cfb6a56d452c8a029a4ce1004",
+            "lines": [
+              1
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_bulk_price",
+            "path": "test_pricing.py",
+            "symbol": "test_bulk_price",
+            "kind": "function",
+            "symbol_id": "26527101086e788855f8a843a2ec7e08a231ea7c93f1c91af51b701d482ebea3",
+            "lines": [
+              4,
+              5
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_unrelated",
+            "path": "test_pricing.py",
+            "symbol": "test_bulk_price",
+            "kind": "function",
+            "symbol_id": "26527101086e788855f8a843a2ec7e08a231ea7c93f1c91af51b701d482ebea3",
+            "lines": [
+              4
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_existing_failure",
+            "path": "test_pricing.py",
+            "symbol": "test_bulk_price",
+            "kind": "function",
+            "symbol_id": "26527101086e788855f8a843a2ec7e08a231ea7c93f1c91af51b701d482ebea3",
+            "lines": [
+              4
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_bulk_price",
+            "path": "test_pricing.py",
+            "symbol": "test_unrelated",
+            "kind": "function",
+            "symbol_id": "bc29256f8facb8de577e8837df3b51d213f9ca72bf87d9400a92563554bbad8c",
+            "lines": [
+              8
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_unrelated",
+            "path": "test_pricing.py",
+            "symbol": "test_unrelated",
+            "kind": "function",
+            "symbol_id": "bc29256f8facb8de577e8837df3b51d213f9ca72bf87d9400a92563554bbad8c",
+            "lines": [
+              8,
+              9
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_existing_failure",
+            "path": "test_pricing.py",
+            "symbol": "test_unrelated",
+            "kind": "function",
+            "symbol_id": "bc29256f8facb8de577e8837df3b51d213f9ca72bf87d9400a92563554bbad8c",
+            "lines": [
+              8
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_bulk_price",
+            "path": "test_pricing.py",
+            "symbol": "test_existing_failure",
+            "kind": "function",
+            "symbol_id": "ef6336546257fcde4a68ade792cf7c9cf783b5f3ffc3644afbbdbbba7a961c39",
+            "lines": [
+              12
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_unrelated",
+            "path": "test_pricing.py",
+            "symbol": "test_existing_failure",
+            "kind": "function",
+            "symbol_id": "ef6336546257fcde4a68ade792cf7c9cf783b5f3ffc3644afbbdbbba7a961c39",
+            "lines": [
+              12
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          },
+          {
+            "relation": "TEST_COVERS_SYMBOL",
+            "test": "test_pricing.py::test_existing_failure",
+            "path": "test_pricing.py",
+            "symbol": "test_existing_failure",
+            "kind": "function",
+            "symbol_id": "ef6336546257fcde4a68ade792cf7c9cf783b5f3ffc3644afbbdbbba7a961c39",
+            "lines": [
+              12,
+              13
+            ],
+            "provenance": "observed_line_coverage",
+            "revision": "f7d088a6f0c97a15478815ddaf031368c8a76d9f",
+            "patch_sha256": "bd22506ad240f34778717aa30d30ffb67e73cad62bf5bb6dcb119646d561b0c1"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "source": "observed isolated pytest and coverage runs"
+  },
+  "plan": {
+    "selected": [
+      {
+        "test": "test_pricing.py::test_bulk_price",
+        "duration_seconds": 0.2414681269999619,
+        "relevant_lines": 1,
+        "new_lines": 1,
+        "redundant_lines": 0
+      }
+    ],
+    "estimated_seconds": 0.2414681269999619,
+    "budget_seconds": 30.0,
+    "covered_changed_lines": 1,
+    "eligible_changed_lines": 1,
+    "excluded": [
+      "test_pricing.py::test_unrelated",
+      "test_pricing.py::test_existing_failure"
+    ],
+    "method": "greedy new baseline changed-line coverage per second"
+  }
+}

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { api } from "../api/client.js";
 import ResearchInstrument from "./ResearchInstrument.jsx";
 import FinalStudy from "./FinalStudy.jsx";
+import ResearchV3 from "./ResearchV3.jsx";
 export default function ResearchPanel() {
   const [data, setData] = useState(null),
     [error, setError] = useState("");
@@ -153,6 +154,7 @@ export default function ResearchPanel() {
       </div>
       <ResearchInstrument />
       <FinalStudy />
+      <ResearchV3 />
     </section>
   );
 }

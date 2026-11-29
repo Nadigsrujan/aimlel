@@ -93,7 +93,16 @@ export function cityLayout(nodes, repo = "unspecified") {
   return rows;
 }
 
-function Buildings({ rows, selected, onSelect, scores, seed, mode, reveal }) {
+function Buildings({
+  rows,
+  selected,
+  onSelect,
+  scores,
+  seed,
+  mode,
+  reveal,
+  coverage,
+}) {
   const ref = useRef();
   const object = useMemo(() => new THREE.Object3D(), []);
   useEffect(() => {
@@ -114,19 +123,21 @@ function Buildings({ rows, selected, onSelect, scores, seed, mode, reveal }) {
             ? "#e0fcff"
             : r.path === selected
               ? "#50d9e8"
-              : rank && rank <= reveal
-                ? "#efab69"
-                : /(^|\/)tests?(\/|$)|(^|\/)test_[^/]*\.py$|_test\.py$/.test(
-                      r.path,
-                    )
-                  ? "#65d6ad"
-                  : "#577c9c",
+              : coverage.has(r.path)
+                ? "#b69cff"
+                : rank && rank <= reveal
+                  ? "#efab69"
+                  : /(^|\/)tests?(\/|$)|(^|\/)test_[^/]*\.py$|_test\.py$/.test(
+                        r.path,
+                      )
+                    ? "#65d6ad"
+                    : "#577c9c",
         ),
       );
     });
     ref.current.instanceMatrix.needsUpdate = true;
     if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true;
-  }, [rows, selected, scores, seed, mode, reveal, object]);
+  }, [rows, selected, scores, seed, mode, reveal, coverage, object]);
   return (
     <instancedMesh
       ref={ref}
@@ -266,6 +277,7 @@ function Scene({
   focus,
   cameraBus,
   onSelectEntity,
+  coverage,
 }) {
   const max = Math.max(30, ...rows.map((r) => Math.max(r.x, r.z))) + 15;
   const byId = new Map(rows.map((r) => [r.id, r]));
@@ -320,7 +332,7 @@ function Scene({
         </group>
       ))}
       <Buildings
-        {...{ rows, selected, onSelect, scores, seed, mode, reveal }}
+        {...{ rows, selected, onSelect, scores, seed, mode, reveal, coverage }}
       />
       <SymbolWindows
         rows={rows}
@@ -424,6 +436,7 @@ export default function CodeMetropolis({
   mode = "city",
   cameraBus,
   onSelectEntity,
+  coveragePaths,
 }) {
   const rows = useMemo(
     () => cityLayout(graph.nodes, graph.repo),
@@ -442,6 +455,7 @@ export default function CodeMetropolis({
       ),
     [result],
   );
+  const coverage = useMemo(() => new Set(coveragePaths), [coveragePaths]);
   useEffect(() => {
     const handler = (e) => {
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
@@ -494,7 +508,7 @@ export default function CodeMetropolis({
           <button className="secondary" onClick={() => setFocus((v) => v + 1)}>
             Focus [F]
           </button>
-          {result && (
+          {scores.size > 0 && (
             <button className="secondary" onClick={playback}>
               Replay ranked reveal
             </button>
@@ -509,6 +523,7 @@ export default function CodeMetropolis({
           ? "uncalibrated model score × 12 + 1"
           : "log₂ source extent"}{" "}
         · Cyan selection / green tests / amber predictions
+        {coverage.size > 0 && " / violet observed coverage"}
       </p>
       {view === "3d" && supported ? (
         <CanvasBoundary onFailure={() => setView("table")}>
@@ -535,6 +550,7 @@ export default function CodeMetropolis({
                     focus,
                     cameraBus,
                     onSelectEntity,
+                    coverage,
                   }}
                   edges={graph.edges}
                   seed={result?.seed}
@@ -559,6 +575,7 @@ export default function CodeMetropolis({
                 <th>Symbols</th>
                 <th>Source extent</th>
                 <th>Rank</th>
+                {coverage.size > 0 && <th>Patched-run coverage</th>}
               </tr>
             </thead>
             <tbody>
@@ -576,6 +593,9 @@ export default function CodeMetropolis({
                   <td>{r.symbols.length}</td>
                   <td>≥{r.loc}</td>
                   <td>{scores.get(r.path)?.rank || "—"}</td>
+                  {coverage.size > 0 && (
+                    <td>{coverage.has(r.path) ? "Observed" : "—"}</td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -583,9 +603,7 @@ export default function CodeMetropolis({
         </div>
       )}
       <p className="result-note">
-        Predictive visualization — not actual execution trace. Lines are
-        existing parsed IMPORTS relations touching selection; unconnected
-        predictions have no invented links.{" "}
+        Lines show parsed import relationships touching the selected file.{" "}
         {graph.quality?.unresolved_edges || 0} unresolved/external edges
         omitted.
       </p>

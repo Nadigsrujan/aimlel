@@ -1,0 +1,30 @@
+{
+  "protocol": "v3-fresh-project-holdout-v1",
+  "sha256": {
+    "artifacts/releases/v2-models.manifest.json": "676250096eeafb22880ee3dc0e660d3af3fc0e6cd8d2d23b2d95c9aa600ee927",
+    "artifacts/releases/v2-models.zip": "d53f71165e15f71f9a083e24016794575605b6377f10ed6758418161d29a7451",
+    "artifacts/v3/change-ltr.json": "ef74ecc19d7a0d114b39f88a70ccbfdbac762836eb7515d5a9ede7ade50a7704",
+    "artifacts/v3/pilot.json": "24b78a9df6d9930a12d9515fd121362b72286644fd38c66a3f19dddee5656ed3",
+    "artifacts/v3/symbol-ltr.json": "383de1fe31c15a024cc80a2aa4a5f10df572ea90a86983b0cbff29219b7a2b67",
+    "artifacts/v3/symbols.json": "38a51b807fd9732d1d3d058df0b047b1e6717bb96869fe45b0e297b078c6665d",
+    "backend/src/neural_cartographer/candidates/ranking.py": "a8def222daed58d878101ccee984fdb6d907fd5cb7df9fd0300c03e571c6903c",
+    "backend/src/neural_cartographer/features/history.py": "8cb630775d04c9ecfa37483679fff4a02461ec3cc69f9e2893eb734f8f93664e",
+    "backend/src/neural_cartographer/graph/relations.py": "b5e65830a2430eb2ba4684d8cf3310225a538ab16dfc1dfa2268c057862d2c2e",
+    "backend/src/neural_cartographer/graph/snapshots.py": "d0c0d6f621c38abc938a4e213cb94f48e34abed1101f774db6bfa04aa4658ac1",
+    "backend/src/neural_cartographer/graph/structure.py": "aab4413b49c1120ff2b0d5a5f082c49b5e9d801bd8957eacd516461d6b9cf066",
+    "backend/src/neural_cartographer/ingest/pipeline.py": "9522411560f7eca6b324c69fba2b08a09a03850071d2d0cbef81e1246d5b15e5",
+    "configs/experiments/v3-holdout.json": "cf95f2e8ad64831da2936d1cca0051856e2ab5246f19f000c7f67328875779aa",
+    "configs/experiments/v3-pilot.json": "3616d1789969b44a1135ef3080c32729948e1fb4f136d308bfd9d65e53ea2fbf",
+    "configs/experiments/v3-symbols.json": "c07e53bd8dcf59efbefe62c9c159abbbdecc90aa9ee601c723372dac0c4363ae",
+    "scripts/evaluate_v3.py": "ebf8a84da857c1703ed32b5f28f66304540c4bf10caff4069de745ac1045105b",
+    "scripts/train_v3_symbols.py": "e3cf9257ceb7703ea7394aff3468ccc2a9d72cba701b73a1552b4c80837b34cd",
+    "scripts/v3/changes.py": "f96f45ba0ccc5085fce4efec362d645b4b2d037e2a70cce7af10934f94476551",
+    "scripts/v3/conditioned.py": "82862de17073b034149986cbf2ca4f63070d49f04cd10d083e371b647dbc3777",
+    "scripts/v3/ranking.py": "7a761de9b6cd783638c45dcef247cfdad65a169807898f175a660a1d134d822b",
+    "scripts/v3/relations.py": "58531037881d3c40caab5e1716b8dba86e52b6a2a1705f4cdd14db2f8514692a",
+    "scripts/v3/snapshots.py": "4777fdd6480a3e8d99d14248a6f27ebecad4cd6323758a9a8efdae1e3a02954f",
+    "scripts/v3/symbols.py": "059a5656d1be36e19fec167f7580fd5d89a8cbea2b67a57c8822f99e94959d45",
+    "scripts/v3/temporal.py": "0df4be20b50bad0b883779c4f1a1180cc8b1a8bc214a2933120f48cf14d9e0de"
+  },
+  "xgboost": "2.1.4"
+}

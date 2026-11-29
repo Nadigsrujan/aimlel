@@ -1,0 +1,10 @@
+{
+  "protocol": "v3-development-pilot-v1",
+  "seed": 17,
+  "train": ["pallets/flask", "encode/httpx", "pallets/werkzeug"],
+  "validation": ["fastapi/fastapi", "sqlalchemy/sqlalchemy"],
+  "queries_per_train_repository": 8,
+  "queries_per_validation_repository": 4,
+  "maximum_candidate_negatives": 100,
+  "model": {"n_estimators": 48, "max_depth": 3, "learning_rate": 0.07, "n_jobs": 2}
+}

@@ -1,0 +1,10 @@
+{
+  "protocol": "v3-development-symbols-v1",
+  "queries": "Use the exact recorded train and validation query splits from the V3 file pilot",
+  "seed": 23,
+  "maximum_training_negatives_per_query": 160,
+  "recall_cutoffs": [5, 10],
+  "baseline": "Static propagation depth, then frozen V2 seed-only file rank, path and qualified name",
+  "labels": "Existing, unambiguous parent definitions with exact AST edits or deletions in another changed Python file",
+  "model": {"n_estimators": 48, "max_depth": 3, "learning_rate": 0.07, "n_jobs": 2}
+}

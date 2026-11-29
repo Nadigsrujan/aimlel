@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ReactFlow, Background, Controls } from "@xyflow/react";
 import SymbolSource from "./SymbolSource.jsx";
 import EvidenceSummary from "./EvidenceSummary.jsx";
+import ModelDetails from "./ModelDetails.jsx";
 import { graphView } from "../graph/view.js";
 
 export default function ImpactResults({ result, selectedPath, onSelect }) {
@@ -11,10 +12,10 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
   const selected = selectedPath ?? localSelected;
   const setSelected = onSelect || setLocalSelected;
   const [channel, setChannel] = useState("all");
-  const [minimum, setMinimum] = useState(-1);
+  const [minimum, setMinimum] = useState("");
   const candidates = result.candidates.filter(
     (row) =>
-      row.score >= minimum &&
+      (minimum === "" || row.score >= Number(minimum)) &&
       (channel === "all" || row.channels?.includes(channel)),
   );
   const recommendedTests = (result.recommended_tests || []).filter((row) =>
@@ -73,10 +74,10 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
           Minimum score
           <input
             type="number"
-            min="-1"
             step="0.01"
+            placeholder="Any score"
             value={minimum}
-            onChange={(event) => setMinimum(Number(event.target.value))}
+            onChange={(event) => setMinimum(event.target.value)}
           />
         </label>
       </div>
@@ -154,6 +155,7 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
             result={result}
             candidate={candidate}
           />
+          <ModelDetails candidate={candidate} model={result.model_provenance} />
           <h3>Static import path</h3>
           <p>
             {candidate.evidence?.import_path?.join(" → ") ||

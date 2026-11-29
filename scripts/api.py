@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import runpy
 import sys
+from typing import Literal
 
 # Load only the documented provider settings; never execute/interpolate .env text.
 environment_file = Path(__file__).resolve().parents[1] / ".env"
@@ -31,6 +32,24 @@ if __name__ == "__main__":
 else:
     module = importlib.import_module("neural_cartographer.api.app")
     from observatory import install
+    from v3.api import install as install_v3
 
+    class RuntimeCatalogEntry(module.CatalogEntry):
+        split: Literal["train", "validation", "test", "test-v2", "submitted"]
+
+    # Keep the checked-in research freeze intact while serving the v2 manifests.
+    def replace_get(original, handler, **options):
+        route = next(
+            route
+            for route in module.app.routes
+            if getattr(route, "endpoint", None) is original
+        )
+        module.app.routes.remove(route)
+        module.app.add_api_route(route.path, handler, methods=["GET"], **options)
+
+    replace_get(
+        module.catalog, module.catalog, response_model=list[RuntimeCatalogEntry]
+    )
+    install_v3(module, replace_get)
     install(module)
     sys.modules[__name__] = module

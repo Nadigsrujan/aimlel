@@ -16,6 +16,7 @@ const names = {
   "semantic-v1": "Code similarity",
   "popularity-v1": "Change frequency",
   "heterogeneous-v1": "GraphSAGE · learned fusion",
+  "xgboost-ltr-v2": "LambdaMART · frozen v2",
   "random-v1": "Random baseline",
 };
 function App() {

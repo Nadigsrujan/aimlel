@@ -1,0 +1,476 @@
+{
+  "status": "development pilot on recorded repository changes",
+  "ranker": "change-ltr-v3",
+  "feature_schema": "v3-change-context-v1",
+  "feature_order": [
+    "directory_proximity",
+    "structural_proximity",
+    "cochange_jaccard",
+    "past_change_count_log",
+    "past_cochange_count_log",
+    "recency",
+    "temporal_decayed_cochange",
+    "recent_change_count",
+    "changes_in_history",
+    "temporal_history_present",
+    "symbol_graph_proximity",
+    "direct_caller_count",
+    "direct_inheritance_count",
+    "event_magnitude_log",
+    "changed_symbols",
+    "interface_change",
+    "behavior_change",
+    "inheritance_change",
+    "dependency_change",
+    "interface_x_callers",
+    "behavior_x_temporal",
+    "inheritance_x_hierarchy",
+    "dependency_x_imports"
+  ],
+  "protocol_sha256": "3616d1789969b44a1135ef3080c32729948e1fb4f136d308bfd9d65e53ea2fbf",
+  "model_sha256": "ef74ecc19d7a0d114b39f88a70ccbfdbac762836eb7515d5a9ede7ade50a7704",
+  "seed_baseline_sha256": "ab804e9f23166f4b1f6b6072f13edce53f3b4a2822bed1ff2a7400c8008612e7",
+  "training": {
+    "protocol": "v3-development-pilot-v1",
+    "seed": 17,
+    "train": [
+      "pallets/flask",
+      "encode/httpx",
+      "pallets/werkzeug"
+    ],
+    "validation": [
+      "fastapi/fastapi",
+      "sqlalchemy/sqlalchemy"
+    ],
+    "queries_per_train_repository": 8,
+    "queries_per_validation_repository": 4,
+    "maximum_candidate_negatives": 100,
+    "model": {
+      "n_estimators": 48,
+      "max_depth": 3,
+      "learning_rate": 0.07,
+      "n_jobs": 2
+    }
+  },
+  "train_queries": [
+    {
+      "repo": "pallets/flask",
+      "target": "329c32b916938d33fec41f40eb7ed854bf0b3e2b",
+      "parent": "41cb747cd5a9b43da43bf809ad974722542603db",
+      "seed": "tests/test_testing.py",
+      "positives": 1,
+      "candidates": 82,
+      "categories": [
+        "internal_implementation_change"
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "target": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+      "parent": "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35",
+      "seed": "tests/test_json_tag.py",
+      "positives": 5,
+      "candidates": 82,
+      "categories": [
+        "decorator_change",
+        "import_change"
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "target": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "parent": "3596b1ab61cea85edb8970e83ff61daa073facf8",
+      "seed": "tests/test_basic.py",
+      "positives": 1,
+      "candidates": 82,
+      "categories": [
+        "decorator_change",
+        "import_change"
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "target": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "parent": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "seed": "tests/test_basic.py",
+      "positives": 1,
+      "candidates": 82,
+      "categories": [
+        "decorator_change"
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "target": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "parent": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+      "seed": "tests/test_testing.py",
+      "positives": 1,
+      "candidates": 82,
+      "categories": [
+        "added_function"
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "target": "8b4fd5d18611e63080b826ecfefe8659dba7d2e4",
+      "parent": "6a2f545bfd8ed31e19066a299296917e034aca58",
+      "seed": "tests/test_views.py",
+      "positives": 1,
+      "candidates": 82,
+      "categories": [
+        "exception_change",
+        "import_change"
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "target": "5ce121dd841e2dc2594d0ed3954278f4101d3521",
+      "parent": "8285adf5a4f572dbf7a0a3b8f3a96ca0b19c50a4",
+      "seed": "tests/test_cli.py",
+      "positives": 1,
+      "candidates": 82,
+      "categories": [
+        "ambiguous_symbol_identity",
+        "import_change",
+        "internal_implementation_change"
+      ]
+    },
+    {
+      "repo": "pallets/flask",
+      "target": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+      "parent": "2ac89889f4cc330eabd50f295dcef02828522c69",
+      "seed": "tests/test_reqctx.py",
+      "positives": 1,
+      "candidates": 82,
+      "categories": [
+        "added_function",
+        "deleted_class",
+        "deleted_function",
+        "import_change"
+      ]
+    },
+    {
+      "repo": "encode/httpx",
+      "target": "ae1b9f66238f75ced3ced5e4485408435de10768",
+      "parent": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+      "seed": "httpx/_auth.py",
+      "positives": 1,
+      "candidates": 59,
+      "categories": [
+        "module_implementation_change"
+      ]
+    },
+    {
+      "repo": "encode/httpx",
+      "target": "4189b7f051c6c51ce74c3bee1a5f269f9c50c6b2",
+      "parent": "e70d0b08c929e5140e38aa92a419de0c6d494148",
+      "seed": "httpx/_models.py",
+      "positives": 1,
+      "candidates": 59,
+      "categories": [
+        "ambiguous_symbol_identity",
+        "exception_change"
+      ]
+    },
+    {
+      "repo": "encode/httpx",
+      "target": "80960fa31918d7663c3f4c3ad61661cf0e80628f",
+      "parent": "a33c87852b8a0dddc65e5f739af1e0a6fca4b91f",
+      "seed": "httpx/_types.py",
+      "positives": 4,
+      "candidates": 59,
+      "categories": [
+        "module_implementation_change"
+      ]
+    },
+    {
+      "repo": "encode/httpx",
+      "target": "a33c87852b8a0dddc65e5f739af1e0a6fca4b91f",
+      "parent": "ce7e14da27abba6574be9b3ea7cd5990556a9343",
+      "seed": "httpx/_types.py",
+      "positives": 1,
+      "candidates": 59,
+      "categories": [
+        "import_change"
+      ]
+    },
+    {
+      "repo": "encode/httpx",
+      "target": "47f4a96ffaaaa07dca1614409549b5d7a6e7af49",
+      "parent": "189fc4bcbe5f314128775dec66a616ac9a31ad48",
+      "seed": "tests/test_decoders.py",
+      "positives": 2,
+      "candidates": 59,
+      "categories": [
+        "added_function"
+      ]
+    },
+    {
+      "repo": "encode/httpx",
+      "target": "7b19cd5f4b749064c6452892a5e58a3758da1d1b",
+      "parent": "b47d94c90445921dc74f42c8390a474892c3f097",
+      "seed": "tests/test_utils.py",
+      "positives": 3,
+      "candidates": 59,
+      "categories": [
+        "deleted_function"
+      ]
+    },
+    {
+      "repo": "encode/httpx",
+      "target": "1805ee0d22f96e2b29f0500dd3076e10020004bf",
+      "parent": "41597adffa9d34171a63f7511fc0f702558dd08c",
+      "seed": "tests/test_config.py",
+      "positives": 7,
+      "candidates": 59,
+      "categories": [
+        "deleted_function",
+        "internal_implementation_change"
+      ]
+    },
+    {
+      "repo": "encode/httpx",
+      "target": "41597adffa9d34171a63f7511fc0f702558dd08c",
+      "parent": "6212e8fa3bf90154b891c7721f6d29737caac861",
+      "seed": "tests/test_utils.py",
+      "positives": 3,
+      "candidates": 59,
+      "categories": [
+        "deleted_function"
+      ]
+    },
+    {
+      "repo": "pallets/werkzeug",
+      "target": "c2bc20f67343e8997c6582c57a0cc6c5f4f45556",
+      "parent": "242a7380abcc325c7f0bc8f44eaf51377d6b5d8f",
+      "seed": "tests/test_http.py",
+      "positives": 4,
+      "candidates": 141,
+      "categories": [
+        "added_function",
+        "deleted_function",
+        "import_change"
+      ]
+    },
+    {
+      "repo": "pallets/werkzeug",
+      "target": "5cc9af729ff838790b6729c5d6a23a37345165a7",
+      "parent": "6c4c680f5392342a68065114987f39160388064c",
+      "seed": "tests/test_routing.py",
+      "positives": 3,
+      "candidates": 141,
+      "categories": [
+        "exception_change",
+        "internal_implementation_change",
+        "return_expression_change"
+      ]
+    },
+    {
+      "repo": "pallets/werkzeug",
+      "target": "6c4c680f5392342a68065114987f39160388064c",
+      "parent": "009eb5242652216fcdbe3e20eca08c7c0ce6c5da",
+      "seed": "tests/test_exceptions.py",
+      "positives": 1,
+      "candidates": 141,
+      "categories": [
+        "decorator_change"
+      ]
+    },
+    {
+      "repo": "pallets/werkzeug",
+      "target": "5b68c736ff07163c84454d305d67d9e1f473481f",
+      "parent": "21b45dbd33501e9dc576292f7ff1afe3e1559a97",
+      "seed": "tests/test_wrappers.py",
+      "positives": 3,
+      "candidates": 141,
+      "categories": [
+        "added_function",
+        "control_flow_change",
+        "deleted_function",
+        "exception_change",
+        "import_change",
+        "internal_implementation_change",
+        "signature_change"
+      ]
+    },
+    {
+      "repo": "pallets/werkzeug",
+      "target": "21b45dbd33501e9dc576292f7ff1afe3e1559a97",
+      "parent": "665e760ca6325a348ce03e5cf780b17e4be01848",
+      "seed": "tests/test_wrappers.py",
+      "positives": 1,
+      "candidates": 141,
+      "categories": [
+        "control_flow_change",
+        "deleted_function",
+        "exception_change"
+      ]
+    },
+    {
+      "repo": "pallets/werkzeug",
+      "target": "864cde89a2f5ad2ae2f03453ec1c8b41a434f44f",
+      "parent": "ce52388246d936600a0de36de221eb4e2b8bf232",
+      "seed": "tests/test_exceptions.py",
+      "positives": 3,
+      "candidates": 141,
+      "categories": [
+        "added_function",
+        "deleted_class",
+        "deleted_function",
+        "import_change"
+      ]
+    },
+    {
+      "repo": "pallets/werkzeug",
+      "target": "e49785c25326ae73269c4363331b9a788f702be2",
+      "parent": "ac7d7dd8a4dc0755ada16f7105afd14f736da831",
+      "seed": "src/werkzeug/wsgi.py",
+      "positives": 2,
+      "candidates": 141,
+      "categories": [
+        "added_function",
+        "control_flow_change",
+        "deleted_function",
+        "module_implementation_change",
+        "return_expression_change"
+      ]
+    },
+    {
+      "repo": "pallets/werkzeug",
+      "target": "5ab01003c364a41a5a49bbe03ecc8869f6c9ec6c",
+      "parent": "92229dc4167511fd75055002acc49bd7e297ce81",
+      "seed": "src/werkzeug/serving.py",
+      "positives": 1,
+      "candidates": 141,
+      "categories": [
+        "control_flow_change",
+        "module_implementation_change",
+        "return_expression_change"
+      ]
+    }
+  ],
+  "validation_queries": [
+    {
+      "repo": "fastapi/fastapi",
+      "target": "f02ef4900bacc28942a051b95b9719c5002a7858",
+      "parent": "69ddc2badf9da1123bba4d360225ae6b085985f6",
+      "seed": "tests/test_union_form_normalization.py",
+      "positives": 6,
+      "candidates": 1215,
+      "categories": [
+        "added_class",
+        "added_function",
+        "deleted_function",
+        "exception_change",
+        "internal_implementation_change"
+      ],
+      "change-ltr-v3": 0.3333333333333333,
+      "xgboost-ltr-v2": 0.3333333333333333
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "target": "f90d0369380a539c673b1bbbbd86535b8cdee746",
+      "parent": "80c8742d141e67beaf747343405c8facf999bc0c",
+      "seed": "tests/test_forms_optional_unions.py",
+      "positives": 1,
+      "candidates": 1215,
+      "categories": [
+        "control_flow_change",
+        "exception_change"
+      ],
+      "change-ltr-v3": 1.0,
+      "xgboost-ltr-v2": 1.0
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "target": "e42ac0a13459086f42d96eab13748303bcfa78e7",
+      "parent": "addd0778e996cf886972b8024113d79f8d0a3580",
+      "seed": "tests/test_union_form_normalization.py",
+      "positives": 1,
+      "candidates": 1211,
+      "categories": [
+        "added_function",
+        "decorator_change",
+        "deleted_function",
+        "import_change",
+        "signature_change"
+      ],
+      "change-ltr-v3": 1.0,
+      "xgboost-ltr-v2": 1.0
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "target": "91a335ce946c7a832da973f2acf69b8876594216",
+      "parent": "ce6ee83e5411b98582e996e47edf7870418a68f4",
+      "seed": "tests/test_tutorial/test_request_form_models/test_tutorial004.py",
+      "positives": 10,
+      "candidates": 1211,
+      "categories": [
+        "exception_change"
+      ],
+      "change-ltr-v3": 0.2,
+      "xgboost-ltr-v2": 0.2
+    },
+    {
+      "repo": "sqlalchemy/sqlalchemy",
+      "target": "bbf3c354ea3eb1b7c1c7539fdd81b9498de115a5",
+      "parent": "7663f5c48a2b2bbad70d3d79a86ae098605bb315",
+      "seed": "test/sql/test_operators.py",
+      "positives": 1,
+      "candidates": 675,
+      "categories": [
+        "added_class",
+        "added_function"
+      ],
+      "change-ltr-v3": 0.0,
+      "xgboost-ltr-v2": 1.0
+    },
+    {
+      "repo": "sqlalchemy/sqlalchemy",
+      "target": "47615a8485df63681fb8541a3764c48b995245d1",
+      "parent": "10f4d1e2d706a7722ca78e79ce05b00333a7aa5b",
+      "seed": "test/typing/plain_files/inspection_inspect.py",
+      "positives": 1,
+      "candidates": 675,
+      "categories": [
+        "added_class",
+        "added_function",
+        "import_change"
+      ],
+      "change-ltr-v3": 0.0,
+      "xgboost-ltr-v2": 0.0
+    },
+    {
+      "repo": "sqlalchemy/sqlalchemy",
+      "target": "735a63081348ac9df0605359ee01e15911102923",
+      "parent": "7663f5c48a2b2bbad70d3d79a86ae098605bb315",
+      "seed": "test/engine/test_logging.py",
+      "positives": 1,
+      "candidates": 675,
+      "categories": [
+        "added_function",
+        "import_change"
+      ],
+      "change-ltr-v3": 1.0,
+      "xgboost-ltr-v2": 1.0
+    },
+    {
+      "repo": "sqlalchemy/sqlalchemy",
+      "target": "df5fa627fb37b4b7cda15e4c6fc8b2efb1ba1bd1",
+      "parent": "7663f5c48a2b2bbad70d3d79a86ae098605bb315",
+      "seed": "test/orm/test_selectin_relations.py",
+      "positives": 2,
+      "candidates": 675,
+      "categories": [
+        "added_function",
+        "ambiguous_symbol_identity"
+      ],
+      "change-ltr-v3": 0.0,
+      "xgboost-ltr-v2": 0.5
+    }
+  ],
+  "validation_macro_recall_at_5": {
+    "change-ltr-v3": 0.44166666666666665,
+    "xgboost-ltr-v2": 0.6291666666666667
+  }
+}

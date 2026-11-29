@@ -11,10 +11,12 @@ import {
 import CodeMetropolis from "./CodeMetropolis.jsx";
 import SymbolSource from "./SymbolSource.jsx";
 import ImpactResults from "./ImpactResults.jsx";
+import ChangeWorkbench from "./ChangeWorkbench.jsx";
 const pages = [
   "Command Deck",
   "Code Metropolis",
   "Impact Lab",
+  "Change Intelligence",
   "Evolution Observatory",
   "Evidence & Explainability",
   "Test Constellation",
@@ -50,7 +52,8 @@ export default function Observatory({ repo, onJobs, onResearch }) {
     [mri, setMRI] = useState(false),
     [entity, setEntity] = useState(""),
     [diff, setDiff] = useState(""),
-    [outcome, setOutcome] = useState(null);
+    [outcome, setOutcome] = useState(null),
+    [changeOverlay, setChangeOverlay] = useState(null);
   const cameraBus = useMemo(() => ({ listeners: new Set(), state: null }), []);
   const generation = useRef(0),
     readingRequest = useRef(0),
@@ -62,6 +65,7 @@ export default function Observatory({ repo, onJobs, onResearch }) {
     setActiveSeed(0);
     setHistoricalGraph(null);
     setComparison(null);
+    setChangeOverlay(null);
     setHistory([]);
     cameraBus.state = null;
     setBusy(false);
@@ -337,7 +341,7 @@ export default function Observatory({ repo, onJobs, onResearch }) {
                 onChange={(e) => setRanker(e.target.value)}
               >
                 {models.map((m) => (
-                  <option key={m}>{m}</option>
+                  <option key={m} value={m}>{m === "xgboost-ltr-v2" ? "LambdaMART · frozen v2" : m}</option>
                 ))}
               </select>
             </label>
@@ -392,12 +396,21 @@ export default function Observatory({ repo, onJobs, onResearch }) {
           )}
           {["Command Deck", "Code Metropolis"].includes(page) && (
             <>
+              {changeOverlay && (
+                <p className="result-note">
+                  {changeOverlay.runtimeCoverage
+                    ? "Observed patched-run coverage on the pinned source map."
+                    : "V3 proposed-change ranking on the pinned source map."}{" "}
+                  <button className="secondary" onClick={() => setChangeOverlay(null)}>Clear V3 overlay</button>
+                </p>
+              )}
               <CodeMetropolis
-                graph={displayGraph}
+                graph={changeOverlay ? graph : displayGraph}
                 selected={selected}
                 onSelect={setSelected}
                 onSelectEntity={setEntity}
-                result={shown}
+                result={changeOverlay || shown}
+                coveragePaths={changeOverlay?.runtimeCoverage}
                 mode="city"
               />
               <button
@@ -410,12 +423,12 @@ export default function Observatory({ repo, onJobs, onResearch }) {
               </button>
               {terrain && (
                 <RiskTerrain
-                  graph={displayGraph}
-                  result={shown}
+                  graph={changeOverlay ? graph : displayGraph}
+                  result={changeOverlay || shown}
                   onSelect={setSelected}
                 />
               )}
-              {!result && terrain && (
+              {!result && !changeOverlay && terrain && (
                 <p>
                   No prediction yet; neutral baseline heights carry no risk
                   claim.
@@ -455,28 +468,51 @@ export default function Observatory({ repo, onJobs, onResearch }) {
               </button>
               {mri && (
                 <CodeMRI
-                  graph={displayGraph}
+                  graph={changeOverlay ? graph : displayGraph}
                   path={selected}
                   onEntity={setEntity}
                 />
               )}
               <p className="result-note">
-                Selecting a function opens its real source through the entity
-                selector. Forecasts use its owning file; no function-level
-                accuracy is claimed.
+                Use the entity selector to open the pinned source for a function.
+                Change Intelligence provides separate file and symbol rankings.
               </p>
               <SymbolSource
-                key={repo + selected + displayGraph.revision + entity}
+                key={repo + selected + (changeOverlay ? graph : displayGraph).revision + entity}
                 initialEntity={entity}
                 result={{
                   repo,
-                  graph_revision: displayGraph.revision,
-                  entities: displayGraph.nodes,
+                  graph_revision: (changeOverlay ? graph : displayGraph).revision,
+                  entities: (changeOverlay ? graph : displayGraph).nodes,
                 }}
                 path={selected}
               />
             </section>
           )}
+          <div hidden={page !== "Change Intelligence"}>
+            <ChangeWorkbench
+              key={repo + graph.revision}
+              repo={repo}
+              graph={graph}
+              selectedPath={selected}
+              onOverlay={(value) => {
+                const covered = value.runtimeCoverage?.find((path) =>
+                  graph.nodes.some((item) => item.kind === "file" && item.path === path),
+                );
+                setChangeOverlay(value);
+                setEntity("");
+                setSelected(value.seed || covered || "");
+                setPage("Code Metropolis");
+              }}
+              onSelectPath={(path, symbol, forecast) => {
+                const node = symbol && graph.nodes.find((item) => item.path === path && item.qualified_name === symbol);
+                setEntity(node?.id || "");
+                if (forecast) setChangeOverlay(forecast);
+                setSelected(path);
+                setPage("Code Metropolis");
+              }}
+            />
+          </div>
           {page === "Impact Lab" && (
             <>
               <section className="analysis-panel">
@@ -629,9 +665,15 @@ export default function Observatory({ repo, onJobs, onResearch }) {
                           </p>
                           <ul>
                             {outcome.paths.map((p) => (
-                              <li key={p}>{p}</li>
+                              <li key={p}>{p} · {shown?.candidates.some((row) => row.path === p) ? "found in shown ranks" : "missed by shown ranks"}</li>
                             ))}
                           </ul>
+                          {!!outcome.paths.length && (
+                            <p>Recall among shown files:{" "}
+                              {((100 * outcome.paths.filter((p) =>
+                                shown?.candidates.some((row) => row.path === p)).length) / outcome.paths.length).toFixed(1)}%
+                            </p>
+                          )}
                           <p>
                             Observed co-change is a historical label, not proof
                             of runtime breakage.
