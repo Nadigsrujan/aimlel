@@ -128,6 +128,7 @@ def verify(directory):
         plan = response(
             client.post("/api/v3/runtime/plan", json={"job": job, "seconds": 30}), 200
         )
+        extended = exercise(client, job) if EXTENDED else None
     result = state["result"]
     assert result["outcomes"]["newly_failed"] == [IDS[0]], result["outcomes"]
     assert result["outcomes"]["still_passing"] == [IDS[1]], result["outcomes"]
@@ -144,11 +145,88 @@ def verify(directory):
             for link in result["coverage_graph"][stage]["links"]
         ), result["coverage_graph"][stage]
     assert not git("status", "--porcelain"), "The fixture working tree changed"
-    return {
+    report = {
         "repo": REPO,
         "patch_sha256": state["patch_sha256"],
         "verification": result,
         "plan": plan,
+    }
+    if extended:
+        report["extended"] = extended
+    return report
+
+
+EXTENDED = False
+
+
+def wait(client, job, limit=200):
+    deadline = time.monotonic() + limit
+    while time.monotonic() < deadline:
+        state = response(client.get(f"/api/v3/runtime/jobs/{job}"), 200)
+        if state["status"] == "processed":
+            return state
+        if state["status"] in {"failed", "cancelled"}:
+            raise RuntimeError(json.dumps(state))
+        time.sleep(0.5)
+    client.post(f"/api/v3/runtime/jobs/{job}/cancel")
+    raise RuntimeError(f"Job {job} did not finish within {limit} seconds")
+
+
+def exercise(client, job):
+    """Run the retry, stability, ordering and planning-basis routes for real."""
+    response(client.post(f"/api/v3/runtime/jobs/{job}/retry", json={"approved": False}), 422)
+    response(
+        client.post(
+            f"/api/v3/runtime/jobs/{job}/retry",
+            json={"approved": True, "tests": ["test_pricing.py::not_in_the_original"]},
+        ),
+        422,
+    )
+    retries = []
+    for _ in range(2):
+        started = time.monotonic()
+        retry = response(
+            client.post(f"/api/v3/runtime/jobs/{job}/retry", json={"approved": True}), 202
+        )["job"]
+        state = wait(client, retry)
+        retries.append(
+            {
+                "job": retry,
+                "attempt": state.get("attempt"),
+                "retry_of": state.get("retry_of"),
+                "seconds": round(time.monotonic() - started, 2),
+                "outcomes": state["result"]["outcomes"],
+                "failure_classes": state["result"].get("failure_classes"),
+            }
+        )
+    stability = response(client.get(f"/api/v3/runtime/jobs/{job}/stability"), 200)
+    assert stability["attempts"] == 3, stability
+    orderings = response(
+        client.post("/api/v3/runtime/orderings", json={"job": job, "seconds": 30, "seed": 17}),
+        200,
+    )
+    bases = {
+        basis: response(
+            client.post(
+                "/api/v3/runtime/plan", json={"job": job, "seconds": 30, "basis": basis}
+            ),
+            200,
+        )
+        for basis in ("parent", "context", "patched")
+    }
+    return {
+        "retries": retries,
+        "stability": stability,
+        "orderings": orderings,
+        "bases": {
+            basis: {
+                "selected": [row["test"] for row in value["selected"]],
+                "covered": value["covered_changed_lines"],
+                "eligible": value["eligible_changed_lines"],
+                "coverage_source": value["coverage_source"],
+            }
+            for basis, value in bases.items()
+        },
     }
 
 
@@ -157,7 +235,14 @@ def main():
     parser.add_argument(
         "--report", type=Path, help="Write the observed fixture report to this file"
     )
+    parser.add_argument(
+        "--extended",
+        action="store_true",
+        help="Also run two approved retries, stability, ordering comparison and every planning basis",
+    )
     args = parser.parse_args()
+    global EXTENDED
+    EXTENDED = args.extended
     with tempfile.TemporaryDirectory(prefix="nc-v3-fixture-") as temporary:
         report = verify(Path(temporary))
     if args.report:

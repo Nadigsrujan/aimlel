@@ -82,6 +82,7 @@ export function buildPlan({ forecast, job, budget, orderings, stability }) {
       rank: i + 1,
       path: row.path,
       score: row.score,
+      calibrated_probability: row.calibrated_probability ?? null,
       label: "prediction",
       resolved_path: row.evidence?.import_path || [],
       past_commits: row.evidence?.past_commits || [],
@@ -157,7 +158,11 @@ export function buildPlan({ forecast, job, budget, orderings, stability }) {
         : {}),
     },
     limitations: [
-      "Scores order files for inspection; they are not probabilities.",
+      forecast.calibration
+        ? "Raw scores are not probabilities. The calibrated co-edit chance for the top 10 comes from " +
+          forecast.calibration.source +
+          "; it estimates historical co-editing, not test failure."
+        : "Scores order files for inspection; they are not probabilities.",
       "Rankings were trained on historical co-edits, not on test failures.",
       "Static links are resolved conservatively; dynamic dispatch is missed.",
       ...(attached
@@ -208,6 +213,9 @@ export function sections(plan) {
           f.path +
           " · score " +
           fmt(f.score) +
+          (f.calibrated_probability === null || f.calibrated_probability === undefined
+            ? ""
+            : " · calibrated co-edit chance " + Math.round(100 * f.calibrated_probability) + "%") +
           " · path " +
           (f.resolved_path.join(" → ") || "none resolved") +
           " · " +

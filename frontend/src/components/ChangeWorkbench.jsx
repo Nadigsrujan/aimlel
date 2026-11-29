@@ -7,6 +7,7 @@ import PropagationFlow from "./PropagationFlow.jsx";
 import RankedSymbols from "./RankedSymbols.jsx";
 import ScenarioTwins from "./ScenarioTwins.jsx";
 import CandidateReview from "./CandidateReview.jsx";
+import FeedbackPanel from "./FeedbackPanel.jsx";
 import { buildPlan, toHtml, toJson, toMarkdown } from "../v3/plan.js";
 
 const operations = [
@@ -715,7 +716,17 @@ export default function ChangeWorkbench({
           )}
           {selected && (
             <p className="result-note">
-              Raw score {selected.score.toFixed(5)} · Earlier shared commits{" "}
+              Raw score {selected.score.toFixed(5)}
+              {selected.calibrated_probability !== undefined && result.calibration && (
+                <>
+                  {" "}
+                  · <abbr title={result.calibration.target + ". " + result.calibration.source + "."}>
+                    Calibrated co-edit chance
+                  </abbr>{" "}
+                  {(100 * selected.calibrated_probability).toFixed(0)}%
+                </>
+              )}{" "}
+              · Earlier shared commits{" "}
               {selected.evidence.past_commits.length}
               {selected.temporal && (
                 <>
@@ -738,6 +749,13 @@ export default function ChangeWorkbench({
               key={result.id + selected.path}
               scenario={result.id}
               path={selected.path}
+            />
+          )}
+          {result.id && (
+            <FeedbackPanel
+              key={"feedback" + result.id}
+              scenario={result.id}
+              selected={selected?.path}
             />
           )}
           <RankedSymbols

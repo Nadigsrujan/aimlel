@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import ResearchExtended from "./ResearchExtended.jsx";
 import { api } from "../api/client.js";
 
 const percent = (value) => (100 * value).toFixed(1) + "%";
@@ -233,6 +234,7 @@ export default function ResearchV3() {
             "Save a review on a forecast to see its count here."}
         </p>
       )}
+      <ResearchExtended />
     </section>
   );
 }

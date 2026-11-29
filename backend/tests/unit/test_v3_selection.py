@@ -180,6 +180,28 @@ class RetryRouteTests(unittest.TestCase):
         self.assertEqual(started, [1])
         self.assertEqual(self.client.post(f"/api/v3/runtime/jobs/{retried['job']}/retry", json={"approved": True}).status_code, 409)
 
+    def test_repeated_retries_number_attempts_across_the_family(self):
+        job = self.finished(patch="p", tests=["t.py::a"], attempt=1, result={})
+        self.finished(patch="p", tests=["t.py::a"], attempt=2, retry_of=job, result={})
+
+        class Snap:
+            def __init__(self, core, repo, revision):
+                self.repo, self.revision = repo, revision
+
+            def source(self, path, missing_ok=False):
+                return ""
+
+        with (
+            patch.object(runtime, "status", return_value={"available": True, "image": "i", "endpoint": "e"}),
+            patch.object(runtime, "Snapshot", Snap),
+            patch.object(runtime.patches, "entries", return_value={}),
+            patch.object(runtime, "archive", return_value=""),
+            patch.object(runtime.threading, "Thread", return_value=SimpleNamespace(start=lambda: None)),
+        ):
+            response = self.client.post(f"/api/v3/runtime/jobs/{job}/retry", json={"approved": True})
+        self.assertEqual(response.status_code, 202, response.text)
+        self.assertEqual((response.json()["retry_of"], response.json()["attempt"]), (job, 3))
+
     def test_stability_collects_the_original_and_its_retries(self):
         verification = FIXTURE["verification"]
         first = self.finished(patch="p", tests=["x"], attempt=1, result=verification)

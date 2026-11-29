@@ -86,6 +86,34 @@ class GraphDiffTests(unittest.TestCase):
         patched_paths = {n["path"] for n in result["patched_graph"]["nodes"] if n["kind"] == "function"}
         self.assertIn("pkg/service.py", patched_paths)
 
+    def test_syntax_error_uses_the_labelled_tree_sitter_fallback(self):
+        patch = chr(10).join([
+            "--- a/pkg/service.py",
+            "+++ b/pkg/service.py",
+            "@@ -1,6 +1,9 @@",
+            " def route(value):",
+            "     return value",
+            " ",
+            " ",
+            " def legacy():",
+            "-    return 0",
+            "+    return (",
+            "+",
+            "+def added():",
+            "+    return 3",
+            "",
+        ])
+        result = graphdiff.diff(Repo(), patch)
+        unparsed = result["unparsed"][0]
+        self.assertEqual((unparsed["path"], unparsed["side"]), ("pkg/service.py", "after"))
+        self.assertTrue(unparsed["fallback"].startswith("tree-sitter"))
+        self.assertTrue(unparsed["error_lines"]["after"])
+        self.assertEqual(unparsed["error_lines"]["before"], [])
+        # route is outside the error region and is unchanged, so it is not reported.
+        changed = {row["symbol"]: row for row in result["symbols"]["changed"]}
+        self.assertNotIn("route", changed)
+        self.assertEqual(changed["legacy"]["confidence"], "partial")
+
     def test_same_body_under_a_new_name_is_only_a_rename_candidate(self):
         patch = "--- a/pkg/service.py\n+++ b/pkg/service.py\n@@ -1,2 +1,2 @@\n-def route(value):\n+def handle(value):\n     return value\n"
         result = graphdiff.diff(Repo(), patch)

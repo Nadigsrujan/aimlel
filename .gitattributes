@@ -16,3 +16,4 @@ backend/src/neural_cartographer/graph/relations.py text eol=lf
 configs/experiments/v4-*.json text eol=lf
 scripts/research_v4.py text eol=lf
 scripts/v4/*.py text eol=lf
+artifacts/v4/*.json text eol=lf

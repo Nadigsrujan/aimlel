@@ -1,0 +1,2235 @@
+{
+  "E1_calibration": {
+    "adopted": true,
+    "development_positive_rate": 0.11166666666666666,
+    "fit_candidates": 600,
+    "isotonic_minus_reference_brier": {
+      "difference": -0.1251643763067424,
+      "interval_95": [
+        -0.16235717800746077,
+        -0.08427817747623102
+      ],
+      "queries": 40,
+      "repositories": 4
+    },
+    "methods": {
+      "isotonic": {
+        "brier": {
+          "macro": 0.09780148498114949,
+          "per_repository": {
+            "hynek/structlog": 0.13705186641024433,
+            "pallets/jinja": 0.10662185702890972,
+            "python-jsonschema/jsonschema": 0.06899641889958985,
+            "tox-dev/tox": 0.07853579758585405
+          }
+        },
+        "ece_10_equal_mass": 0.0742308253106668,
+        "reliability": [
+          {
+            "count": 40,
+            "mean_probability": 0.001,
+            "observed_rate": 0.05
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.001,
+            "observed_rate": 0.025
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.0553,
+            "observed_rate": 0.025
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.0661,
+            "observed_rate": 0.075
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.0675,
+            "observed_rate": 0.0
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.0847,
+            "observed_rate": 0.2
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.0879,
+            "observed_rate": 0.0
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.1629,
+            "observed_rate": 0.25
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.1861,
+            "observed_rate": 0.3
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.4334,
+            "observed_rate": 0.275
+          }
+        ]
+      },
+      "platt": {
+        "brier": {
+          "macro": 0.09449720323374404,
+          "per_repository": {
+            "hynek/structlog": 0.13695763313719791,
+            "pallets/jinja": 0.09976866262322488,
+            "python-jsonschema/jsonschema": 0.0660042666575931,
+            "tox-dev/tox": 0.07525825051696028
+          }
+        },
+        "ece_10_equal_mass": 0.04131835982735152,
+        "reliability": [
+          {
+            "count": 40,
+            "mean_probability": 0.0254,
+            "observed_rate": 0.0
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.0314,
+            "observed_rate": 0.075
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.04,
+            "observed_rate": 0.025
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.0525,
+            "observed_rate": 0.025
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.0667,
+            "observed_rate": 0.075
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.0984,
+            "observed_rate": 0.075
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.1281,
+            "observed_rate": 0.1
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.1692,
+            "observed_rate": 0.25
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.2346,
+            "observed_rate": 0.3
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.3706,
+            "observed_rate": 0.275
+          }
+        ]
+      },
+      "reference": {
+        "brier": {
+          "macro": 0.2229658612878919,
+          "per_repository": {
+            "hynek/structlog": 0.17627382065123037,
+            "pallets/jinja": 0.26714955471380963,
+            "python-jsonschema/jsonschema": 0.15719631028531744,
+            "tox-dev/tox": 0.2912437595012101
+          }
+        },
+        "ece_10_equal_mass": 0.3532168897803541,
+        "reliability": [
+          {
+            "count": 40,
+            "mean_probability": 0.2688,
+            "observed_rate": 0.0
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.2988,
+            "observed_rate": 0.075
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.3352,
+            "observed_rate": 0.025
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.3795,
+            "observed_rate": 0.025
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.42,
+            "observed_rate": 0.075
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.4903,
+            "observed_rate": 0.075
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.5407,
+            "observed_rate": 0.1
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.5936,
+            "observed_rate": 0.25
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.6584,
+            "observed_rate": 0.3
+          },
+          {
+            "count": 40,
+            "mean_probability": 0.7469,
+            "observed_rate": 0.275
+          }
+        ]
+      }
+    },
+    "platt_coefficients": [
+      1.4875027551259505,
+      -2.1624883830415973
+    ],
+    "primary_platt_minus_reference_brier": {
+      "difference": -0.12846865805414784,
+      "interval_95": [
+        -0.16482209840141065,
+        -0.08957426480538692
+      ],
+      "queries": 40,
+      "repositories": 4
+    },
+    "test_positive_rate": 0.12
+  },
+  "E2_intent_encoder": {
+    "adopted": false,
+    "cost": {
+      "median_bm25_query_seconds": 0.0043605000246316195,
+      "median_preparation_seconds": 0.09144639997975901,
+      "p95_query_seconds": 0.005457799998112023
+    },
+    "evaluable_queries": 33,
+    "hybrid_minus_bm25_recall_at_10": {
+      "difference": 0.011882716049382715,
+      "interval_95": [
+        -0.02638888888888889,
+        0.06373456790123458
+      ],
+      "queries": 33,
+      "repositories": 4
+    },
+    "label_coverage": 0.6878980891719745,
+    "metrics": {
+      "bm25": {
+        "mrr": 0.29036779835390947,
+        "recall_at_1": 0.07091750841750841,
+        "recall_at_10": 0.22326038159371492,
+        "recall_at_5": 0.18201809764309762
+      },
+      "hybrid": {
+        "mrr": 0.28167060019727436,
+        "recall_at_1": 0.046727693602693604,
+        "recall_at_10": 0.23514309764309765,
+        "recall_at_5": 0.194209455667789
+      },
+      "lsa": {
+        "mrr": 0.3443378070174322,
+        "recall_at_1": 0.10089436026936027,
+        "recall_at_10": 0.30057519640852975,
+        "recall_at_5": 0.20943462401795734
+      }
+    },
+    "primary_lsa_minus_bm25_recall_at_10": {
+      "difference": 0.07731481481481481,
+      "interval_95": [
+        -0.013425925925925928,
+        0.17962962962962964
+      ],
+      "queries": 33,
+      "repositories": 4
+    },
+    "skipped": {
+      "no exact changed existing definition": 5,
+      "subject shorter than three terms": 2
+    }
+  },
+  "E3_temporal_gnn": {
+    "adopted": false,
+    "metrics": {
+      "change-ltr-v3": {
+        "ndcg_at_10": {
+          "macro": 0.6009853890044732,
+          "per_repository": {
+            "hynek/structlog": 0.6974699251765261,
+            "pallets/jinja": 0.31504856480978594,
+            "python-jsonschema/jsonschema": 0.9396290390560079,
+            "tox-dev/tox": 0.45179402697557297
+          }
+        },
+        "recall_at_5": {
+          "macro": 0.6064285714285714,
+          "per_repository": {
+            "hynek/structlog": 0.6523809523809524,
+            "pallets/jinja": 0.29,
+            "python-jsonschema/jsonschema": 0.9666666666666667,
+            "tox-dev/tox": 0.5166666666666666
+          }
+        }
+      },
+      "temporal-gnn-v4-exp": {
+        "ndcg_at_10": {
+          "macro": 0.5750019386653763,
+          "per_repository": {
+            "hynek/structlog": 0.6370073899331692,
+            "pallets/jinja": 0.3688973589111701,
+            "python-jsonschema/jsonschema": 0.7856131533257298,
+            "tox-dev/tox": 0.5084898524914361
+          }
+        },
+        "recall_at_5": {
+          "macro": 0.5760714285714286,
+          "per_repository": {
+            "hynek/structlog": 0.580952380952381,
+            "pallets/jinja": 0.3566666666666667,
+            "python-jsonschema/jsonschema": 0.8333333333333334,
+            "tox-dev/tox": 0.5333333333333333
+          }
+        }
+      },
+      "temporal-gnn-v4-exp-static-only": {
+        "ndcg_at_10": {
+          "macro": 0.6599590815158894,
+          "per_repository": {
+            "hynek/structlog": 0.777253979674865,
+            "pallets/jinja": 0.43339619011785296,
+            "python-jsonschema/jsonschema": 0.7658373459379021,
+            "tox-dev/tox": 0.6633488103329376
+          }
+        },
+        "recall_at_5": {
+          "macro": 0.6713095238095238,
+          "per_repository": {
+            "hynek/structlog": 0.6952380952380952,
+            "pallets/jinja": 0.49,
+            "python-jsonschema/jsonschema": 0.7333333333333333,
+            "tox-dev/tox": 0.7666666666666666
+          }
+        }
+      }
+    },
+    "primary_gnn_minus_v3_recall_at_5": {
+      "difference": -0.030357142857142853,
+      "interval_95": [
+        -0.1261904761904762,
+        0.07083333333333333
+      ],
+      "queries": 40,
+      "repositories": 4
+    },
+    "static_only_minus_v3_recall_at_5": {
+      "difference": 0.06488095238095239,
+      "interval_95": [
+        -0.07261904761904762,
+        0.20238095238095238
+      ],
+      "queries": 40,
+      "repositories": 4
+    },
+    "training_queries": 60,
+    "training_seconds": {
+      "static_only": 192.96341260004556,
+      "temporal": 193.09289299999364
+    }
+  },
+  "E4_test_failure_model": {
+    "requirement": "At least 200 approved, genuine baseline-versus-patched observations across at least 5 repositories with at least 20 newly failing cases. The project currently has one authored fixture.",
+    "status": "Not run by design."
+  },
+  "development_queries": {
+    "Textualize/rich": 12,
+    "celery/celery": 12,
+    "psf/requests": 12,
+    "pydantic/pydantic": 12,
+    "pytest-dev/pytest": 12
+  },
+  "freeze_sha256": "370ea98872792ea7394d4a6be391a28efff75856ecbded91c9411ceaaca8e12f",
+  "mean_test_query_seconds": 3.689301099999284,
+  "protocol": "v4-exploratory-v1",
+  "queries": [
+    {
+      "brier": {
+        "isotonic": 0.013778361916691354,
+        "platt": 0.032192764561746016,
+        "reference": 0.13500253160585599
+      },
+      "categories": [
+        "import_change",
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 45,
+        "candidates": 160,
+        "cost": {
+          "bm25_query_seconds": 0.002222699986305088,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.04788099997676909,
+          "lsa_query_seconds": 0.0011545000015757978
+        },
+        "labels": [
+          "0009c6e6a00a926336a435df799602923712ebbe8870d740a79db6ffbc121bbe",
+          "13f3bebb752cc918664fc48a6633eddeaff280f7354ba9c9f7208dfd35815ace",
+          "34016c9e3fc1cd8a9623f5f093426e7a5c631b66b18f592ea4ffa97ac3dbd079",
+          "a3d5f50be311853fb165b231d1c24736ed9a976c787634fdf90a37a28816cd37",
+          "d1ac55677124cb6b96f2d7a39827f035b8d729601755b92b153a885aeaa3c8f6"
+        ],
+        "labels_in_candidates": 2,
+        "subject": "Rename StdlibFormatEventRenderer to PositionalArgumentsFormatter"
+      },
+      "parent": "0b7e7bdbd6450ab729871c3a07c702430f3506e1",
+      "repo": "hynek/structlog",
+      "seconds": 1.8309797000256367,
+      "seed": "tests/test_stdlib.py",
+      "target": "93042474cb494653c7f91f460206fbafc7e84953"
+    },
+    {
+      "brier": {
+        "isotonic": 0.014839084799424432,
+        "platt": 0.029545618603009506,
+        "reference": 0.1408459588577598
+      },
+      "categories": [
+        "added_function",
+        "exception_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 11,
+        "candidates": 381,
+        "cost": {
+          "bm25_query_seconds": 0.004820099973585457,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.09520659997360781,
+          "lsa_query_seconds": 0.0016802999889478087
+        },
+        "labels": [
+          "021887973eae948f10d8f20743a43c2f5fad3f6bd015e3a3cc597771e54c1ea8",
+          "857e11a538f31b1ab46732cdf23032880798ae96808dca7a789b02ce1b20f66c",
+          "9257655e274b45a700628fc7aa7a6e8969ad4401b3d36f55a68bd78bdabbe29c"
+        ],
+        "labels_in_candidates": 2,
+        "subject": "feat(rich): expose `code_width` and delegate full width handling to `rich` (#717)"
+      },
+      "parent": "bc753c2864356adc0ac24ee8c58a3d0aa04ae717",
+      "repo": "hynek/structlog",
+      "seconds": 2.7112907999544404,
+      "seed": "tests/test_dev.py",
+      "target": "0cbe543192fc48a8afc82dc60db1db17fab39dab"
+    },
+    {
+      "brier": {
+        "isotonic": 0.07072017383823408,
+        "platt": 0.061225566296974974,
+        "reference": 0.14282691509760537
+      },
+      "categories": [
+        "return_expression_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 1,
+        "candidates": 141,
+        "cost": {
+          "bm25_query_seconds": 0.0017834000173024833,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.029256800014991313,
+          "lsa_query_seconds": 0.0010139999794773757
+        },
+        "labels": [
+          "01d779ccbb588ca565b8b225ec110bdfa3d1d38996fdb054f8805793308d9241",
+          "5ac8e519b3206ef919620af9d3cd7ae012912b3783066d1e08e5da8c95549051",
+          "e1b333e4cea4700969946d7cc1f00b44f2d2d5018a2e943ff63cb054f8425ea2"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "Better tests for b71aabb4f440dbd50b389995746aad3bcefa4160"
+      },
+      "parent": "add6f32eb16fe281fd9967f28b2820a71cc79a5a",
+      "repo": "hynek/structlog",
+      "seconds": 1.79528040002333,
+      "seed": "structlog/stdlib.py",
+      "target": "7bf9059d733da36f843c250701bfe423df7fc765"
+    },
+    {
+      "brier": {
+        "isotonic": 0.09557251525375207,
+        "platt": 0.09699522843852633,
+        "reference": 0.21052771108991114
+      },
+      "categories": [
+        "added_class",
+        "added_function",
+        "import_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.2640681225725909,
+          "recall_at_5": 0.5
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.6131471927654584,
+          "recall_at_5": 0.5
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.38685280723454163,
+          "recall_at_5": 0.5
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 115,
+        "candidates": 296,
+        "cost": {
+          "bm25_query_seconds": 0.0035044000251218677,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.051949999993667006,
+          "lsa_query_seconds": 0.0016905000084079802
+        },
+        "labels": [
+          "eb77253b05ed08f00b4226f59e4fe241b17510d952654bc841898ee4db1601b1"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "Add threadlocal bound context manager (#371)"
+      },
+      "parent": "3647f475aac642b3cd2ca746037009734010ff91",
+      "repo": "hynek/structlog",
+      "seconds": 2.5157966000260785,
+      "seed": "tests/test_threadlocal.py",
+      "target": "a0becf5662f5c4b2083cb245fe006b5d33f20650"
+    },
+    {
+      "brier": {
+        "isotonic": 0.011514639445734581,
+        "platt": 0.026712884770725837,
+        "reference": 0.1032802628831682
+      },
+      "categories": [
+        "control_flow_change",
+        "exception_change",
+        "internal_implementation_change",
+        "parameter_default_change",
+        "signature_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 11,
+        "candidates": 207,
+        "cost": {
+          "bm25_query_seconds": 0.002519399975426495,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.03834840003401041,
+          "lsa_query_seconds": 0.0011368999839760363
+        },
+        "labels": [
+          "0d238d141b300441d94b2fe8be328c9f3f3a868e6d080de0aa57e863863d6ca4",
+          "21de191f56cad74a12e1054963982c2e631d2a54c530b2d41a3c72939dcf1c3b",
+          "44904cf136fd4e808dd52b8087ec3f1273c8aac393eab4d4d2e0cb13bad7e49d",
+          "d10d95cc24a2834624d679b8b414ee25b14ffe76a00abd045ab1a9d278610fc6"
+        ],
+        "labels_in_candidates": 3,
+        "subject": "Allow foreign_pre_chain To Read Foreign Log Args (#228)"
+      },
+      "parent": "7da6d508413b9df1bd4bdcb70f2353174de70472",
+      "repo": "hynek/structlog",
+      "seconds": 2.0671834999811836,
+      "seed": "src/structlog/stdlib.py",
+      "target": "5a3599ee3c06c623593bd746959d2cfb771b600a"
+    },
+    {
+      "brier": {
+        "isotonic": 0.6841600910214181,
+        "platt": 0.6493771937987332,
+        "reference": 0.19370302888136534
+      },
+      "categories": [
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.9363792118010481,
+          "recall_at_5": 0.35714285714285715
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.5559026721867443,
+          "recall_at_5": 0.14285714285714285
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.8899541168509599,
+          "recall_at_5": 0.2857142857142857
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 8,
+        "candidates": 353,
+        "cost": {
+          "bm25_query_seconds": 0.0041803999920375645,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.09144639997975901,
+          "lsa_query_seconds": 0.001745699963066727
+        },
+        "labels": [
+          "0cdddc32a91e36c287436e98d1c77457960cb76812deffcb0b1d162121514a81",
+          "0edd4f0d09202687e789906559eadf4dda7ebe33c02b09f2b79ae815446e46bc",
+          "103add965db5444b622da26887ab691cf64e64287b9ab864c680ebe74562c2a8",
+          "1a8ffd3b8058d861d6004bc669ec193f738cd100909d510a29b81852709918a3",
+          "22c7787698926d6931ce93a8ef5e84bb91ee4c2a3e4f8db64b3731f00c9bfe9f",
+          "280b3d31da0f768d274738d98c814bff3aa47b2c7fcc5c47b0c21bed9ce6ae1f",
+          "29e48d4060052227809cb93463c539a93777006229c52623d6ad4f0c15e49e71",
+          "2d5d07b57f6289fada06bdd02ded1bbde883236f4047b9d5636bf0fa3b63a2ff",
+          "3b94e6eb4db2c0cc504313a77f5f68f74554bf5ca64aca8b3a8d5ebdfbf6e8d4",
+          "3e0461707acf9694b4a2a5d91229ba2787f734994a2f5e2e6c0f178f06cce753",
+          "4233619b08fdb34e5b4b331d197f9068dd70d06980de9a562e15923107544525",
+          "452cb1e4cecaabfa9ee3ec52640bf9fc32846763974eb8beb1eb1818fe8780ca",
+          "4af5123ee9c89fe5229c222c6dc5c330b37e1dbf3b6ab555cb4faba4144ccac5",
+          "4cc062ad84e71c2dbc21a0bb6bcd120ee9bfeea4a086344fe28fd5f3c4ef78c6",
+          "520c127c108b7b399ec429de79588f7cdf0f980ce35dd0759368f470bb222b76",
+          "63e43062ea26a54b08e9d5243e3abe56181be16ecd01e553b3152ccca4106f54",
+          "746d79c7d481e6284d87aaca69f163c9227e47a79ba01902ddecede90dc3ee23",
+          "786f210be696b5a7034306aac3cb00ff73bc9697b829d1422479b2ed4dc240bc",
+          "84acdb49236757427cdaed33e8ec1da0d957127e5767406bf9e3082b943d662d",
+          "85d1280dbe39458c06d099176da832729db6b0e561dc33470fe0b2c45bc7e213",
+          "8cb73238fb80d12b538980a785c727c41fe6db5afa84871af030bba9af394d01",
+          "9de0fb0c0d0233df1fcb6a8bbffc2eaa205245b4826d5e9a59699768947cc231",
+          "9e8925051cd0256a27671e2feee42dc655ba645ee7e97e1a24827cb9c11c9675",
+          "a3c9e2b031f441a5ce6614a693349e17039a80576655439f9563152ae7a14d5c",
+          "a4c3a8a2366155b37ac46c728c13070054b48fbd0f9879a5590589aa450ad768",
+          "ae94f32a1c1532f85b27347693472acda08ad043ff6e743f73f95735cbb7766e",
+          "bdaa4c06050664ca38d76d8f3d0e6d9a82bb277a023dd542b864f60176cd27cf",
+          "bfda8ea73cfca5eed547f6d511bf7056197aae760765c6ee61761514b7b30a15",
+          "c1b902f2b33914f6a24a5af7bf8f84c3898bd4daf80531cbeed08a6df4c1e96a",
+          "c66f2fabc392c33256eaa8b025e023a1dde9c7020b4a0c8011f860d192da408b",
+          "c69467ff711ac01e6dc0e3394f4fce279e68d516c94005642767043929494d2c",
+          "ce534c367f0a28d3d4da21008e20780398e8338bb62da3a16878645d05903925",
+          "d0017ca1dab14873f1d731cfaa0d9e7647501b180b9ecf263acc6e4eaf700894",
+          "d975ad7239147fb7a307b28f5699720705c8d5811c69c31f1de49c38d8776823",
+          "de47c676842a83726daf66ba8606e45e445135b61d8a5714b534b29eb399593e",
+          "e08c7d952ddb36325189e7ac3a3f72f0c1dd2405327184fefb905b64f21b7237",
+          "e0a30ea6d4d49dac5b0356541df4b1c08161aa65be4c6c9352a10e5bdba3293b",
+          "e14305781b4bc051744dfef74d7b96adc34ddfa483c3bf9b646135de4a7990cc",
+          "e58653d968ef5d06af3bf3815e9641c8d7aa4f8285cc437c79a9688517c250a8",
+          "e97d3aa27ee87c633b9d526f4c6cd57716cc3541ab4fbea5f72441248c668c6a",
+          "f0a31245388f4dee476e73a48e680f839273ce7963a6b13e41a31deb6475d6a2",
+          "f3a6e249048c03097e6b02abb5ffbf38694b91d3a14cfcc00fee49fc11019448",
+          "f45a8321a80b1e0e7b8cf32033f157ec457dd1558c91a8d5c81a2909734fa7bd",
+          "f649b68f7dc8694f1739d1f7261ccbd01bb45e0c057e120cc98889f3a3364bdc",
+          "f64eb8d773e2b75339bcc57c9bebaad940931a619f0fb7eb3e325b63ca972ecb"
+        ],
+        "labels_in_candidates": 41,
+        "subject": "Parameters is the official name, Arguments is just an alias"
+      },
+      "parent": "e333d467231ec12f07bafafd10dc564c2427f7be",
+      "repo": "hynek/structlog",
+      "seconds": 6.540653000003658,
+      "seed": "src/structlog/tracebacks.py",
+      "target": "0f93eef2d3d22f8ee8c82b81b5c401adea5db722"
+    },
+    {
+      "brier": {
+        "isotonic": 0.19999152499999998,
+        "platt": 0.18808960625814472,
+        "reference": 0.15883362500906906
+      },
+      "categories": [
+        "module_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6934264036172708,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.48381288316677695,
+          "recall_at_5": 0.5
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.44130740935663865,
+          "recall_at_5": 0.5
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 65,
+        "candidates": 301,
+        "cost": {
+          "bm25_query_seconds": 0.003448900009971112,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.06581089994870126,
+          "lsa_query_seconds": 0.0019049000111408532
+        },
+        "labels": [
+          "30a58f5c1181fb0585decbd208e8ad4dc2715969c7cff9e59ce91ce80c8de901",
+          "5593d7bfe8c0ab1082e06237a8e5afaef112f7e47e7009479ce0700b6ec55a19",
+          "fb628a1317ed3bcded3d582ac0fce51acebc442c21722f101d13fa130e30b408"
+        ],
+        "labels_in_candidates": 0,
+        "subject": "Add stdlib.ExtraAdder"
+      },
+      "parent": "3e28d6530fc96f1d8691e442644c18b6f3a1463a",
+      "repo": "hynek/structlog",
+      "seconds": 2.6068681000033394,
+      "seed": "typing_examples.py",
+      "target": "9208a2c7b39a85dd93b1625daeb48755d1d71573"
+    },
+    {
+      "brier": {
+        "isotonic": 0.1710350926662465,
+        "platt": 0.169966728191592,
+        "reference": 0.1893213661087167
+      },
+      "categories": [
+        "control_flow_change",
+        "return_expression_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.7653606369886217,
+          "recall_at_5": 0.6666666666666666
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.41618115554873086,
+          "recall_at_5": 0.6666666666666666
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.7653606369886217,
+          "recall_at_5": 0.6666666666666666
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 0,
+        "candidates": 220,
+        "cost": {
+          "bm25_query_seconds": 0.0024622000055387616,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.043388099991716444,
+          "lsa_query_seconds": 0.0014230999513529241
+        },
+        "labels": [
+          "546f29b02f16e9e938fb964ff2cc8edee1ad1c9760b88d4d9eaf1ec13a5cf835"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "Support deepcopy (#270)"
+      },
+      "parent": "d4e3c9a4c57217afdd245f75969f9cb51542a111",
+      "repo": "hynek/structlog",
+      "seconds": 2.649555700016208,
+      "seed": "src/structlog/_generic.py",
+      "target": "a96d3024cf915b979231d5fbb1f2834e6fa0825c"
+    },
+    {
+      "brier": {
+        "isotonic": 0.10846915154950867,
+        "platt": 0.11458615788238687,
+        "reference": 0.404637911936277
+      },
+      "categories": [
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.31546487678572877,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.3010299956639812,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.2890648263178879,
+          "recall_at_5": 0.0
+        }
+      },
+      "intent": {
+        "skipped": "subject shorter than three terms",
+        "subject": "Fix docstrings"
+      },
+      "parent": "752b7028a1593975b217158323726940c0d745fd",
+      "repo": "hynek/structlog",
+      "seconds": 1.8698152999859303,
+      "seed": "src/structlog/_base.py",
+      "target": "88d26aa8b9b6c7cb8d86dcbf0b7132e130b6c9e7"
+    },
+    {
+      "brier": {
+        "isotonic": 0.00043802861143364533,
+        "platt": 0.0008845825701398035,
+        "reference": 0.08375889504257511
+      },
+      "categories": [
+        "added_function",
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 159,
+        "candidates": 318,
+        "cost": {
+          "bm25_query_seconds": 0.0043605000246316195,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.06294719997094944,
+          "lsa_query_seconds": 0.0022214000346139073
+        },
+        "labels": [
+          "109e12e3545154da04d8bbd15856a8627c4298b19870db8d8690cefe66df40c6",
+          "7b9d998d84b1617b9b0fd80733f8ff7ed4e5f1ca2b45bce5973e766bb7fba78a"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "fix: use a noop with the same signature as the real one for make_filtering_bound_logger (#401)"
+      },
+      "parent": "09f4313ce374af2dad14a506c1a25d808e6f85a9",
+      "repo": "hynek/structlog",
+      "seconds": 2.354846499976702,
+      "seed": "tests/test_log_levels.py",
+      "target": "5871e78d48600436289db90282a7a11976f835f6"
+    },
+    {
+      "brier": {
+        "isotonic": 0.165625,
+        "platt": 0.13459896492143092,
+        "reference": 0.4726360705924656
+      },
+      "categories": [
+        "added_class",
+        "added_function",
+        "import_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.43067655807339306,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.3010299956639812,
+          "recall_at_5": 0.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 16,
+        "candidates": 908,
+        "cost": {
+          "bm25_query_seconds": 0.01019499998074025,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.20314160000998527,
+          "lsa_query_seconds": 0.0035602999851107597
+        },
+        "labels": [
+          "2e5fde8c7f14bd764e9d16886898dbad2da63be9b33afd4deb0341d4aefab12d"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "Use importlib machinery to fix PEP 451 import hooks"
+      },
+      "parent": "0a370316c6a4f0d034da5f90df5a671a32a8e376",
+      "repo": "pallets/jinja",
+      "seconds": 3.5188504999969155,
+      "seed": "tests/test_loader.py",
+      "target": "a524e77eec22589e4e657550233a5c3bcf24d046"
+    },
+    {
+      "brier": {
+        "isotonic": 0.08633182666604543,
+        "platt": 0.09064686498471575,
+        "reference": 0.29489311264832835
+      },
+      "categories": [
+        "ambiguous_symbol_identity",
+        "control_flow_change",
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.2640681225725909,
+          "recall_at_5": 0.5
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.2640681225725909,
+          "recall_at_5": 0.5
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.3065735963827292,
+          "recall_at_5": 0.5
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 17,
+        "candidates": 906,
+        "cost": {
+          "bm25_query_seconds": 0.00971489999210462,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.20366790000116453,
+          "lsa_query_seconds": 0.0035102000110782683
+        },
+        "labels": [
+          "23487512c46dcd37200c7b231a4ab56e04203cd389da2d4528ba7ba4201bdd95",
+          "339e911e9cc684605dbd5c9e6e019b1d8d6fd469bae93d48c9456d1b93b8e69c",
+          "b096180673fa9e0acf0bdf231df8bff0ef44e1a997642e6858e179814a782aec",
+          "b839e92357e3df96c53411e2f4c7bf1c2001fa16270be0a2ecd5565e74539d36",
+          "da351060a2f46da0e3cf23ff145d1b023607902210bf9da00910dbca7b610cb2"
+        ],
+        "labels_in_candidates": 5,
+        "subject": "allow optional use of filter based on existence"
+      },
+      "parent": "1c863d0447efb7e68e2593e7de3fec87670521cb",
+      "repo": "pallets/jinja",
+      "seconds": 4.120643500005826,
+      "seed": "src/jinja2/compiler.py",
+      "target": "ebf0e2dfdad237a938436cd18fc49405c5703dc6"
+    },
+    {
+      "brier": {
+        "isotonic": 0.04705450315027646,
+        "platt": 0.04426347640443766,
+        "reference": 0.3876428838310797
+      },
+      "categories": [
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.3562071871080222,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 61,
+        "candidates": 929,
+        "cost": {
+          "bm25_query_seconds": 0.010385400033555925,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.20311070000752807,
+          "lsa_query_seconds": 0.003482899977825582
+        },
+        "labels": [
+          "ba4cbd91cb5bb5b5b2f0c76adccba9273cc5e9c49030da884afab119c3cc5043"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "omit curdir from PackageLoader root path"
+      },
+      "parent": "355ef534517c08d16cefae49bb779ebefd0ce7f7",
+      "repo": "pallets/jinja",
+      "seconds": 3.7759605000028387,
+      "seed": "src/jinja2/loaders.py",
+      "target": "89310770585ed0fb8d10c46cf8d6f447bb807467"
+    },
+    {
+      "brier": {
+        "isotonic": 0.0013120858343009358,
+        "platt": 0.001586802301521873,
+        "reference": 0.10940695541540249
+      },
+      "categories": [
+        "module_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "intent": {
+        "skipped": "no exact changed existing definition",
+        "subject": "start version 3.0.0"
+      },
+      "parent": "bbdafe33ce9f47e3cbfb9415619e354349f11243",
+      "repo": "pallets/jinja",
+      "seconds": 2.7818548000068404,
+      "seed": "setup.py",
+      "target": "4b8d839e1ec7ac4c7e42241e9e4279826bcc3580"
+    },
+    {
+      "brier": {
+        "isotonic": 0.13722524565381708,
+        "platt": 0.11651803736537521,
+        "reference": 0.3978743084223277
+      },
+      "categories": [
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.21840743681816419,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "intent": {
+        "skipped": "subject shorter than three terms",
+        "subject": "Trivial typos"
+      },
+      "parent": "b2dd36b60f307e659a424d322141c6510ae100c2",
+      "repo": "pallets/jinja",
+      "seconds": 2.8570170999737456,
+      "seed": "jinja2/ext.py",
+      "target": "778ccb22e942872c4340ce2326131d38d0676150"
+    },
+    {
+      "brier": {
+        "isotonic": 0.0029671930571682267,
+        "platt": 0.0017068456863187909,
+        "reference": 0.11321693582555917
+      },
+      "categories": [
+        "added_function"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.3010299956639812,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.43067655807339306,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "skipped": "no exact changed existing definition",
+        "subject": "Add test for greater/less than (#624)"
+      },
+      "parent": "ebed13eb2b0995d015ddcaacca72fadc829b09e6",
+      "repo": "pallets/jinja",
+      "seconds": 2.6691974000423215,
+      "seed": "tests/test_tests.py",
+      "target": "65fbf324ab55b4e349065de82a73c733ccb8d9ac"
+    },
+    {
+      "brier": {
+        "isotonic": 0.07646521332123071,
+        "platt": 0.07492478119395922,
+        "reference": 0.16337609976718478
+      },
+      "categories": [
+        "import_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "skipped": "no exact changed existing definition",
+        "subject": "update project metadata"
+      },
+      "parent": "72fffe41a2280ebab01745804c517a33f4a6cf08",
+      "repo": "pallets/jinja",
+      "seconds": 2.8842571999994107,
+      "seed": "setup.py",
+      "target": "65da441ee72ffd270e7ce4e4ab60a8826567078b"
+    },
+    {
+      "brier": {
+        "isotonic": 0.09482813846595804,
+        "platt": 0.09356638083821525,
+        "reference": 0.2902758328489935
+      },
+      "categories": [
+        "added_function",
+        "control_flow_change",
+        "deleted_function",
+        "exception_change",
+        "import_change",
+        "internal_implementation_change",
+        "return_expression_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.31546487678572877,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 38,
+        "candidates": 927,
+        "cost": {
+          "bm25_query_seconds": 0.010458200005814433,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.17870429996401072,
+          "lsa_query_seconds": 0.003521100035868585
+        },
+        "labels": [
+          "03f23409cbd115968c00f7ed1684ff0965debb85c65f4d1141eafcef44db2ffe",
+          "122cc401db5067bafaddf72c7754976a70a12d06901df9b6e46c14f3ce2fbdf4",
+          "192c603af0de130fdf374806fe7dd68d719685086d280712c6e0a16f57d1b34a",
+          "1cff2d1c91cc780aebca3f2c13b653f117afb7ad36a66b53c46ca694abaaee2c",
+          "280cc62dcb16b8dbedd018c81328779d4eafeaf36e1a5da08c4e332b327425de",
+          "5f5395fb6af79cc4da6991d003d0874479b803b134c0888d57abb3e8c5e56e7b",
+          "81aefe8a59c4d6b79ec8fb68304f7baece1cbea98bea06474c98d56852526104",
+          "833bdc24fe55d3a382d6e31949a6e885de8b3424689127445c9a7d29fb4921a0",
+          "88a3cfe882a4cbfadb8398576ea44c2038c5cc471ee77b199bce6c30cc156242",
+          "bb2772ac12af4e58bf85f0a92c33eac3ce0f8c4881c09c13f2fc3ddabd75217c",
+          "e5ccdf455a972b349507e0189310bf19de2d82cdf65093e859de18e539b7efd4"
+        ],
+        "labels_in_candidates": 5,
+        "subject": "Revert \"PackageLoader doesn't depend on setuptools\""
+      },
+      "parent": "cf53e2254dd316327a4d54f6f11801714c5af3a7",
+      "repo": "pallets/jinja",
+      "seconds": 3.5407688000123017,
+      "seed": "src/jinja2/loaders.py",
+      "target": "e2357fad71cee5ae93cb66ca27deb9dd67ccefa5"
+    },
+    {
+      "brier": {
+        "isotonic": 0.22763736578695543,
+        "platt": 0.23393572130849022,
+        "reference": 0.17653162582894513
+      },
+      "categories": [
+        "added_function",
+        "exception_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.5982819568741946,
+          "recall_at_5": 0.4
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.4703652827859579,
+          "recall_at_5": 0.4
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.58341868454383,
+          "recall_at_5": 0.4
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 54,
+        "candidates": 935,
+        "cost": {
+          "bm25_query_seconds": 0.009493499994277954,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.1932712999987416,
+          "lsa_query_seconds": 0.003780699975322932
+        },
+        "labels": [
+          "368c8f1187dcb1ac8a43e4c0b97257fe7f7b26f722b3d493c5e8c935c5300805",
+          "640ed4a771d74bfc20df5921891408042e80370f1718dcf546b56bcb5cd2a745",
+          "7351d9f29d257b18aba452299eb56e845550bd536e6435a269d78b2a22f34ffe",
+          "8eff78f3a4c50c8c167b1c4f9e0e3c26bdb3a5561e1e02fd1550c7457cd94a24",
+          "d63d902b7fc5c6667005e2cc70e8794812df8b748bc54fd0734b5d6cb9c4dc14",
+          "d99e258ed85805d92550346503aef53fcb75c70f7be809dd398b0deb1cf32f26"
+        ],
+        "labels_in_candidates": 3,
+        "subject": "Make noopener the default for urlize"
+      },
+      "parent": "4a70e7a63eea604148ea0a2bdacf56d0102fc05d",
+      "repo": "pallets/jinja",
+      "seconds": 4.589291899988893,
+      "seed": "tests/test_filters.py",
+      "target": "47b55f8843870aa17938c5c6315cc76e0697176a"
+    },
+    {
+      "brier": {
+        "isotonic": 0.22677199835334494,
+        "platt": 0.20593875122778388,
+        "reference": 0.2656417219578099
+      },
+      "categories": [
+        "control_flow_change",
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.3235866969737877,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.6663732474096913,
+          "recall_at_5": 0.6666666666666666
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.7122630665145961,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 60,
+        "candidates": 886,
+        "cost": {
+          "bm25_query_seconds": 0.008880999987013638,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.229745400021784,
+          "lsa_query_seconds": 0.003479000006336719
+        },
+        "labels": [
+          "00f8400282eebe03b4ae3041362f2b2e138a2b2bfc63b44e80ba4c1bdcfe039a",
+          "0155fb805d2ccc38b34348d76b874e21ed6670ad084856abe55390c060bc8fe5",
+          "3d1a2af4ada876fe0436a62573361b772a107bf31d973924c308182a0614f515",
+          "42fe23e988d64ccb0538b4561856d715e68ca4daba70bebe610c49f2c8c55ad7",
+          "44187446ef70cf6f916ba06e95ec1fb6332d03aa6d3cc06014d3050c77865c66",
+          "55d68cd4f09b732c0be16df4c2a2d3ed60a40afa67b2f8c73c6b83f93bc502aa",
+          "8d6abe4f43e31cf564dd34093338e49e17e2dad1d4aa713c2b7ecb46443ab9ea",
+          "b7827df0883b15a8c9b0a8426d68a23846efa9a34923ce730f0b07f50743d6c4",
+          "cb757440e6ef9396a1bc6fb04528a23e946f0a6c9d1320e12aa38f02cb764429",
+          "eeb5b714a197b4a62cfe1fc679bb9c301a33490204abfdae117c677ad4f46056"
+        ],
+        "labels_in_candidates": 9,
+        "subject": "Added support for async loop context"
+      },
+      "parent": "aa188fd860a3b3f2169f0cd5dff8a9c5cc40f18c",
+      "repo": "pallets/jinja",
+      "seconds": 4.180956099997275,
+      "seed": "jinja2/compiler.py",
+      "target": "d4e14fc4d20b19841c1074d3c28a3f059424354f"
+    },
+    {
+      "brier": {
+        "isotonic": 0.10834640497871091,
+        "platt": 0.1053756939020303,
+        "reference": 0.10538204430097595
+      },
+      "categories": [
+        "added_function",
+        "deleted_function"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.7653606369886217,
+          "recall_at_5": 0.6666666666666666
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.46927872602275644,
+          "recall_at_5": 0.3333333333333333
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.43734888382569426,
+          "recall_at_5": 0.3333333333333333
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 2,
+        "candidates": 193,
+        "cost": {
+          "bm25_query_seconds": 0.0021690999856218696,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.033895600005052984,
+          "lsa_query_seconds": 0.0011091000051237643
+        },
+        "labels": [
+          "4abb58f11f8125cd51ce1e41c8c92a87a2eaaca38966f344a2ce7333fef59d7d",
+          "a8b3f886832c65fa98b68f51edfadfa7dba28085e0b630b54e8714332a27bbf6"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "Split out dependencies for draft 3."
+      },
+      "parent": "434ca10145c4f78f45178c7865fa06983f21b3e0",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.9017090999986976,
+      "seed": "jsonschema/tests/test_validators.py",
+      "target": "8c9edd5a2c37d9e80446e8ada0a99c59206348af"
+    },
+    {
+      "brier": {
+        "isotonic": 0.05404930272325981,
+        "platt": 0.060519322812661744,
+        "reference": 0.2923836739901706
+      },
+      "categories": [
+        "control_flow_change",
+        "exception_change",
+        "return_expression_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 27,
+        "candidates": 244,
+        "cost": {
+          "bm25_query_seconds": 0.0029729000525549054,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.048686200054362416,
+          "lsa_query_seconds": 0.001379600027576089
+        },
+        "labels": [
+          "0f38809d447a6d7397177a919faabe8e2c1312efc8538a32f5f4b46337bdd74c",
+          "9d43ba54e1150780d8506b92eef8f542520fda3a686b3e4774fe85d187acb7fe",
+          "d38ab39d94576924de9dac4b0ffb533cff0686492f936cdd431fefbaf1fcd6ac"
+        ],
+        "labels_in_candidates": 2,
+        "subject": "Fix an additional unintentional resolution scope change in RefResolver"
+      },
+      "parent": "cd88c1d6704fc17d83b0494bab29db2034573eeb",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.6050437000230886,
+      "seed": "jsonschema/validators.py",
+      "target": "16fef5b641e82a88f71f50657e29ae8a827969a5"
+    },
+    {
+      "brier": {
+        "isotonic": 0.04485918155197472,
+        "platt": 0.0482419914957887,
+        "reference": 0.16176901690073725
+      },
+      "categories": [
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 34,
+        "candidates": 193,
+        "cost": {
+          "bm25_query_seconds": 0.0022712000063620508,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.032914599985815585,
+          "lsa_query_seconds": 0.001109300006646663
+        },
+        "labels": [
+          "04e4a819874391da19eaa456acfcb3d6949182220efad6e2fe479bb3631f213a",
+          "782d30dcbae8460c2abf23727d88c8e52b617d965750b8424fd62b65d72ebb70"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "Change warning message from `raise SchemaError` to `raise an error` in future"
+      },
+      "parent": "34974d05fa5a915f7019078eff813be54e2b430f",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.227985900011845,
+      "seed": "jsonschema/validators.py",
+      "target": "cff7cf16188d8cab786b14a56eb8573d6c5c8821"
+    },
+    {
+      "brier": {
+        "isotonic": 0.06900294916038305,
+        "platt": 0.061469475598236914,
+        "reference": 0.09671162733333169
+      },
+      "categories": [
+        "control_flow_change",
+        "module_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 6,
+        "candidates": 212,
+        "cost": {
+          "bm25_query_seconds": 0.002244999981485307,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.05155870004091412,
+          "lsa_query_seconds": 0.0012220999924466014
+        },
+        "labels": [
+          "9e3214b91ade5b6499101a3ae910470f9d9b8eb15ca37a820487e6d45ca603dc",
+          "fcef700dadb739cf81289df29e94f4dce2594cb32b0b80d830ba879189200c66"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "--base-uri flag instead -r"
+      },
+      "parent": "6f2ffeff7a63e6fad706e5662f84966a35b0e11e",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.2559852999984287,
+      "seed": "jsonschema/cli.py",
+      "target": "1db81c25554853e196747254bde41354f3cbaa9a"
+    },
+    {
+      "brier": {
+        "isotonic": 0.04354809571767378,
+        "platt": 0.04836968812097539,
+        "reference": 0.14038548674573648
+      },
+      "categories": [
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 0,
+        "candidates": 193,
+        "cost": {
+          "bm25_query_seconds": 0.0020069999736733735,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.03279249998740852,
+          "lsa_query_seconds": 0.0010825999779626727
+        },
+        "labels": [
+          "e9f48228d9e97dcf0bff58c8fe729c8a3b7bcea22b0562a5aefb0971e297c827"
+        ],
+        "labels_in_candidates": 0,
+        "subject": "Fix the warning message"
+      },
+      "parent": "8b7095f7dc6fd3b9b336e98c495f6769975b75c8",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.2250445000245236,
+      "seed": "jsonschema/tests/test_validators.py",
+      "target": "7b41e5a3c7a8daaa0a07ba4beb1742d64a56f78f"
+    },
+    {
+      "brier": {
+        "isotonic": 0.08653068828396866,
+        "platt": 0.0764163066288742,
+        "reference": 0.2258644980403232
+      },
+      "categories": [
+        "added_function",
+        "possible_rename"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.38685280723454163,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.2890648263178879,
+          "recall_at_5": 0.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 23,
+        "candidates": 227,
+        "cost": {
+          "bm25_query_seconds": 0.0035874000168405473,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.05513019999489188,
+          "lsa_query_seconds": 0.0012021000147797167
+        },
+        "labels": [
+          "7948cdca7890034474a2f9574658123e9ae4e4c5a4cd69c8193f4be46db0fe8c"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "Fix the schema path used by prefixItems errors."
+      },
+      "parent": "e38e5cfa97065cb5dbbcdf0e05ca2db3dbc06751",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.5131792000029236,
+      "seed": "jsonschema/tests/test_validators.py",
+      "target": "aca914c0508bca7bb862f060b503bb01a3b98d92"
+    },
+    {
+      "brier": {
+        "isotonic": 0.06943997777181668,
+        "platt": 0.06169988095980703,
+        "reference": 0.10438760638198932
+      },
+      "categories": [
+        "added_function"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 0,
+        "candidates": 212,
+        "cost": {
+          "bm25_query_seconds": 0.0022019000025466084,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.04194470000220463,
+          "lsa_query_seconds": 0.001158400031272322
+        },
+        "labels": [
+          "a98330f7253c82ad08a77134dc24e4ea63864bed460e96c2cdb6b13bfa024042"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "fix issue_669"
+      },
+      "parent": "506cea3e52699bedeab62971d3bdf23936b901d0",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.225666699989233,
+      "seed": "jsonschema/tests/test_cli.py",
+      "target": "6f2ffeff7a63e6fad706e5662f84966a35b0e11e"
+    },
+    {
+      "brier": {
+        "isotonic": 0.07471709887549613,
+        "platt": 0.07540328142435228,
+        "reference": 0.1400874715386294
+      },
+      "categories": [
+        "ambiguous_symbol_identity",
+        "module_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.3010299956639812,
+          "recall_at_5": 0.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 64,
+        "candidates": 237,
+        "cost": {
+          "bm25_query_seconds": 0.0028303000144660473,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.04715560004115105,
+          "lsa_query_seconds": 0.0012247999547980726
+        },
+        "labels": [
+          "5eaafc6037f6ed26a8253a084d3691431981aad8939371ec6d4d7a0dd3b6a2c6",
+          "e36b1c7d2869533f90b230707f8bffadbacf660724bcc00e490d42cefdf2306d",
+          "e9ea2daed8f6767924976aef580133aa3de89807c81b459c3c4249a114681127"
+        ],
+        "labels_in_candidates": 3,
+        "subject": "Fix more $ref cases when the lookup URL is different from an $id"
+      },
+      "parent": "8cec498ad54bbecf38b7eaf304308d500bcda9db",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.4160354000050575,
+      "seed": "jsonschema/tests/test_jsonschema_test_suite.py",
+      "target": "d9e093d439ab3023ffb644d620155e277032740c"
+    },
+    {
+      "brier": {
+        "isotonic": 0.0720477216313398,
+        "platt": 0.06113717146841967,
+        "reference": 0.14482401812572793
+      },
+      "categories": [
+        "added_function",
+        "deleted_function",
+        "exception_change",
+        "import_change",
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 27,
+        "candidates": 189,
+        "cost": {
+          "bm25_query_seconds": 0.0020868999999947846,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.036310600000433624,
+          "lsa_query_seconds": 0.0011448999866843224
+        },
+        "labels": [
+          "0e4348228011ad9419d1180eb703d0286fe764fa9f2aed5cd8cb22cdb896f554",
+          "1881559e016c08f4f9a2a6a37c531231fe0506846a6a6a395667f3eabcf26061",
+          "1f689c9dfb04245a7d5da797b78ed80a898cbdd6de910990fc784fd45a0d2348",
+          "45d02280f3879c72ee6015243dcc852feffb88d070777b52974c346fbd6003e2",
+          "7d8173ecd96f3291ff338fd1d988b9be339d283679c3a3528bd13d30dbaf47b3",
+          "8ce22d085709808dec6069f81dcec1a56ec9dec96095229f82c88521e6e76858",
+          "9d6ab055028582bb18096bbea0e004730589789d981a2970bb7f75ee911a8b99",
+          "a30d0f0831465f7f6bad6e654c00ad8e97f87f0c241a15c1e6f9bf1ba1e1fa86",
+          "b3cef4884e1a4b5b42a8768df11a77c28425aac97894b3d61279c26466b1d96d",
+          "b8d8925721f93064d4005b62b48c62b4e89057bbca8561c56b43587c2997d3c3",
+          "bfbe53334648fae49d4bd5ffab382c8792d0d6b51ef5e633d2fd377d4561c715",
+          "ebb50e492726ffb6d9383f6f0077c617747d66af905f2ba92f35e6cbac46d576",
+          "efa7bcc87f46d9c6b365529f39934c43fcbdb1de0c77aa04e8af74cde83d96d9",
+          "f422e7a013287853423d196f3dc55191c0db88724d40b3af0649798b00b90ad8",
+          "f50ae73191812cd7d6a90910594d5daaacb2336b54779835501c854b96ba5b0e",
+          "fc854213aa7ce087929d161f3907e302e377f83b07b0443e83ac8b3c3d97fa7c"
+        ],
+        "labels_in_candidates": 4,
+        "subject": "Simplify TypeChecker and its tests."
+      },
+      "parent": "de8f2805e0969204e70b65ef8d162ae6205b7ae0",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.0742307999753393,
+      "seed": "jsonschema/tests/test_types.py",
+      "target": "adc0d1cc75ac129afa51a913a23b63b9edc8c3ae"
+    },
+    {
+      "brier": {
+        "isotonic": 0.06742276830127493,
+        "platt": 0.06140985416478474,
+        "reference": 0.16016765949555248
+      },
+      "categories": [
+        "added_function"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "skipped": "no exact changed existing definition",
+        "subject": "Julian/jsonschema#782: Implements defs validations"
+      },
+      "parent": "11b77ba65ac8f2ff0850deba82812e8a8955b0a6",
+      "repo": "python-jsonschema/jsonschema",
+      "seconds": 2.088509699970018,
+      "seed": "jsonschema/_validators.py",
+      "target": "00614ccc4a8672bcdcdf87ea11687b1bb1e95278"
+    },
+    {
+      "brier": {
+        "isotonic": 0.02358979100833094,
+        "platt": 0.024884836743601025,
+        "reference": 0.30735576378940593
+      },
+      "categories": [
+        "control_flow_change",
+        "module_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 47,
+        "candidates": 1419,
+        "cost": {
+          "bm25_query_seconds": 0.01843400002690032,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.2937513000215404,
+          "lsa_query_seconds": 0.004904399975202978
+        },
+        "labels": [
+          "e121ef786524d074cc45612ad8efedeb7d996aef27e269aa4219b8892a6ee73a"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "\ud83d\udc1b fix(cache): treat a non-mapping section as a cache miss (#4258)"
+      },
+      "parent": "f0c8c4edc980e6b9bec509dca9a6c6712f27ab2e",
+      "repo": "tox-dev/tox",
+      "seconds": 6.4271565999952145,
+      "seed": "src/tox/tox_env/info.py",
+      "target": "995d1e1e8fa3f348329c0b1e80ad078975658d81"
+    },
+    {
+      "brier": {
+        "isotonic": 0.05542794547379788,
+        "platt": 0.07331534799406195,
+        "reference": 0.36598732112243926
+      },
+      "categories": [
+        "added_function",
+        "module_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 741,
+        "candidates": 1202,
+        "cost": {
+          "bm25_query_seconds": 0.016305400000419468,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.23408199998084456,
+          "lsa_query_seconds": 0.004282100009731948
+        },
+        "labels": [
+          "52725aaed208f74ea0e2f11f89db0c7aeab129578e093501448a187a2f04114a",
+          "a84b7b88e820b75ef6bdc87398289a1f27a12ed07db668b8935d3e0d25ce4eee",
+          "bb7fd212bd6b53bef634a9bd2de4d733c3f0e41c7d1f0b2ce33f936b4137466e"
+        ],
+        "labels_in_candidates": 3,
+        "subject": "Add `base_python_file` config option (#3899)"
+      },
+      "parent": "16df4d8d54d75b673482ab6021e5aaa3b2d0152a",
+      "repo": "tox-dev/tox",
+      "seconds": 5.357972699974198,
+      "seed": "tests/tox_env/python/test_python_api.py",
+      "target": "106f036cdc6f7240380773e66d281bff7eaf1149"
+    },
+    {
+      "brier": {
+        "isotonic": 0.040063175865109144,
+        "platt": 0.038808822241743826,
+        "reference": 0.34876414168681286
+      },
+      "categories": [
+        "control_flow_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 27,
+        "candidates": 1556,
+        "cost": {
+          "bm25_query_seconds": 0.02005500002996996,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.3356152000487782,
+          "lsa_query_seconds": 0.005817800003569573
+        },
+        "labels": [
+          "102fe1c8562781d507bc73d080731b42d0c119c6ab09d8dc1741401ddba4174d",
+          "8681df4f506b63a2976f6fa1a3e974f5181f217c1c176a083ffd83aa4bb9ae53"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "\ud83d\udc1b fix(spinner): round durations before splitting into units (#4420)"
+      },
+      "parent": "a67f5b8d3040a8e9827ea27f9d4be6cfad845f0a",
+      "repo": "tox-dev/tox",
+      "seconds": 7.232808500004467,
+      "seed": "src/tox/util/spinner.py",
+      "target": "4f4fa88d5a5387eccc2382241e09874f65aab427"
+    },
+    {
+      "brier": {
+        "isotonic": 0.08729312988375364,
+        "platt": 0.08240497902408217,
+        "reference": 0.3049782149878559
+      },
+      "categories": [
+        "added_function",
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 632,
+        "candidates": 1289,
+        "cost": {
+          "bm25_query_seconds": 0.018214099982287735,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.2925476999953389,
+          "lsa_query_seconds": 0.004518400004599243
+        },
+        "labels": [
+          "8d72dbc61b68033c04cb4041bf7ecd809a8768cf184e1db7f58f525b6d181f43"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "fix: report an invalid --skip-env regex as a handled error (#4029)"
+      },
+      "parent": "fb859dc6dc308528c37eff08d3da84485f524ad0",
+      "repo": "tox-dev/tox",
+      "seconds": 5.635898999986239,
+      "seed": "src/tox/session/env_select.py",
+      "target": "8527c61fae49856d63398594389a335866d18be2"
+    },
+    {
+      "brier": {
+        "isotonic": 0.17636360837286333,
+        "platt": 0.1550564288796671,
+        "reference": 0.3449639143685192
+      },
+      "categories": [
+        "added_function",
+        "exception_change",
+        "return_expression_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6052602440527057,
+          "recall_at_5": 0.5
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.5109559939712153,
+          "recall_at_5": 0.5
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.5437713091520254,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 161,
+        "candidates": 1325,
+        "cost": {
+          "bm25_query_seconds": 0.017094400012865663,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.2923110999981873,
+          "lsa_query_seconds": 0.004607999988365918
+        },
+        "labels": [
+          "2b829c46578ff7bb309003ecb43a7a52461f13c724918baf4e644b010b0236d6",
+          "955a1d3802cc7fd1e1ef2287ce31352cda6810e946cbcd99c4f3a3e6d5c72a62",
+          "cdd5217994da7bb9188c36c6ee1860dfc00a1c5a5a1eaf07fba9baa1222cc289",
+          "cf0b7277b735d329d37682fe41d28a1834555d6a5b41e14a40225a97ee8f0f07",
+          "f27d110745566c022767608ff3cd19a8fa8e058651cb057ca100d884dc2f01e3"
+        ],
+        "labels_in_candidates": 5,
+        "subject": "\ud83d\udc1b fix(execute): fail a ! command that cannot start (#4125)"
+      },
+      "parent": "e53d7bf4e4b25c672f58a43a8ce9effd4983cdf1",
+      "repo": "tox-dev/tox",
+      "seconds": 6.513218600011896,
+      "seed": "src/tox/execute/local_sub_process/__init__.py",
+      "target": "6d1ca848fc1823621b2cba1f8be5dafdfe556054"
+    },
+    {
+      "brier": {
+        "isotonic": 0.14813374344843502,
+        "platt": 0.14824088140063443,
+        "reference": 0.28271197721614694
+      },
+      "categories": [
+        "ambiguous_symbol_identity",
+        "internal_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6508205185601091,
+          "recall_at_5": 0.6666666666666666
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.6364391809889587,
+          "recall_at_5": 0.3333333333333333
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.7653606369886217,
+          "recall_at_5": 0.6666666666666666
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 517,
+        "candidates": 1161,
+        "cost": {
+          "bm25_query_seconds": 0.015700300049502403,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.2618775999872014,
+          "lsa_query_seconds": 0.004356399993412197
+        },
+        "labels": [
+          "d9becdea1c2a333644c6b9bfa36e7f364d9b8224bb93cb0a930a44829e433cb8",
+          "e4becab414ee694c36f83046acee09c4604ed813cd68e7999af4f1685edaad5d"
+        ],
+        "labels_in_candidates": 2,
+        "subject": "\ud83d\udc1b fix(pip): pass config_settings to pip for sdist install (#3800)"
+      },
+      "parent": "413b963339b5d5b84531e916f704602de9a16188",
+      "repo": "tox-dev/tox",
+      "seconds": 5.657611400005408,
+      "seed": "src/tox/tox_env/python/virtual_env/package/pyproject.py",
+      "target": "8517abca406a268e42a1b233ece37f3869a5176e"
+    },
+    {
+      "brier": {
+        "isotonic": 0.09281605886373669,
+        "platt": 0.07940658905432918,
+        "reference": 0.4295793754552518
+      },
+      "categories": [
+        "decorator_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.3065735963827292,
+          "recall_at_5": 0.5
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.6934264036172708,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 13,
+        "candidates": 1548,
+        "cost": {
+          "bm25_query_seconds": 0.01957649999530986,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.3802824000013061,
+          "lsa_query_seconds": 0.005457799998112023
+        },
+        "labels": [
+          "114c6bf529996e2aa6dfce723b3a24eb15e4571bd76ccf5cd600c98751ad3215",
+          "1f060b82691246e46a31c1743153a1a11a32e94cb1a64eeaf99c45ddfb4dffdf"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "\ud83d\udc1b fix(extras): recognize reversed equality markers (#4397)"
+      },
+      "parent": "d7b83fd088115fc966d805e243909715ee00976c",
+      "repo": "tox-dev/tox",
+      "seconds": 7.679267300001811,
+      "seed": "tests/tox_env/python/virtual_env/package/test_package_pyproject.py",
+      "target": "19d8048787f6a17e75bbb1cb0b21bad9cc1effe5"
+    },
+    {
+      "brier": {
+        "isotonic": 0.06442798466339664,
+        "platt": 0.056523062141916235,
+        "reference": 0.1403034826267805
+      },
+      "categories": [
+        "added_function",
+        "module_implementation_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "skipped": "no exact changed existing definition",
+        "subject": "fix(env): accept every documented interpreter name with -e (#4106)"
+      },
+      "parent": "66ec58ccb73d7071edf35cc0eee4f40f8b154d5e",
+      "repo": "tox-dev/tox",
+      "seconds": 4.822190299979411,
+      "seed": "tests/session/test_env_select.py",
+      "target": "b3e69e413bf5662dfdf54fa5049f0650b53d35e3"
+    },
+    {
+      "brier": {
+        "isotonic": 0.092309140528125,
+        "platt": 0.08898184602699898,
+        "reference": 0.20823061972297502
+      },
+      "categories": [
+        "decorator_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.6309297535714575,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 1.0,
+          "recall_at_5": 1.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 441,
+        "candidates": 1296,
+        "cost": {
+          "bm25_query_seconds": 0.017904200009070337,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.30109570000786334,
+          "lsa_query_seconds": 0.004611100011970848
+        },
+        "labels": [
+          "4db00e86bcc71401aea93ebcc057e32c0d9dc0a3dceebcab20b6d68eda94a39a",
+          "aa13db19d0272477c18a1c92252a43fb17ef9dffc198ec95b4cc10a1a0d36396",
+          "bd18c00cf7fe775145c0b287959addce9589119da0ea423dbab19bc8b94534ed"
+        ],
+        "labels_in_candidates": 1,
+        "subject": "\ud83d\udc1b fix(config): stop splitting factor names that look like ranges (#4053)"
+      },
+      "parent": "96e2d7149291901e253abff9a090176d5716c3f1",
+      "repo": "tox-dev/tox",
+      "seconds": 5.675724099972285,
+      "seed": "tests/config/loader/ini/test_factor.py",
+      "target": "f31ebedc7e0e93516f850dbfea247355ccf198df"
+    },
+    {
+      "brier": {
+        "isotonic": 0.004933397750992287,
+        "platt": 0.004959711662567894,
+        "reference": 0.17956278403591386
+      },
+      "categories": [
+        "decorator_change",
+        "exception_change",
+        "import_change"
+      ],
+      "files": {
+        "change-ltr-v3": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        },
+        "temporal-gnn-v4-exp-static-only": {
+          "ndcg_at_10": 0.0,
+          "recall_at_5": 0.0
+        }
+      },
+      "intent": {
+        "bm25_nonzero": 486,
+        "candidates": 1348,
+        "cost": {
+          "bm25_query_seconds": 0.0182135000359267,
+          "lsa_cached": false,
+          "lsa_preparation_seconds": 0.2760009000194259,
+          "lsa_query_seconds": 0.004795300017576665
+        },
+        "labels": [
+          "13bad8785f86aac24ef0d1e6bea00a71aaf656f3b96ce3e3cc457b47ae88d9ec",
+          "3e52b1bb8fb5beb170847109f2eb57aefe0f436a0ec4b604beb62aa3b9609843",
+          "5fa137cd104394761a404e9467359cce7675ac6fe0707055e74ee8fd34fcce0b",
+          "7e43d88c140e86bfd22073c0c82a65c85614711f96e2eec2499cd908aaca17f5",
+          "d41c604f675d0318ef46105f119cf99a65b0a479409627dd5176802b2b002ac1",
+          "efdabc14cefc6d4fedc59261ae74ec5ab0d0586ecde794f5808beef171057de2"
+        ],
+        "labels_in_candidates": 3,
+        "subject": "\ud83d\udc1b fix(config): keep referenced arguments intact (#4277)"
+      },
+      "parent": "5bc159b8a6b9182bdf371ff4535f7067ffa5d367",
+      "repo": "tox-dev/tox",
+      "seconds": 7.175737800018396,
+      "seed": "tests/config/source/test_toml_tox.py",
+      "target": "de87e94e32fd55da52ea70454c42f7c107ee9740"
+    }
+  ],
+  "status": "completed preregistered V4 exploratory run",
+  "test_queries": {
+    "hynek/structlog": 10,
+    "pallets/jinja": 10,
+    "python-jsonschema/jsonschema": 10,
+    "tox-dev/tox": 10
+  }
+}

@@ -8,9 +8,11 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Annotated, Literal
 
 from . import (
+    calibrated,
     changes,
     conditioned,
     demo,
+    feedback,
     graphdiff,
     neural,
     patches,
@@ -86,6 +88,13 @@ class Review(BaseModel):
     model_config = ConfigDict(extra="forbid")
     path: str = Field(min_length=1, max_length=512)
     verdict: Literal["relevant", "unrelated", "unsure"]
+    note: str = Field(default="", max_length=500)
+
+
+class Feedback(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    path: str = Field(min_length=1, max_length=512)
+    state: Literal["confirmed", "rejected", "missed"]
     note: str = Field(default="", max_length=500)
 
 
@@ -172,6 +181,7 @@ def install(core, replace_get):
     base_models = core.models
     root = core.ROOT
     scenario_store = ScenarioStore(root / "artifacts/jobs/v3-scenarios.sqlite")
+    feedback_store = feedback.FeedbackStore(scenario_store)
 
     def analyze(
         repo_id,
@@ -471,6 +481,8 @@ def install(core, replace_get):
                 else None
             ),
         }
+        # Candidates carry unmasked scores; masked ones stay under "intervention".
+        result["calibration"] = calibrated.attach(result["candidates"], root)
         return scenario_store.save(result) if request.persist else result
 
     @core.app.get("/api/v3/scenarios")
@@ -509,6 +521,51 @@ def install(core, replace_get):
             "source": "manual reviews of shown candidates in saved local forecasts",
             "counts": scenario_store.review_counts(),
         }
+
+    def exists(repo, revision, path):
+        try:
+            return Snapshot(core, repo, revision).source(path, missing_ok=True) is not None
+        except (ValueError, KeyError):
+            return False
+
+    @core.app.post("/api/v3/scenarios/{identifier}/feedback")
+    def give_feedback(identifier: str, request: Feedback):
+        try:
+            recorded = feedback_store.record(
+                identifier, python_path(request.path), request.state, request.note, exists
+            )
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        if recorded is None:
+            raise HTTPException(404, "Saved V3 scenario unavailable")
+        return recorded
+
+    @core.app.get("/api/v3/scenarios/{identifier}/feedback")
+    def scenario_feedback(identifier: str):
+        if scenario_store.get(identifier) is None:
+            raise HTTPException(404, "Saved V3 scenario unavailable")
+        return feedback_store.rows(identifier)
+
+    @core.app.delete("/api/v3/scenarios/{identifier}/feedback")
+    def withdraw_feedback(identifier: str, path: str):
+        if not feedback_store.remove(identifier, python_path(path)):
+            raise HTTPException(404, "No feedback recorded for that file")
+        return {"scenario": identifier, "path": path, "removed": True}
+
+    @core.app.get("/api/v3/research/feedback")
+    def research_feedback(top_k: int = 5):
+        sizes = {}
+
+        def files_for(repo):
+            if repo not in sizes:
+                try:
+                    graph = Snapshot(core, repo).graph()
+                    sizes[repo] = sum(1 for n in graph["nodes"] if n["kind"] == "file")
+                except (ValueError, KeyError, FileNotFoundError):
+                    sizes[repo] = None
+            return sizes[repo]
+
+        return feedback.analysis(feedback_store.rows(), files_for, max(1, min(top_k, 30)))
 
     @core.app.get("/api/v3/research/pilot")
     def research_pilot():
@@ -551,6 +608,49 @@ def install(core, replace_get):
             "outcomes": observed["outcomes"],
             "plan": report["plan"],
         }
+
+    @core.app.get("/api/v3/research/runtime-live")
+    def research_runtime_live():
+        path = root / "artifacts/v3/runtime-live.json"
+        if not path.is_file():
+            return {"status": "No live retry and ordering run recorded"}
+        report = json.loads(path.read_bytes())
+        extended = report.get("extended") or {}
+        return {
+            "status": "live Docker run of the authored fixture with two approved retries",
+            "repo": report["repo"],
+            "patch_sha256": report["patch_sha256"],
+            "outcomes": report["verification"]["outcomes"],
+            "failure_classes": report["verification"].get("failure_classes"),
+            "retries": [
+                {key: row[key] for key in ("attempt", "seconds")} for row in extended.get("retries", [])
+            ],
+            "stability": extended.get("stability"),
+            "orderings": extended.get("orderings"),
+            "bases": extended.get("bases"),
+        }
+
+    @core.app.get("/api/v3/research/performance")
+    def research_performance():
+        path = root / "artifacts/v3/performance.json"
+        if not path.is_file():
+            return {"status": "No performance measurement recorded"}
+        return json.loads(path.read_bytes())
+
+    @core.app.get("/api/v3/research/v4")
+    def research_v4():
+        report = root / "artifacts/v4/report.json"
+        freeze = root / "artifacts/v4/freeze.json"
+        if not freeze.is_file():
+            return {"status": "V4 experiments are not preregistered"}
+        if not report.is_file():
+            return {"status": "V4 experiments are preregistered and not yet reported"}
+        value = json.loads(report.read_bytes())
+        normalised = sha256(freeze.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        if value["freeze_sha256"] not in (normalised, sha256(freeze.read_bytes()).hexdigest()):
+            return {"status": "The V4 report does not match its freeze"}
+        value.pop("queries", None)
+        return value
 
     @core.app.get("/api/v3/research/v2")
     def research_v2():

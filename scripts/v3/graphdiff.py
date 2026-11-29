@@ -13,7 +13,7 @@ from hashlib import sha256
 from neural_cartographer.graph.structure import resolve_imports
 from neural_cartographer.ingest.pipeline import extract
 
-from . import patches, relations
+from . import fallback, patches, relations
 from .changes import definitions, digest
 
 
@@ -148,14 +148,24 @@ def diff(snapshot, patch, clone_status=None):
         if status == "modified" and not entry["after"]:
             status = "emptied"
         files.append({"path": path, "status": status, "empty_after": entry["after"] == ""})
-        before, before_error = _symbols(entry["before"] if entry["status"] != "added" else None)
-        after, after_error = _symbols(entry["after"] if entry["status"] != "deleted" else None)
+        before_text = entry["before"] if entry["status"] != "added" else None
+        after_text = entry["after"] if entry["status"] != "deleted" else None
+        before, before_error = _symbols(before_text)
+        after, after_error = _symbols(after_text)
         if before is None or after is None:
+            # Compare both sides with the error-tolerant parser so their
+            # digests stay comparable, and label every row it produced.
+            before, before_errors = _fallback(before_text)
+            after, after_errors = _fallback(after_text)
             unparsed.append(
-                {"path": path, "error": before_error or after_error,
-                 "side": "before" if before is None else "after"}
+                {
+                    "path": path,
+                    "error": before_error or after_error,
+                    "side": "before" if before_error else "after",
+                    "fallback": fallback.PARSER,
+                    "error_lines": {"before": before_errors, "after": after_errors},
+                }
             )
-            continue
         gone = {name: before[name] for name in before.keys() - after.keys()}
         new = {name: after[name] for name in after.keys() - before.keys()}
         for name in sorted(gone):
@@ -164,15 +174,18 @@ def diff(snapshot, patch, clone_status=None):
             added.append({"path": path, "symbol": name, **_public(new[name])})
         for name in sorted(before.keys() & after.keys()):
             if before[name]["digest"] != after[name]["digest"]:
-                changed.append(
-                    {
-                        "path": path,
-                        "symbol": name,
-                        "kind": after[name]["kind"],
-                        "before_span": before[name]["span"],
-                        "after_span": after[name]["span"],
-                    }
-                )
+                row = {
+                    "path": path,
+                    "symbol": name,
+                    "kind": after[name]["kind"],
+                    "before_span": before[name]["span"],
+                    "after_span": after[name]["span"],
+                }
+                if "confidence" in after[name]:
+                    worst = {before[name]["confidence"], after[name]["confidence"]}
+                    row["confidence"] = "partial" if "partial" in worst else "recovered"
+                    row["parser"] = fallback.PARSER
+                changed.append(row)
         for old in sorted(gone):
             matches = [
                 name
@@ -255,4 +268,14 @@ def diff(snapshot, patch, clone_status=None):
 
 
 def _public(row):
-    return {"kind": row["kind"], "span": row["span"]}
+    value = {"kind": row["kind"], "span": row["span"]}
+    if "confidence" in row:
+        value["confidence"] = row["confidence"]
+        value["parser"] = row["parser"]
+    return value
+
+
+def _fallback(text):
+    if text is None:
+        return {}, []
+    return fallback.definitions(text)

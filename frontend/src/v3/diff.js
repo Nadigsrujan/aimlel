@@ -57,7 +57,13 @@ export function diffRows(diff) {
         group: "Definition",
         change,
         path: row.path,
-        text: row.symbol + " (" + row.kind + ") · " + row.path,
+        text:
+          row.symbol +
+          " (" +
+          row.kind +
+          ") · " +
+          row.path +
+          (row.confidence ? " · error-tolerant parse, " + row.confidence : ""),
       })),
     ),
     ...["added", "removed"].flatMap((change) =>
@@ -83,6 +89,12 @@ export function diffRows(diff) {
         edge.relation.toLowerCase() +
         " removed " +
         symbol(edge.target),
+    })),
+    ...(diff.unparsed || []).map((row) => ({
+      group: "Syntax error",
+      change: "parsed with " + (row.fallback || "no fallback"),
+      path: row.path,
+      text: row.path + " (" + row.side + "): " + row.error,
     })),
     ...diff.rename_candidates.map((row) => ({
       group: "Possible rename",

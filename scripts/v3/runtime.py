@@ -622,13 +622,16 @@ def install(core):
         tests = request.tests or prior["tests"]
         if set(tests) - set(prior["tests"]):
             raise HTTPException(422, "A retry can only repeat tests from the original run")
+        root_id = prior.get("retry_of") or job
+        # Number attempts across the whole family, not from the job retried.
+        earlier = sum(1 for value in store.list() if value.get("retry_of") == root_id)
         return launch(
             prior["repo"],
             prior["revision"],
             prior["patch"],
             tests,
-            retry_of=prior.get("retry_of") or job,
-            attempt=int(prior.get("attempt") or 1) + 1,
+            retry_of=root_id,
+            attempt=earlier + 2,
         )
 
     def related(job):

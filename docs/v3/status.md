@@ -45,7 +45,7 @@ This records what was done against the four primary fixes in [the handoff](HANDO
   - HTML escaping
 - In the browser, all three exports downloaded. The HTML contains no script. The JSON reports `runtime.state = not_run`, and the panel says "No verification has been run for this patch."
 
-## 3 Test selection and verification: done, except the live Docker run
+## 3 Test selection and verification: done, including a live Docker run
 
 - `selection.line_sets()` separates three line sets:
   - `parent`: deleted or replaced lines, measured by baseline coverage
@@ -69,6 +69,27 @@ This records what was done against the four primary fixes in [the handoff](HANDO
 - the retry and stability routes, including refusal without approval
 
 Cancellation is covered by the shared job store and worker tests (`test_job_store.py`, `test_job_worker.py`).
+
+### Live Docker verification
+
+`scripts/verify_v3_fixture.py --extended` runs the authored fixture through the real API and Docker. The image ID is taken from `NC_V3_RUNNER_IMAGE`. The run writes `artifacts/v3/runtime-live.json`:
+
+- **Original verification:** `test_bulk_price` newly fails, `test_existing_failure` already failed, and `test_unrelated` still passes. The 30 s plan selects `test_bulk_price`, which covers 1 of 1 changed parent lines.
+- **Retries:**
+  - An unapproved retry is refused (422), and so is a retry naming a test that wasn't in the original run.
+  - Two approved retries ran as attempts 2 and 3, about 4 s each.
+  - This run found and fixed a bug: every retry was numbered attempt 2. A regression test now covers it.
+- **Stability over the 3 attempts:** every case was a stable pass or a stable failure, so nothing was called flaky. Failure classes were `assertion` for both failing tests.
+- **Orderings on the same cases and budget:**
+
+  | Ordering | Time to first failure | APFD | APFDc |
+  | --- | --- | --- | --- |
+  | Coverage per second (and the seeded random order) | 0.126 s | 0.83 | 0.83 |
+  | Shortest first | 0.364 s | 0.17 | 0.17 |
+
+- **Planning bases:**
+  - `parent` and `patched` both select `test_bulk_price` and cover 1 of 1 lines.
+  - `context` has no eligible lines, because the fixture patch replaces a line rather than inserting one.
 
 ## 4 Demo flow, visualization and acceptance: done
 
@@ -112,20 +133,22 @@ In the browser on the Flask demo: classify 0.3–0.5 s, forecast 1.2–1.3 s, gr
 
 ## Limitations found
 
-- **Docker is not running on this machine,** so no live container verification ran during this work. The retry, stability and ordering routes are tested with stored job records and stubbed runners, and the demo uses the recorded fixture run. A real approved retry on a reviewed image is still needed before calling any case flaky in practice.
+- **Live runs cover only the authored fixture.** The runner image `nc-v3-runner:local` was built from `scripts/v3/runner.Dockerfile` and `scripts/verify_v3_fixture.py --extended` ran it for real (see the live verification section). Only the three fixture tests have repeated observations, so no real project test has yet been called stable or flaky.
 - **The reviewed fixture image lacks Flask's dependencies,** so Flask's own tests cannot run in it. The demo says so and suggests node IDs for a compatible image.
 - **The benchmark measures the API in-process.** Time spent rendering the 3D map was only spot-checked in one browser on one machine. Memory is the Python heap only (from tracemalloc); native XGBoost memory is not included.
 - **The learned test-failure model is not built.** The handoff makes it conditional on enough genuine regression data, which does not exist yet.
 - **The Vite 3D engine chunk is still larger than the warning threshold.**
 
-## Remaining scope: not started
+## Remaining scope
 
-These items in the handoff's remaining-scope table need preregistered experiments, new datasets or new model versions. They were deliberately not done in this pass:
-- the Tree-sitter fallback and the temporal revision graph
-- the symbol encoder
-- calibration and uncertainty
-- feedback API states and history replay to symbol outcomes
-- Research Bench expansion
-- the change-conditioned temporal GNN
-
-Each needs its own versioned protocol so that the frozen V3 holdout stays unchanged.
+| Handoff item | Status | Where |
+| --- | --- | --- |
+| Tree-sitter structural fallback with confidence | Done | `scripts/v3/fallback.py`. When `ast` rejects a changed file, the graph diff compares both sides with Tree-sitter and labels each definition `recovered` or `partial`. The diff table shows it. Tested in `test_v3_fallback.py` and `test_v3_graphdiff.py`. |
+| Feedback API with confirmed and missed states, and error analysis | Done | `scripts/v3/feedback.py`. Routes: `POST/GET/DELETE /api/v3/scenarios/{id}/feedback`, `GET /api/v3/research/feedback`. Confirmed and rejected entries need a shown candidate; a missed entry needs an unshown file that exists in the revision. The analysis groups by change category, repository and repository size, and it is kept apart from the frozen labels. Checked in the browser: confirm, the two refusals, missed, withdraw. |
+| Research Bench expansion | Done | `ResearchExtended.jsx` shows the live retries and stability, the ordering comparison and planning bases, the measured performance, the feedback error analysis and the V4 results. |
+| Calibration and uncertainty | Done: adopted | V4 E1. Platt calibration cut the test Brier score from 0.223 to 0.0945, with the difference interval [−0.165, −0.090] below zero. Forecasts now show a calibrated co-edit chance for the top 10 candidates ([V4](../v4/README.md)). |
+| Symbol encoder against BM25 | Done: not adopted | V4 E2. LSA scored +7.7 points of Recall@10, but the interval [−1.3, +18.0] includes zero, so BM25 stays. |
+| Change-conditioned temporal GNN | Done: not adopted | V4 E3. −3.0 points of Recall@5 against change-ltr-v3, with the interval [−12.6, +7.1]. |
+| Test-failure predictor | Not run, by design | V4 E4 needs at least 200 genuine regression observations, and only one fixture exists. |
+| Temporal architecture views, history replay to symbol outcomes, symbol continuity across revisions | Open | These need a revision-indexed symbol identity model and new evaluation data, and should get their own preregistered protocol. |
+| Issue-conditioned dataset | Open | It needs a source of real issues linked to fixing commits. No such dataset is in the corpus. |
