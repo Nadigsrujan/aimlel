@@ -1,0 +1,178 @@
+{
+  "schema_version": "v3-performance-v1",
+  "measured": "2026-11-29",
+  "machine": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+  },
+  "runs_per_measurement": 3,
+  "method": [
+    "",
+    "Writes artifacts/v3/performance.json. Each repository is measured in-process",
+    "through the FastAPI test client: one hypothetical-change forecast, one static",
+    "propagation and the graph payload size, plus the Flask graph diff. Times are",
+    "wall clock on this machine; memory is Python-heap peak from tracemalloc",
+    "(native allocations such as XGBoost's are not included)."
+  ],
+  "repositories": [
+    {
+      "repo": "psf/requests",
+      "status": "measured",
+      "files": 37,
+      "entities": 844,
+      "graph_payload_bytes": 298687,
+      "change": "src/requests/cookies.py::extract_cookies_to_jar change_return",
+      "forecast": {
+        "median_seconds": 1.4755889999796636,
+        "runs": [
+          6.320839099993464,
+          1.4592761999811046,
+          1.4755889999796636
+        ]
+      },
+      "forecast_python_peak_bytes": 70904798,
+      "propagation": {
+        "median_seconds": 0.40722539997659624,
+        "runs": [
+          0.47848579997662455,
+          0.40722539997659624,
+          0.3476645000046119
+        ]
+      }
+    },
+    {
+      "repo": "pallets/flask",
+      "status": "measured",
+      "files": 83,
+      "entities": 1705,
+      "graph_payload_bytes": 587521,
+      "change": "src/flask/sansio/blueprints.py::Blueprint::record_once::wrapper change_return",
+      "forecast": {
+        "median_seconds": 1.8348047999897972,
+        "runs": [
+          1.8348047999897972,
+          1.8557144000078551,
+          1.8216970000066794
+        ]
+      },
+      "forecast_python_peak_bytes": 23099029,
+      "propagation": {
+        "median_seconds": 0.45168580004246905,
+        "runs": [
+          0.45168580004246905,
+          0.43293999996967614,
+          0.47144729999126866
+        ]
+      }
+    },
+    {
+      "repo": "Textualize/rich",
+      "status": "measured",
+      "files": 212,
+      "entities": 2308,
+      "graph_payload_bytes": 702668,
+      "change": "rich/console.py::group change_return",
+      "forecast": {
+        "median_seconds": 3.236262499995064,
+        "runs": [
+          3.2351813999703154,
+          3.236262499995064,
+          3.262515800015535
+        ]
+      },
+      "forecast_python_peak_bytes": 55809867,
+      "propagation": {
+        "median_seconds": 0.8819815999595448,
+        "runs": [
+          0.8819815999595448,
+          0.8797500000218861,
+          0.9288654999691062
+        ]
+      }
+    },
+    {
+      "repo": "celery/celery",
+      "status": "measured",
+      "files": 454,
+      "entities": 11592,
+      "graph_payload_bytes": 4386444,
+      "change": "celery/canvas.py::maybe_unroll_group change_return",
+      "forecast": {
+        "median_seconds": 5.129389500012621,
+        "runs": [
+          5.089539100008551,
+          5.211089999997057,
+          5.129389500012621
+        ]
+      },
+      "forecast_python_peak_bytes": 70550710,
+      "propagation": {
+        "median_seconds": 1.1186330000055023,
+        "runs": [
+          1.1281564999953844,
+          1.0891203999635763,
+          1.1186330000055023
+        ]
+      }
+    },
+    {
+      "repo": "sphinx-doc/sphinx",
+      "status": "measured",
+      "files": 775,
+      "entities": 9331,
+      "graph_payload_bytes": 3589030,
+      "change": "sphinx/domains/cpp/_ast.py::ASTParametersQualifiers::describe_signature::_add_anno change_return",
+      "forecast": {
+        "median_seconds": 7.584019800007809,
+        "runs": [
+          7.651275800017174,
+          7.584019800007809,
+          7.5279555000015534
+        ]
+      },
+      "forecast_python_peak_bytes": 104583883,
+      "propagation": {
+        "median_seconds": 1.6609805999905802,
+        "runs": [
+          1.7334359000087716,
+          1.6609805999905802,
+          1.6296883000177331
+        ]
+      }
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "status": "measured",
+      "files": 1219,
+      "entities": 8314,
+      "graph_payload_bytes": 3421497,
+      "change": "fastapi/routing.py::request_response change_return",
+      "forecast": {
+        "median_seconds": 2.0803796999971382,
+        "runs": [
+          2.1742193999816664,
+          2.0374141999636777,
+          2.0803796999971382
+        ]
+      },
+      "forecast_python_peak_bytes": 31256371,
+      "propagation": {
+        "median_seconds": 0.44033059995854273,
+        "runs": [
+          0.4395934999920428,
+          0.44033059995854273,
+          0.4623043000465259
+        ]
+      }
+    }
+  ],
+  "flask_graph_diff": {
+    "median_seconds": 1.1692449999973178,
+    "runs": [
+      1.2205395000055432,
+      1.1692449999973178,
+      1.1492137999739498
+    ]
+  }
+}

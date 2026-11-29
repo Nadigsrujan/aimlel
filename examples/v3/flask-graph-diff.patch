@@ -1,0 +1,52 @@
+--- a/src/flask/helpers.py
++++ b/src/flask/helpers.py
+@@ -31,21 +31,6 @@
+     """
+     val = os.environ.get("FLASK_DEBUG")
+     return bool(val and val.lower() not in {"0", "false", "no"})
+-
+-
+-def get_load_dotenv(default: bool = True) -> bool:
+-    """Get whether the user has disabled loading default dotenv files by
+-    setting :envvar:`FLASK_SKIP_DOTENV`. The default is ``True``, load
+-    the files.
+-
+-    :param default: What to return if the env var isn't set.
+-    """
+-    val = os.environ.get("FLASK_SKIP_DOTENV")
+-
+-    if not val:
+-        return default
+-
+-    return val.lower() in ("0", "false", "no")
+ 
+ 
+ @t.overload
+@@ -677,3 +662,8 @@
+         """Raise if any errors were collected."""
+         if self.errors:
+             raise BaseExceptionGroup(message, self.errors)
++
++
++def get_debug_mode() -> bool:
++    """Demo helper added by the controlled V3 patch."""
++    return get_debug_flag()
+--- a/src/flask/cli.py
++++ b/src/flask/cli.py
+@@ -22,6 +22,7 @@
+ 
+ from .globals import current_app
+ from .helpers import get_debug_flag
++from .helpers import get_debug_mode
+ from .helpers import get_load_dotenv
+ 
+ if t.TYPE_CHECKING:
+@@ -366,7 +367,7 @@
+         if self.set_debug_flag:
+             # Update the app's debug flag through the descriptor so that
+             # other values repopulate as well.
+-            app.debug = get_debug_flag()
++            app.debug = get_debug_mode()
+ 
+         self._loaded_app = app
+         return app

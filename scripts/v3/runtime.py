@@ -17,11 +17,13 @@ import time
 import uuid
 
 from fastapi import HTTPException
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 from neural_cartographer.jobs.store import JobError, JobStore
 
-from . import changes as semantic, patches
+from . import changes as semantic, patches, selection
 from .snapshots import Snapshot, python_path
 
 MAX_ARCHIVE = 12 * 1024 * 1024
@@ -304,6 +306,39 @@ class Budget(BaseModel):
     model_config = ConfigDict(extra="forbid")
     job: str = Field(pattern=r"^[0-9a-f]{32}$")
     seconds: float = Field(ge=0.1, le=300)
+    basis: Literal["parent", "context", "patched"] = "parent"
+
+
+class Retry(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    approved: StrictBool
+    tests: list[str] = Field(default_factory=list, max_length=6)
+
+
+class Ordering(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    job: str = Field(pattern=r"^[0-9a-f]{32}$")
+    seconds: float = Field(default=30, ge=0.1, le=300)
+    seed: int = Field(default=17, ge=0, le=2**31 - 1)
+
+
+def budget_plan(result, seconds, basis="parent"):
+    """Plan from measured coverage, labelled with where the lines came from."""
+    key = {
+        "parent": "affected_parent_lines",
+        "context": "context_parent_lines",
+        "patched": "patched_changed_lines",
+    }[basis]
+    if key not in result:
+        raise ValueError("This verification predates the requested planning basis; run it again")
+    observations = result["patched"] if basis == "patched" else result["baseline"]
+    value = prioritize(observations, {tuple(line) for line in result[key]}, seconds)
+    value["basis"] = basis
+    value["basis_description"] = selection.BASES[basis]
+    value["coverage_source"] = "patched run" if basis == "patched" else "baseline run"
+    if basis == "patched":
+        value["method"] = "greedy new patched changed-line coverage per second"
+    return value
 
 
 def _affected_lines(changes):
@@ -454,6 +489,7 @@ def _observe(store, job, image, endpoint, snapshot, source, changes, tests, patc
                                 capture_output=True,
                             )
         affected = _affected_lines(changes)
+        lines = selection.line_sets(changes)
         replacements = {p: after for p, _, after in changes}
         store.update(
             job,
@@ -465,6 +501,13 @@ def _observe(store, job, image, endpoint, snapshot, source, changes, tests, patc
                 "patched": runs[1],
                 "outcomes": compare(*runs),
                 "affected_parent_lines": sorted(affected),
+                "context_parent_lines": sorted(lines["context"]),
+                "patched_changed_lines": sorted(lines["patched"]),
+                "failure_classes": {
+                    "baseline": selection.classes(runs[0]),
+                    "patched": selection.classes(runs[1]),
+                },
+                "executed_tests": list(tests),
                 "coverage_graph": {
                     "baseline": _coverage_links(
                         snapshot, runs[0], {p: before for p, before, _ in changes}
@@ -484,18 +527,13 @@ def install(core):
     store = JobStore(core.ROOT / "artifacts/jobs/v3-runtime.sqlite")
     core.app.get("/api/v3/runtime/status")(status)
 
-    @core.app.post("/api/v3/runtime/verify", status_code=202)
-    def verify(request: Verification):
-        if not request.approved:
-            raise HTTPException(
-                422, "Approve the baseline and patched test runs explicitly"
-            )
+    def launch(repo, revision, patch, requested, retry_of=None, attempt=1):
         ready = status()
         if not ready["available"]:
             raise HTTPException(409, ready["reason"])
         try:
-            snap = Snapshot(core, request.repo, request.revision)
-            tests = list(dict.fromkeys(request.tests))
+            snap = Snapshot(core, repo, revision)
+            tests = list(dict.fromkeys(requested))
             for test in tests:
                 file, match, name = test.partition("::")
                 if not match or not name or len(test) > 350 or file.startswith("-"):
@@ -503,23 +541,18 @@ def install(core):
                         "Select exact pytest node IDs, such as tests/test_app.py::test_route"
                     )
                 snap.source(python_path(file))
-            files = patches.sources(snap, request.patch)
+            files = patches.entries(snap, patch)
             # A deleted file is represented as an empty source for AST comparison.
-            deleted = set(
-                re.findall(
-                    r"^--- a/(.+)\n\+\+\+ /dev/null$",
-                    request.patch.replace("\r\n", "\n"),
-                    re.M,
-                )
-            )
             changes = [
-                (path, old, None if path in deleted else new)
-                for path, (old, new) in files.items()
+                (path, entry["before"], None if entry["status"] == "deleted" else entry["after"])
+                for path, entry in files.items()
             ]
             source = archive(snap)
-            job, value = store.create(request.repo, maximum=1)
+            job, value = store.create(repo, maximum=1)
         except JobError as exc:
             raise HTTPException(exc.status, str(exc)) from exc
+        except patches.PatchError as exc:
+            raise HTTPException(422, {"code": exc.code, "message": str(exc)}) from exc
         except (
             ValueError,
             SyntaxError,
@@ -527,11 +560,15 @@ def install(core):
             subprocess.SubprocessError,
         ) as exc:
             raise HTTPException(422, str(exc)) from exc
-        patch_sha = sha256(request.patch.encode()).hexdigest()
-        store.update(
+        patch_sha = sha256(patch.encode()).hexdigest()
+        value = store.update(
             job,
             revision=snap.revision,
             patch_sha256=patch_sha,
+            patch=patch,
+            tests=tests,
+            attempt=attempt,
+            retry_of=retry_of,
         )
         threading.Thread(
             target=_observe,
@@ -548,29 +585,108 @@ def install(core):
             ),
             daemon=True,
         ).start()
-        return value
+        return {**value, "job": job}
+
+    @core.app.post("/api/v3/runtime/verify", status_code=202)
+    def verify(request: Verification):
+        if not request.approved:
+            raise HTTPException(
+                422, "Approve the baseline and patched test runs explicitly"
+            )
+        return launch(request.repo, request.revision, request.patch, request.tests)
 
     @core.app.get("/api/v3/runtime/jobs/{job}")
     def get(job: str):
         try:
-            return store.get(job)
+            return {**store.get(job), "job": job}
         except JobError as exc:
             raise HTTPException(exc.status, str(exc)) from exc
 
     @core.app.post("/api/v3/runtime/jobs/{job}/cancel")
     def cancel(job: str):
         try:
-            return store.cancel(job)
+            return {**store.cancel(job), "job": job}
         except JobError as exc:
             raise HTTPException(exc.status, str(exc)) from exc
 
+    @core.app.post("/api/v3/runtime/jobs/{job}/retry", status_code=202)
+    def retry(job: str, request: Retry):
+        """Run the same inputs again, after a fresh explicit approval."""
+        if not request.approved:
+            raise HTTPException(422, "Approve the repeated test runs explicitly")
+        prior = get(job)
+        if prior["status"] in ("running", "cancelling"):
+            raise HTTPException(409, "Wait for the verification to finish before retrying")
+        if "patch" not in prior or "tests" not in prior:
+            raise HTTPException(409, "This verification predates retries; run it again")
+        tests = request.tests or prior["tests"]
+        if set(tests) - set(prior["tests"]):
+            raise HTTPException(422, "A retry can only repeat tests from the original run")
+        return launch(
+            prior["repo"],
+            prior["revision"],
+            prior["patch"],
+            tests,
+            retry_of=prior.get("retry_of") or job,
+            attempt=int(prior.get("attempt") or 1) + 1,
+        )
+
+    def related(job):
+        """The original run and every retry of it, oldest first."""
+        current = get(job)
+        root_id = current.get("retry_of") or job
+        rows = [{**store.get(root_id), "job": root_id}] if root_id != job else [current]
+        for value in store.list():
+            if value.get("retry_of") == root_id and value.get("patch_sha256") == current.get("patch_sha256"):
+                rows.append(value)
+        rows = [row for row in rows if row.get("status") == "processed"]
+        rows.sort(key=lambda row: int(row.get("attempt") or 1))
+        return rows
+
+    @core.app.get("/api/v3/runtime/jobs/{job}/stability")
+    def job_stability(job: str):
+        attempts = related(job)
+        return {
+            "job": job,
+            "attempts": len(attempts),
+            "stability": selection.stability([row["result"] for row in attempts]),
+            "rule": "A case is called flaky only when two or more observations disagree on pass or fail.",
+        }
+
     @core.app.post("/api/v3/runtime/plan")
     def plan(request: Budget):
-        result = get(request.job).get("result")
+        record = get(request.job)
+        result = record.get("result")
         if not result:
             raise HTTPException(409, "A completed verification job is required")
-        return prioritize(
-            result["baseline"],
-            {tuple(line) for line in result["affected_parent_lines"]},
-            request.seconds,
-        )
+        try:
+            value = budget_plan(result, request.seconds, request.basis)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return {
+            **value,
+            "job": request.job,
+            "repo": record["repo"],
+            "revision": result["revision"],
+            "patch_sha256": record.get("patch_sha256"),
+        }
+
+    @core.app.post("/api/v3/runtime/orderings")
+    def compare_orderings(request: Ordering):
+        record = get(request.job)
+        result = record.get("result")
+        if not result:
+            raise HTTPException(409, "A completed verification job is required")
+        return {
+            **selection.orderings(
+                result["baseline"],
+                result["patched"],
+                result["outcomes"]["newly_failed"],
+                {tuple(line) for line in result["affected_parent_lines"]},
+                request.seconds,
+                request.seed,
+            ),
+            "job": request.job,
+            "revision": result["revision"],
+            "patch_sha256": record.get("patch_sha256"),
+        }

@@ -93,6 +93,13 @@ export function cityLayout(nodes, repo = "unspecified") {
   return rows;
 }
 
+// Patch-diff marks: added files, files with changed definitions, removed files.
+export const MARK_COLORS = {
+  added: "#7ee787",
+  changed: "#ff7bd5",
+  removed: "#ff6b6b",
+};
+
 function Buildings({
   rows,
   selected,
@@ -102,6 +109,7 @@ function Buildings({
   mode,
   reveal,
   coverage,
+  marks,
 }) {
   const ref = useRef();
   const object = useMemo(() => new THREE.Object3D(), []);
@@ -123,7 +131,9 @@ function Buildings({
             ? "#e0fcff"
             : r.path === selected
               ? "#50d9e8"
-              : coverage.has(r.path)
+              : marks?.has(r.path)
+                ? MARK_COLORS[marks.get(r.path)] || "#ff7bd5"
+                : coverage.has(r.path)
                 ? "#b69cff"
                 : rank && rank <= reveal
                   ? "#efab69"
@@ -137,7 +147,7 @@ function Buildings({
     });
     ref.current.instanceMatrix.needsUpdate = true;
     if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true;
-  }, [rows, selected, scores, seed, mode, reveal, coverage, object]);
+  }, [rows, selected, scores, seed, mode, reveal, coverage, marks, object]);
   return (
     <instancedMesh
       ref={ref}
@@ -278,8 +288,9 @@ function Scene({
   cameraBus,
   onSelectEntity,
   coverage,
+  marks,
 }) {
-  const max = Math.max(30, ...rows.map((r) => Math.max(r.x, r.z))) + 15;
+  const max =Math.max(30, ...rows.map((r) => Math.max(r.x, r.z))) + 15;
   const byId = new Map(rows.map((r) => [r.id, r]));
   const districts = [...new Set(rows.map((r) => r.group))].map((name) => {
     const files = rows.filter((r) => r.group === name);
@@ -299,6 +310,8 @@ function Scene({
     .filter(
       (e) =>
         e.relation === "IMPORTS" &&
+        byId.has(e.source) &&
+        byId.has(e.target) &&
         (byId.get(e.source)?.path === selected ||
           byId.get(e.target)?.path === selected),
     )
@@ -332,7 +345,7 @@ function Scene({
         </group>
       ))}
       <Buildings
-        {...{ rows, selected, onSelect, scores, seed, mode, reveal, coverage }}
+        {...{ rows, selected, onSelect, scores, seed, mode, reveal, coverage, marks }}
       />
       <SymbolWindows
         rows={rows}
@@ -412,6 +425,78 @@ function Scene({
     </>
   );
 }
+// Aggregated view for large repositories: one row per directory district.
+export function districtSummary(rows, scores, coverage, marks) {
+  const groups = new Map();
+  for (const r of rows) {
+    if (!groups.has(r.group))
+      groups.set(r.group, {
+        group: r.group,
+        files: 0,
+        symbols: 0,
+        ranked: 0,
+        best: null,
+        covered: 0,
+        changed: 0,
+      });
+    const g = groups.get(r.group);
+    g.files += 1;
+    g.symbols += r.symbols.length;
+    const rank = scores.get(r.path)?.rank;
+    if (rank) {
+      g.ranked += 1;
+      g.best = g.best ? Math.min(g.best, rank) : rank;
+    }
+    if (coverage.has(r.path)) g.covered += 1;
+    if (marks?.has(r.path)) g.changed += 1;
+  }
+  return [...groups.values()].sort(
+    (a, b) => (a.best ?? Infinity) - (b.best ?? Infinity) || b.files - a.files || a.group.localeCompare(b.group),
+  );
+}
+
+function DistrictSummary({ rows, scores, coverage, marks, onOpen }) {
+  const groups = districtSummary(rows, scores, coverage, marks);
+  return (
+    <div className="entity-table">
+      <table>
+        <caption>
+          {groups.length} directories · {rows.length} files. Open a directory
+          to list its files.
+        </caption>
+        <thead>
+          <tr>
+            <th>Directory</th>
+            <th>Files</th>
+            <th>Symbols</th>
+            <th>Ranked files</th>
+            <th>Best rank</th>
+            {coverage.size > 0 && <th>Covered files</th>}
+            {marks?.size > 0 && <th>Changed files</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {groups.map((g) => (
+            <tr key={g.group}>
+              <th scope="row">
+                <button className="link" onClick={() => onOpen(g.group)}>
+                  {g.group}
+                </button>
+              </th>
+              <td>{g.files}</td>
+              <td>{g.symbols}</td>
+              <td>{g.ranked}</td>
+              <td>{g.best ?? "—"}</td>
+              {coverage.size > 0 && <td>{g.covered}</td>}
+              {marks?.size > 0 && <td>{g.changed}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export class CanvasBoundary extends React.Component {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -437,12 +522,17 @@ export default function CodeMetropolis({
   cameraBus,
   onSelectEntity,
   coveragePaths,
+  marks,
+  title,
 }) {
   const rows = useMemo(
     () => cityLayout(graph.nodes, graph.repo),
     [graph.nodes, graph.repo],
   );
-  const [view, setView] = useState("3d"),
+  const [district, setDistrict] = useState("");
+  const [view, setView] = useState(() =>
+    graph.nodes.length > 20000 ? "districts" : "3d",
+  ),
     [focus, setFocus] = useState(0),
     [reveal, setReveal] = useState(100);
   const scores = useMemo(
@@ -463,6 +553,7 @@ export default function CodeMetropolis({
       if (e.key === "Escape") onSelect("");
       if (e.key === "2") setView("table");
       if (e.key === "1") setView("3d");
+      if (e.key === "3") setView("districts");
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
@@ -496,7 +587,9 @@ export default function CodeMetropolis({
       <div className="city-toolbar">
         <div>
           <span className="section-tag">LIVE SOURCE CARTOGRAPHY</span>
-          <h2>{mode === "terrain" ? "Risk Topography" : "Code Metropolis"}</h2>
+          <h2>
+            {title || (mode === "terrain" ? "Risk Topography" : "Code Metropolis")}
+          </h2>
         </div>
         <div className="filters">
           <button
@@ -504,6 +597,13 @@ export default function CodeMetropolis({
             onClick={() => setView(view === "3d" ? "table" : "3d")}
           >
             {view === "3d" ? "Entity table [2]" : "3D city [1]"}
+          </button>
+          <button
+            className="secondary"
+            aria-pressed={view === "districts"}
+            onClick={() => setView("districts")}
+          >
+            Directory summary [3]
           </button>
           <button className="secondary" onClick={() => setFocus((v) => v + 1)}>
             Focus [F]
@@ -524,6 +624,7 @@ export default function CodeMetropolis({
           : "log₂ source extent"}{" "}
         · Cyan selection / green tests / amber predictions
         {coverage.size > 0 && " / violet observed coverage"}
+        {marks?.size > 0 && " / green added / pink changed / red removed by the patch"}
       </p>
       {view === "3d" && supported ? (
         <CanvasBoundary onFailure={() => setView("table")}>
@@ -551,6 +652,7 @@ export default function CodeMetropolis({
                     cameraBus,
                     onSelectEntity,
                     coverage,
+                    marks,
                   }}
                   edges={graph.edges}
                   seed={result?.seed}
@@ -566,8 +668,28 @@ export default function CodeMetropolis({
           </div>
         </CanvasBoundary>
       ) : null}
-      {(view === "table" || !supported) && (
+      {view === "districts" && (
+        <DistrictSummary
+          rows={rows}
+          scores={scores}
+          coverage={coverage}
+          marks={marks}
+          onOpen={(group) => {
+            setDistrict(group);
+            setView("table");
+          }}
+        />
+      )}
+      {(view === "table" || (!supported && view !== "districts")) && (
         <div className="entity-table">
+          {district && (
+            <p className="result-note">
+              Showing {district}{" "}
+              <button className="link" onClick={() => setDistrict("")}>
+                Show all files
+              </button>
+            </p>
+          )}
           <table>
             <thead>
               <tr>
@@ -576,10 +698,13 @@ export default function CodeMetropolis({
                 <th>Source extent</th>
                 <th>Rank</th>
                 {coverage.size > 0 && <th>Patched-run coverage</th>}
+                {marks?.size > 0 && <th>Patch change</th>}
               </tr>
             </thead>
             <tbody>
-              {rows.map((r) => (
+              {rows
+                .filter((r) => !district || r.group === district)
+                .map((r) => (
                 <tr key={r.id}>
                   <td>
                     <button
@@ -596,6 +721,7 @@ export default function CodeMetropolis({
                   {coverage.size > 0 && (
                     <td>{coverage.has(r.path) ? "Observed" : "—"}</td>
                   )}
+                  {marks?.size > 0 && <td>{marks.get(r.path) || "—"}</td>}
                 </tr>
               ))}
             </tbody>

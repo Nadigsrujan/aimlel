@@ -10,6 +10,8 @@ from typing import Annotated, Literal
 from . import (
     changes,
     conditioned,
+    demo,
+    graphdiff,
     neural,
     patches,
     ranking,
@@ -244,6 +246,34 @@ def install(core, replace_get):
             "matches": matches,
             "source_applied": False,
         }
+
+    @core.app.get("/api/v3/demo")
+    def guided_demo():
+        return demo.describe(root, core.serve.load_manifests())
+
+    @core.app.post("/api/v3/graph-diff")
+    def graph_diff(request: PatchChange):
+        import subprocess
+
+        try:
+            snapshot = Snapshot(core, request.repo, request.revision)
+
+            def clone_status():
+                return subprocess.run(
+                    ["git", "-C", str(snapshot.clone), "status", "--porcelain=v1"],
+                    capture_output=True,
+                    timeout=30,
+                ).stdout + subprocess.run(
+                    ["git", "-C", str(snapshot.clone), "rev-parse", "HEAD"],
+                    capture_output=True,
+                    timeout=30,
+                ).stdout
+
+            return graphdiff.diff(snapshot, request.patch, clone_status)
+        except patches.PatchError as exc:
+            raise HTTPException(422, {"code": exc.code, "message": str(exc)}) from exc
+        except (ValueError, SyntaxError, UnicodeError) as exc:
+            raise HTTPException(422, str(exc)) from exc
 
     @core.app.post("/api/v3/temporal")
     def temporal_features(request: TemporalRequest):

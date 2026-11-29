@@ -94,6 +94,8 @@ The production API returns change events, temporal summaries, static propagation
 
 ## Primary fixes in order
 
+> **Status:** all four primary fixes are implemented. [The completion status](status.md) lists the checks and limitations, and the items in the remaining-scope table that are still open.
+
 ### 1 Produce a real patched graph
 
 **Current behavior.** `ScenarioTwins.jsx` gives both cities the original graph. It synchronizes camera and selection and compares forecast overlays. `patches.sources()` validates and applies bounded Python diff hunks to in-memory text. The current API classifies the changes and verifies the patch in Docker. It has no API for a structural before-and-after graph.

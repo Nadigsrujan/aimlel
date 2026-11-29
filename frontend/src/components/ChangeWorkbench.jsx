@@ -7,6 +7,7 @@ import PropagationFlow from "./PropagationFlow.jsx";
 import RankedSymbols from "./RankedSymbols.jsx";
 import ScenarioTwins from "./ScenarioTwins.jsx";
 import CandidateReview from "./CandidateReview.jsx";
+import { buildPlan, toHtml, toJson, toMarkdown } from "../v3/plan.js";
 
 const operations = [
   ["add_required_parameter", "Add a required parameter"],
@@ -68,6 +69,125 @@ function Comparison({ rows, other, heading, selected, choose }) {
   );
 }
 
+function DemoGuide({ state, actions }) {
+  const [demo, setDemo] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [showFixture, setShowFixture] = useState(false);
+  useEffect(() => {
+    if (!open || demo) return;
+    api("/api/v3/demo")
+      .then(setDemo)
+      .catch((reason) => setDemo({ available: false, reason: reason.message }));
+  }, [open, demo]);
+  const done = demo && [
+    state.mode === "patch" && state.input === demo.patch,
+    state.classified,
+    Boolean(state.result?.patch_sha256),
+    state.reviewed,
+    showFixture || state.runtime === "attached",
+    state.exported,
+  ];
+  const next = done ? done.findIndex((value) => !value) : -1;
+  const steps = demo && [
+    {
+      action: () => actions.load(demo.patch),
+      label: "Load the controlled Flask patch",
+      detail:
+        "Adds get_debug_mode, removes get_load_dotenv and moves a cli.py call to the new helper.",
+    },
+    {
+      action: actions.classify,
+      label: "Classify the change",
+      detail: "AST comparison of the patched source against the pinned revision.",
+    },
+    {
+      action: actions.forecast,
+      label: "Rank and explain impacted files",
+      detail: "Change-aware file and symbol rankings with TreeSHAP contributions.",
+    },
+    {
+      action: actions.review,
+      label: "Review the inspection plan and patched graph",
+      detail: "Open the pinned and patched maps below and read the plan.",
+    },
+    {
+      action: () => setShowFixture(true),
+      label: "Observe the authored fixture outcome",
+      detail:
+        "A recorded isolated run of a separate authored repository. Flask's own tests need a reviewed image with Flask's dependencies.",
+    },
+    {
+      action: actions.export,
+      label: "Export the final plan",
+      detail: "Markdown plan for the Flask forecast.",
+    },
+  ];
+  return (
+    <details
+      className="v3-model-details"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary>Guided demo: source to export</summary>
+      {open && !demo && <p role="status">Preparing the demo…</p>}
+      {demo && !demo.available && (
+        <p role="status">Demo unavailable. {demo.reason}.</p>
+      )}
+      {demo?.available && (
+        <ol className="v3-demo-steps">
+          {steps.map((step, i) => (
+            <li key={step.label} aria-current={i === next ? "step" : undefined}>
+              <button
+                type="button"
+                className={i === next ? "primary" : "secondary"}
+                disabled={(i > 0 && !done[i - 1]) || state.busy}
+                onClick={step.action}
+              >
+                {done[i] ? "✓ " : ""}
+                {i + 1}. {step.label}
+              </button>
+              <p className="result-note">{step.detail}</p>
+              {i === 4 && showFixture && demo.fixture && (
+                <div className="v3-fixture">
+                  <p>
+                    <strong>Recorded fixture</strong> · {demo.fixture.repo} ·
+                    patch <code>{demo.fixture.patch_sha256.slice(0, 12)}</code>{" "}
+                    · {demo.fixture.source}
+                  </p>
+                  <ul>
+                    {Object.entries(demo.fixture.outcomes).map(
+                      ([kind, tests]) =>
+                        tests.length > 0 && (
+                          <li key={kind}>
+                            {readable(kind)} · {tests.join(", ")}
+                          </li>
+                        ),
+                    )}
+                  </ul>
+                  <p>
+                    {demo.fixture.plan.budget_seconds} s budget selects{" "}
+                    {demo.fixture.plan.selected
+                      .map((row) => row.test)
+                      .join(", ")}{" "}
+                    · covers {demo.fixture.plan.covered_changed_lines}/
+                    {demo.fixture.plan.eligible_changed_lines} changed parent
+                    lines · omits {demo.fixture.plan.excluded.join(", ")}
+                  </p>
+                  <p className="result-note">
+                    This evidence belongs to the fixture, not to the Flask
+                    patch, so the Flask plan does not include it. Suggested
+                    Flask node IDs for a compatible image:{" "}
+                    {demo.suggested_tests.join(", ")}.
+                  </p>
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
+    </details>
+  );
+}
+
 export default function ChangeWorkbench({
   repo,
   graph,
@@ -91,6 +211,17 @@ export default function ChangeWorkbench({
   const [playing, setPlaying] = useState(false);
   const [reference, setReference] = useState(null);
   const [saved, setSaved] = useState([]);
+  // The change request that produced `result`; saved forecasts have none.
+  const [forecastChange, setForecastChange] = useState(null);
+  const [evidence, setEvidence] = useState({});
+  const [layers, setLayers] = useState({
+    static: true,
+    model: true,
+    observed: true,
+  });
+  const [classified, setClassified] = useState(false);
+  const [reviewed, setReviewed] = useState(false);
+  const [exported, setExported] = useState(false);
   const symbols = graph.nodes.filter(
     (node) => node.path === path && node.kind !== "file" && node.qualified_name,
   );
@@ -146,6 +277,7 @@ export default function ChangeWorkbench({
         const value = await api("/api/v3/scenarios", { change, mask });
         setPreview(value);
         setResult(value);
+        setForecastChange(change);
         setCandidate(value.candidates[0]?.path || "");
         refreshSaved();
       } else {
@@ -156,6 +288,7 @@ export default function ChangeWorkbench({
         setPreview(value);
         setResult(null);
         setTraversal(action === "propagate" ? value : null);
+        setClassified(change.mode === "patch" && value.events.length > 0);
       }
     } catch (reason) {
       setError(reason.message);
@@ -164,46 +297,9 @@ export default function ChangeWorkbench({
     }
   }
 
-  function exportPlan() {
-    const lines = [
-      "# Change inspection plan",
-      "",
-      "Revision " + result.revision,
-      "Starting file " + result.seed,
-      "Model " + result.model.ranker + " · " + result.model.model_sha256,
-      "",
-      "## Proposed edits",
-      ...result.events.map(
-        (event) =>
-          "- " +
-          event.path +
-          " " +
-          (event.symbol || "") +
-          " · " +
-          event.categories.map(readable).join(", "),
-      ),
-      "",
-      "## Ranked files and evidence",
-      ...result.candidates.flatMap((row, i) => [
-        i + 1 + ". " + row.path,
-        "   - Import path: " +
-          (row.evidence.import_path.join(" → ") || "No resolved path"),
-        "   - Prior commits: " +
-          (row.evidence.past_commits.join(", ") || "None recorded"),
-      ]),
-      "",
-      "## Statically linked symbols",
-      ...result.symbols.map((node) => "- " + node.symbol + " · " + node.path),
-      "",
-      "## Test files to review",
-      ...result.test_files.map((row) => "- " + row.path),
-      "",
-      "## Scope",
-      "Hypothetical or in-memory source analysis. The scores order files for inspection. Runtime evidence is unavailable.",
-    ];
-    const content = lines.join("\n");
-    return content;
-  }
+  // Runtime evidence attaches only when it matches this forecast's repository,
+  // revision and patch digest; buildPlan enforces that for every format.
+  const plan = result ? buildPlan({ forecast: result, ...evidence }) : null;
 
   return (
     <section className="analysis-panel v3-panel">
@@ -212,6 +308,39 @@ export default function ChangeWorkbench({
         Inspect a proposal against the pinned revision and compare the
         change-aware pilot with frozen v2 LambdaMART.
       </p>
+      <DemoGuide
+        state={{
+          mode,
+          input,
+          classified,
+          result,
+          reviewed,
+          exported,
+          busy: Boolean(busy),
+          runtime: plan?.runtime.state,
+        }}
+        actions={{
+          load: (patch) => {
+            setMode("patch");
+            setInput(patch);
+            setClassified(false);
+            setReviewed(false);
+            setExported(false);
+          },
+          classify: () => run("preview"),
+          forecast: () => run("forecast"),
+          review: () => {
+            setReviewed(true);
+            document
+              .getElementById("v3-inspection-plan")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+          },
+          export: () => {
+            download(toMarkdown(plan), "md", "text/markdown");
+            setExported(true);
+          },
+        }}
+      />
       <fieldset disabled={Boolean(busy)} className="v3-fields">
         <label>
           Input mode{" "}
@@ -335,6 +464,7 @@ export default function ChangeWorkbench({
                 );
                 setResult(value);
                 setPreview(value);
+                setForecastChange(null);
                 setCandidate(value.candidates[0]?.path || "");
               } catch (reason) {
                 setError(reason.message);
@@ -449,10 +579,46 @@ export default function ChangeWorkbench({
               />
             </label>
           </div>
+          <fieldset className="v3-layers">
+            <legend>Evidence layers</legend>
+            {[
+              ["static", "Static links (resolved source)"],
+              ["model", "Model ranking (prediction)", !result],
+              [
+                "observed",
+                "Observed coverage (matching run)",
+                plan?.runtime.state !== "attached",
+              ],
+            ].map(([key, text, disabled]) => (
+              <label key={key}>
+                <input
+                  type="checkbox"
+                  checked={layers[key] && !disabled}
+                  disabled={disabled}
+                  onChange={(event) =>
+                    setLayers({ ...layers, [key]: event.target.checked })
+                  }
+                />{" "}
+                {text}
+              </label>
+            ))}
+          </fieldset>
           <PropagationFlow
             graph={propagation}
             depth={depth}
             onSelect={onSelectPath}
+            layers={{
+              static: layers.static,
+              model: layers.model && Boolean(result),
+              observed:
+                layers.observed && plan?.runtime.state === "attached",
+            }}
+            ranked={result?.candidates || []}
+            covered={
+              plan?.runtime.state === "attached"
+                ? evidence.job.result.coverage_graph?.patched?.links || []
+                : []
+            }
           />
           <ul>
             {propagation.edges
@@ -496,6 +662,7 @@ export default function ChangeWorkbench({
             reference={reference}
             selected={candidate}
             onSelect={setCandidate}
+            change={forecastChange}
           />
           <button type="button" onClick={() => setReference(result)}>
             Keep this forecast for comparison
@@ -593,42 +760,33 @@ export default function ChangeWorkbench({
               <li key={row.path}>{row.path}</li>
             ))}
           </ul>
+          <h4 id="v3-inspection-plan" tabIndex={-1}>
+            Inspection plan
+          </h4>
+          <p className="result-note" role="status">
+            Runtime evidence: {plan.runtime.reason}
+          </p>
           <div className="v3-actions">
             <button
               type="button"
-              onClick={() => download(exportPlan(), "md", "text/markdown")}
+              onClick={() => {
+                download(toMarkdown(plan), "md", "text/markdown");
+                setExported(true);
+              }}
             >
               Export Markdown inspection plan
             </button>
             <button
               type="button"
-              onClick={() => {
-                const text = exportPlan()
-                  .replaceAll("&", "&amp;")
-                  .replaceAll("<", "&lt;")
-                  .replaceAll(">", "&gt;");
-                download(
-                  "<!doctype html><meta charset=utf-8><title>Change inspection plan</title><pre>" +
-                    text +
-                    "</pre>",
-                  "html",
-                  "text/html",
-                );
-              }}
+              onClick={() => download(toHtml(plan), "html", "text/html")}
             >
               Export HTML inspection plan
             </button>
             <button
               type="button"
-              onClick={() =>
-                download(
-                  JSON.stringify(result, null, 2),
-                  "json",
-                  "application/json",
-                )
-              }
+              onClick={() => download(toJson(plan), "json", "application/json")}
             >
-              Export forecast JSON
+              Export inspection plan JSON
             </button>
           </div>
         </>
@@ -640,6 +798,7 @@ export default function ChangeWorkbench({
           patch={input}
           forecast={result}
           onOverlay={onOverlay}
+          onEvidence={setEvidence}
         />
       )}
     </section>

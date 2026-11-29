@@ -1,0 +1,14 @@
+# V3 hashes raw bytes of these inputs (artifacts/v3/holdout-freeze.json and the
+# protocol_sha256 checks in scripts/v3/conditioned.py and symbols.py). They were
+# frozen with LF endings, so keep LF on every checkout, including Windows.
+configs/experiments/v3-*.json text eol=lf
+scripts/evaluate_v3.py text eol=lf
+scripts/train_v3_symbols.py text eol=lf
+scripts/v3/changes.py text eol=lf
+scripts/v3/conditioned.py text eol=lf
+scripts/v3/ranking.py text eol=lf
+scripts/v3/relations.py text eol=lf
+scripts/v3/snapshots.py text eol=lf
+scripts/v3/symbols.py text eol=lf
+scripts/v3/temporal.py text eol=lf
+backend/src/neural_cartographer/graph/relations.py text eol=lf
