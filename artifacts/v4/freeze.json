@@ -8,7 +8,7 @@
     "scripts/research_v4.py": "62c4ed08936a4533b4a593a04208b6067bae5073c7374f9e8f575a167c643893",
     "scripts/v4/__init__.py": "01fe6a54f0d8029d93a3963d59609b885fcb8bf346760deb551ff3428209cc84",
     "scripts/v4/calibration.py": "505e8fa18caf6b86d1586d6154af2ff47913db8f64f608defac485deaea0f665",
-    "scripts/v4/encoder.py": "39ea2988d77227a983bd67b9d33d35ffa641d22006054046b775a300d36b2e92",
+    "scripts/v4/encoder.py": "e70e32b56c7d9376f1d52398c1112a247da2f52f1955adf8f1be762080f880c0",
     "scripts/v4/gnn.py": "7a637b90cb230359a5a8b07beb2d357af1eb7db04c994f46af2a16e819b85d4f"
   }
 }
