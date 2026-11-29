@@ -59,7 +59,11 @@ WINDOW_DAYS, HALF_LIFE = 365, 90
 def _locked():
     return {
         "protocol": json.loads(PROTOCOL.read_bytes())["protocol"],
-        "sha256": {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in FILES},
+        # Line endings are normalised so Windows and Linux checkouts agree.
+        "sha256": {
+            name: sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for name in FILES
+        },
     }
 
 

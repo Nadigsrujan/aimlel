@@ -1,11 +1,11 @@
 {
   "protocol": "v4-exploratory-v1",
   "sha256": {
-    "artifacts/releases/v2-models.zip": "d53f71165e15f71f9a083e24016794575605b6377f10ed6758418161d29a7451",
+    "artifacts/releases/v2-models.zip": "b67ba22a6f5293406a4fbbc1456f0d08b9ffffc2c1fbbbedce8893dac05f178f",
     "artifacts/v3/change-ltr.json": "ef74ecc19d7a0d114b39f88a70ccbfdbac762836eb7515d5a9ede7ade50a7704",
-    "artifacts/v3/holdout-freeze.json": "a93d248462634dafcc816705e962a301288565d41a72fb9799e262bc7695b492",
+    "artifacts/v3/holdout-freeze.json": "76c95ea53c77cf06942d71c05c7d42b2de0e0e5566e7c21a54a113bbf6261e87",
     "configs/experiments/v4-exploratory.json": "fa84ae60f3f8ce6ec4a66f0296d534252c65ffa3811a48fcbd42ab7e83be7e89",
-    "scripts/research_v4.py": "62c4ed08936a4533b4a593a04208b6067bae5073c7374f9e8f575a167c643893",
+    "scripts/research_v4.py": "d2635d14b705cba799a39194b53a45ad379e8392635eea1723e7d99217b42cad",
     "scripts/v4/__init__.py": "01fe6a54f0d8029d93a3963d59609b885fcb8bf346760deb551ff3428209cc84",
     "scripts/v4/calibration.py": "505e8fa18caf6b86d1586d6154af2ff47913db8f64f608defac485deaea0f665",
     "scripts/v4/encoder.py": "e70e32b56c7d9376f1d52398c1112a247da2f52f1955adf8f1be762080f880c0",
