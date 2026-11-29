@@ -1,0 +1,59 @@
+{
+  "protocol": "v4-exploratory-v1",
+  "status": "Preregistered. Written, hashed and committed before any V4 test repository was cloned or any V4 query was sampled.",
+  "relation_to_frozen_work": "Separately versioned. Reads the frozen V3 change-ltr-v3 model and the frozen V2 LambdaMART release as published; nothing frozen is retrained, re-selected or overwritten. No V1, V2 or V3 holdout repository is used.",
+  "seed": 43,
+  "recent_eligible_commits_per_repository": 300,
+  "bootstrap_draws": 4000,
+  "development": {
+    "use": "Fitting calibrators, fitting the encoder vocabulary rule and training the temporal GNN. Never used for reporting a test result.",
+    "queries_per_repository": 12,
+    "repositories": ["psf/requests", "pydantic/pydantic", "pytest-dev/pytest", "Textualize/rich", "celery/celery"],
+    "revisions": "The pinned corpus revision in data/manifests for each repository."
+  },
+  "test": {
+    "use": "Reported once, after every development fit is frozen.",
+    "queries_per_repository": 10,
+    "repositories": {
+      "pallets/jinja": {"tag": "3.1.6", "revision": "15206881c006c79667fe5154fe80c01c65410679"},
+      "hynek/structlog": {"tag": "26.1.0", "revision": "8174a86a2f14b5bd295eded733ff5fffc12aa173"},
+      "python-jsonschema/jsonschema": {"tag": "v4.26.0", "revision": "a7277432b0f7bcd0551f6e589d30457017125df4"},
+      "tox-dev/tox": {"tag": "4.67.17", "revision": "6aa26c8acf9df2885db95ad3a645eac1c326ee21"}
+    }
+  },
+  "sampling": "Identical to v3-fresh-project-holdout-v1 with seed 43: among the 300 most recent non-merge ancestors with two to fifty changed files and at least two modified Python files, order commits by SHA-256(seed, NUL, repo, NUL, commit); take the first readable substantive seed file ordered by SHA-256(commit, NUL, path); keep the first N usable commits. The same queries feed every experiment.",
+  "experiments": {
+    "E1_calibration": {
+      "subject": "Frozen change-ltr-v3 file scores for the top 10 candidates of each query.",
+      "target": "Probability that a top-10 candidate file is among the commit's other modified Python files (the hidden co-edit label).",
+      "methods": {"reference": "logistic sigmoid of the raw score, no fitting", "platt": "one-feature logistic regression on the raw score", "isotonic": "isotonic regression on the raw score, clipped to [0.001, 0.999]"},
+      "fit": "Development queries only.",
+      "primary": "Test Brier score difference platt minus reference, query-cluster bootstrap 95% interval; calibration is adopted for display only if the interval's upper bound is below zero.",
+      "secondary": "Expected calibration error with 10 equal-mass bins, isotonic Brier and ECE, reliability table, per-repository Brier."
+    },
+    "E2_intent_encoder": {
+      "subject": "Natural-language intent localization, currently BM25 over symbol names and paths (changes.localize).",
+      "query": "The commit subject line. Commits whose subject is shorter than three terms after tokenization are skipped and counted.",
+      "labels": "Existing definitions changed by the commit in any modified Python file (symbols.observed_labels), matched by path and qualified name.",
+      "candidates": "The non-test definitions localize() would score in the parent revision.",
+      "methods": {"bm25": "changes.localize over the full candidate list", "lsa": "TF-IDF over identifier sub-tokens of each definition's name, path, docstring and body identifiers, reduced with truncated SVD to 64 dimensions, fitted per repository revision and cached by revision; cosine to the query", "hybrid": "reciprocal-rank fusion of bm25 and lsa with k = 60"},
+      "primary": "Repository-macro Recall@10 difference lsa minus bm25 on test queries, paired query bootstrap within repositories.",
+      "adoption_rule": "The encoder becomes a model dependency only if the primary interval's lower bound is above zero AND median preparation is at most 30 s per revision AND p95 query inference is at most 200 ms.",
+      "secondary": "Hybrid minus bm25, MRR, Recall@1 and @5, preparation and inference cost."
+    },
+    "E3_temporal_gnn": {
+      "subject": "Change-conditioned temporal graph network for file ranking, a separately versioned experimental model (temporal-gnn-v4-exp).",
+      "graph": "Per query: the seed file and every candidate file from the V3 pipeline. Edges are resolved static imports in the parent revision and co-change links from commits strictly before the parent commit within 365 days, weighted by exp(-ln2 * age_days / 90).",
+      "node_features": "The V3 change-conditioned feature vector (conditioned.TREE_FEATURES) for candidates; the seed node carries the same change-event features with candidate-only features zeroed. Standardized with development statistics.",
+      "model": "Two weighted mean-aggregation layers (hidden 32, ReLU) and a scorer over [candidate, seed, candidate*seed]; listwise softmax cross-entropy; Adam lr 0.01, weight decay 1e-4, 150 epochs, 5 fixed seeds averaged; no tuning on test.",
+      "primary": "Repository-macro file Recall@5 difference temporal-gnn minus frozen change-ltr-v3 on test queries, paired query bootstrap within repositories.",
+      "adoption_rule": "Adopt only if the interval's lower bound is above zero. Otherwise it remains an experiment.",
+      "secondary": "NDCG@10, the same model with co-change edges removed (static-only), and training time."
+    },
+    "E4_test_failure_model": {
+      "status": "Not run by design.",
+      "requirement": "At least 200 approved, genuine baseline-versus-patched observations across at least 5 repositories with at least 20 newly failing cases. The project currently has one authored fixture."
+    }
+  },
+  "limitations": "Small samples (40 test queries). Co-edits and commit subjects are proxies for impact and intent. Results are exploratory and do not alter any frozen V1, V2 or V3 claim."
+}
