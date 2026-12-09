@@ -52,4 +52,7 @@ else:
     )
     install_v3(module, replace_get)
     install(module)
+    from neural_cartographer.v5.api import install as install_v5
+
+    install_v5(module)
     sys.modules[__name__] = module

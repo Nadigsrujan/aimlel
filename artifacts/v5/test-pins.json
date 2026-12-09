@@ -1,0 +1,10 @@
+{
+  "encode/starlette": "3b1f01ec1e1900837158b08651377a41d25e9817",
+  "python-poetry/poetry": "3e3f1827b91d1c9b11be8fe6a8bcdb59732d2bfe",
+  "pylint-dev/pylint": "c959e3f29576ed3a3e20bb67ff257b191b891d54",
+  "networkx/networkx": "f07485f5a25e3909b75edc88ccdd75a85277e023",
+  "httpie/cli": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+  "PyCQA/flake8": "1a50f8923b5aec2bef0f3e5ee84cf78ffc821fd5",
+  "Delgan/loguru": "5a371fa0ee42d884aaa761906bd4b842f6037c61",
+  "mitmproxy/mitmproxy": "ea511942c7c154cc50ea567546bc503ecac8684c"
+}

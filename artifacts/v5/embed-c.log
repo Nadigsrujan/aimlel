@@ -1,0 +1,17 @@
+21:05:06 pallets/markupsafe 97 / 97
+21:05:06 embedded pallets/markupsafe 97 texts in 12 s
+21:06:06 psf/requests 1024 / 1069
+21:06:11 psf/requests 1069 / 1069
+21:06:11 embedded psf/requests 1069 texts in 65 s
+21:07:17 pallets/flask 1024 / 1118
+21:07:29 pallets/flask 1118 / 1118
+21:07:29 embedded pallets/flask 1118 texts in 77 s
+21:08:12 pallets/werkzeug 1024 / 2207
+21:10:06 pallets/werkzeug 2048 / 2207
+21:10:24 pallets/werkzeug 2207 / 2207
+21:10:24 embedded pallets/werkzeug 2207 texts in 175 s
+21:11:11 pydata/xarray 1024 / 3424
+21:12:57 pydata/xarray 2048 / 3424
+21:14:55 pydata/xarray 3072 / 3424
+21:15:36 pydata/xarray 3424 / 3424
+21:15:36 embedded pydata/xarray 3424 texts in 312 s

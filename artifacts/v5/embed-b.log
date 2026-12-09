@@ -1,0 +1,53 @@
+20:08:16 sympy/sympy 1024 / 17924
+20:08:43 sympy/sympy 2048 / 17924
+20:09:17 sympy/sympy 3072 / 17924
+20:10:01 sympy/sympy 4096 / 17924
+20:10:57 sympy/sympy 5120 / 17924
+20:12:10 sympy/sympy 6144 / 17924
+20:13:34 sympy/sympy 7168 / 17924
+20:15:18 sympy/sympy 8192 / 17924
+20:17:08 sympy/sympy 9216 / 17924
+20:18:58 sympy/sympy 10240 / 17924
+20:21:07 sympy/sympy 11264 / 17924
+20:23:22 sympy/sympy 12288 / 17924
+20:25:31 sympy/sympy 13312 / 17924
+20:27:42 sympy/sympy 14336 / 17924
+20:29:47 sympy/sympy 15360 / 17924
+20:31:56 sympy/sympy 16384 / 17924
+20:34:04 sympy/sympy 17408 / 17924
+20:35:09 sympy/sympy 17924 / 17924
+20:35:09 embedded sympy/sympy 17924 texts in 1637 s
+20:35:37 scikit-learn/scikit-learn 1024 / 12867
+20:36:04 scikit-learn/scikit-learn 2048 / 12867
+20:36:43 scikit-learn/scikit-learn 3072 / 12867
+20:37:29 scikit-learn/scikit-learn 4096 / 12867
+20:38:26 scikit-learn/scikit-learn 5120 / 12867
+20:39:37 scikit-learn/scikit-learn 6144 / 12867
+20:40:59 scikit-learn/scikit-learn 7168 / 12867
+20:42:38 scikit-learn/scikit-learn 8192 / 12867
+20:44:43 scikit-learn/scikit-learn 9216 / 12867
+20:46:56 scikit-learn/scikit-learn 10240 / 12867
+20:48:58 scikit-learn/scikit-learn 11264 / 12867
+20:50:53 scikit-learn/scikit-learn 12288 / 12867
+20:51:58 scikit-learn/scikit-learn 12867 / 12867
+20:51:58 embedded scikit-learn/scikit-learn 12867 texts in 1005 s
+20:52:19 sqlalchemy/sqlalchemy 1024 / 8381
+20:52:54 sqlalchemy/sqlalchemy 2048 / 8381
+20:53:52 sqlalchemy/sqlalchemy 3072 / 8381
+20:55:39 sqlalchemy/sqlalchemy 4096 / 8381
+20:57:38 sqlalchemy/sqlalchemy 5120 / 8381
+20:59:34 sqlalchemy/sqlalchemy 6144 / 8381
+21:01:31 sqlalchemy/sqlalchemy 7168 / 8381
+21:03:27 sqlalchemy/sqlalchemy 8192 / 8381
+21:03:49 sqlalchemy/sqlalchemy 8381 / 8381
+21:03:49 embedded sqlalchemy/sqlalchemy 8381 texts in 709 s
+21:04:09 pytest-dev/pytest 1024 / 6280
+21:04:42 pytest-dev/pytest 2048 / 6280
+21:05:41 pytest-dev/pytest 3072 / 6280
+21:07:34 pytest-dev/pytest 4096 / 6280
+21:09:33 pytest-dev/pytest 5120 / 6280
+21:11:29 pytest-dev/pytest 6144 / 6280
+21:11:45 pytest-dev/pytest 6280 / 6280
+21:11:45 embedded pytest-dev/pytest 6280 texts in 475 s
+21:13:31 pydata/xarray 1024 / 2400
+21:15:30 pydata/xarray 2048 / 2400

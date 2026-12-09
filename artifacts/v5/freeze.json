@@ -1,0 +1,30 @@
+{
+  "protocol": "v5-explainable-impact-v1",
+  "frozen_at": "2026-12-09T21:59:32",
+  "inputs": {
+    "configs/experiments/v5.json": "833dbc0195b69607247f5ee5dab826dfcfd7cc3089832d67511ef0b9115fcba9",
+    "backend/src/neural_cartographer/v5/__init__.py": "c356f7b3592aa7dbaf45d49a6451345a0f4659d1f6e9528ee29b17899aa7542c",
+    "backend/src/neural_cartographer/v5/gitdata.py": "1f4c34611a8456fd76f6d44507dfeee51e32c316bfaf0ecbae26dbc0c2e61b64",
+    "backend/src/neural_cartographer/v5/snapshot.py": "87a061d93148c6346ab6223f62d601b32e9577916621c425b13281e9e58736c9",
+    "backend/src/neural_cartographer/v5/features.py": "1df17e903d515a798755e34b31ed96ff90d617591b1a522de8e82cea0e2d6454",
+    "backend/src/neural_cartographer/v5/dataset.py": "f41db2e90038318a46fe8eab8b4698b9f3c0f38dfa927744bde3d5fdf4adcdfa",
+    "backend/src/neural_cartographer/v5/embeddings.py": "181e6a83bf5f43bc8d96ed6fdba0c7fa932134464da8f9d373f3811fe8109511",
+    "backend/src/neural_cartographer/v5/coembed.py": "8a81d5dfc1b4f995cbfae56a056d5ce07b79c8065285f152fc2f6221e7596457",
+    "backend/src/neural_cartographer/v5/gnn.py": "9086dc6e5459c3288c2d4326553f6d5ae559baaa7f750296b09033c4f3da9ea0",
+    "backend/src/neural_cartographer/v5/ranking.py": "51246e0f7d6827007766cc5911d937fb67b2fdc71869e947dbb8eed9f0e6c042",
+    "backend/src/neural_cartographer/v5/uncertainty.py": "724eb7ab0073dc61bd55a17674368cdd9289fc288c4182311ca7a60c66ac7d87",
+    "backend/src/neural_cartographer/v5/explain.py": "abc19702ded18780481917b83ab6cf246c3ae87eaa9d01d424e3a22b7cf79053",
+    "backend/src/neural_cartographer/v5/study.py": "a50430c8948f528f4a9908ccadef942f647502904f6235c9f324efdeee4eda71",
+    "artifacts/models/v5/coembed.pt": "b71e4ac7fa778db80230bda1fccd31af0e2fcccbaf66889f1fdb36a112733fcc",
+    "artifacts/models/v5/gnn.pt": "992a853bbcec08c27aa6af45fb946892ca4d381184c7988434c9294306a7b2b0",
+    "artifacts/models/v5/ltr-v2-features.json": "ba7a8b945532c4ce1686cc839f9731f3f365066e673f06c7e5c6af35b21fde7f",
+    "artifacts/models/v5/ltr-v5-default.json": "4e3c47dda3112248945da6551a45df76a103e77c3b5a69ae3d5603b27795d053",
+    "artifacts/models/v5/ltr-v5-tuned.json": "6b3c266d4d80daf3413e989c43d8fb2e7b588884e6a88c48cba76d7beaf568e0",
+    "artifacts/models/v5/metadata.json": "1193cfca53e986b1c9efce23bd4aa9407ef134e76bf573e87bfbad708642146f",
+    "artifacts/models/v5/reference.npy": "392b94fa7938e94200a46abc02715631f5da5c1b95e8ef6b128f2ffb05670839",
+    "artifacts/models/v5/stacked-v5-no-graph.json": "9e0b2b5442dacf3cde731429f76231e95a6ac4f8566e92dddb2cd5987de58ac7",
+    "artifacts/models/v5/stacked-v5-no-semantic.json": "c2a5065878476e3b43114aff9a030fec4e14d68f817a6cc1a96c9b108702b632",
+    "artifacts/models/v5/stacked-v5.json": "2585aa5985ab4954c278bf82d4ee122d8216d7ef23ba70ced6a9fe37119073e9"
+  },
+  "sha256": "b701bc749cad55e89498421cd07f89f3ac95b66461abc7d60a7a71b3d4949499"
+}

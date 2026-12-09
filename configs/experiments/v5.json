@@ -1,0 +1,107 @@
+{
+  "protocol": "v5-explainable-impact-v1",
+  "status": "Preregistered. Written and frozen before any V5 test repository is cloned or any V5 test query is sampled. Development fitting uses the train and validation repositories only.",
+  "question": "With leakage-free features at scale, does each AI/ML component of the V5 ranker (learning to rank, the extended feature set, the graph neural network, code embeddings with a contrastive co-change head, calibration, conformal risk control) add measurable value on unseen projects?",
+  "relation_to_frozen_work": "Separately versioned. V1-V4 code, models, protocols and reports are read only. No V1-V4 test repository is a V5 test repository.",
+  "seed": 51,
+  "label": "A query is a non-merge commit with 2 to 50 changed files and at least two modified (M) or renamed-and-edited (R) eligible Python files that exist at the first parent. One such file is the seed (smallest SHA-256 of commit NUL path); every other one is a positive. Every other eligible Python file of the first parent is a candidate. History is rename-aware (git log -M) and restricted to ancestors of the first parent.",
+  "development": {
+    "train_repositories": [
+      "pallets/flask",
+      "psf/requests",
+      "pytest-dev/pytest",
+      "sphinx-doc/sphinx",
+      "pydantic/pydantic",
+      "encode/httpx",
+      "pallets/werkzeug",
+      "pallets/click",
+      "psf/black",
+      "django/django",
+      "scikit-learn/scikit-learn",
+      "sympy/sympy",
+      "pallets/itsdangerous",
+      "pallets/markupsafe"
+    ],
+    "validation_repositories": [
+      "fastapi/fastapi",
+      "sqlalchemy/sqlalchemy",
+      "pydata/xarray"
+    ],
+    "train_queries_per_repository": 300,
+    "validation_queries_per_repository": 150,
+    "validation_split": "Sorted validation queries alternate: even positions are selection queries (model choice, early stopping, tuning), odd positions are calibration queries (Platt and conformal fitting only).",
+    "sampling": "Uniform without replacement over all eligible commits, random.Random(sha256(seed:repo:stream)).",
+    "stacking": "GNN and CoEmbed scores enter the LambdaMART features. Training-query values are out-of-fold over 3 repository folds; validation and test values come from models fitted on all training repositories.",
+    "training_details": {
+      "ltr_rows": "Per query: every positive, up to 150 negatives with co-change, import or same-directory evidence (strongest first), and 50 random negatives; resampled per model seed. Rankers use XGBoost rank:ndcg with lambdarank_pair_method=topk.",
+      "modality_dropout": "15% of training queries (by SHA-256 of the commit) are trained with the code-embedding channel marked missing, so forecasts stay valid when no encoder is available.",
+      "gnn_epochs": "Early stopping on selection Recall@5 (patience 3, at most 12 epochs) for the 3-seed final ensemble; out-of-fold models use the median best epoch.",
+      "coembed": "6 epochs AdamW, multi-positive InfoNCE with up to 255 in-snapshot negatives, learnable temperature.",
+      "tuning": "ltr-v5-tuned: 40 Optuna TPE trials; stacked-v5: 30 trials. Objective: selection macro Recall@5 + 0.001 x NDCG@10. Ablations of stacked-v5 reuse its tuned parameters."
+    }
+  },
+  "test": {
+    "repositories": [
+      "encode/starlette",
+      "python-poetry/poetry",
+      "pylint-dev/pylint",
+      "networkx/networkx",
+      "httpie/cli",
+      "PyCQA/flake8",
+      "Delgan/loguru",
+      "mitmproxy/mitmproxy"
+    ],
+    "selection_note": "Chosen 2026-12-09 before cloning. None appears in any V1-V4 manifest, protocol or report, or in data/raw on this machine. Mixed sizes: small (loguru, flake8, httpie), medium (starlette, poetry), large (pylint, networkx, mitmproxy).",
+    "pin": "The default-branch HEAD at clone time is recorded in the report; queries are sampled only from its ancestors.",
+    "queries_per_repository": 50,
+    "window": "The 1500 most recent eligible commits of the pinned HEAD, so snapshot sizes reflect current repositories.",
+    "power": "V1 paired SD 0.299: 400 paired queries detect a macro Recall@5 difference of about 0.042 at alpha 0.05, power 0.8."
+  },
+  "systems": {
+    "heuristics": [
+      "rose",
+      "cochange-jaccard",
+      "decayed-cochange",
+      "import-proximity",
+      "directory-proximity",
+      "random"
+    ],
+    "ltr-v2-features": "LambdaMART with the V2 feature set equivalents (directory proximity, import proximity, co-change Jaccard, candidate change count, co-change count, recency) and the V2 hyperparameters.",
+    "ltr-v5-default": "LambdaMART on history, ownership and structure channels, default hyperparameters.",
+    "ltr-v5-tuned": "Same features, Optuna TPE (40 trials) on selection queries.",
+    "gnn-v5": "Relation-aware message passing (imports, imported-by, weighted decayed co-change) with seed labeling, LayerNorm and residuals, listwise softmax loss over full candidate pools, 3-seed ensemble.",
+    "coembed-v5": "Frozen UniXcoder file-summary embeddings with a contrastive (InfoNCE) projection head trained on training-query co-change pairs.",
+    "stacked-v5": "Tuned LambdaMART over all channels including GNN and CoEmbed scores (primary)."
+  },
+  "primary": {
+    "comparison": "stacked-v5 minus the strongest heuristic chosen on selection queries, test macro Recall@5.",
+    "gate": "Paired repository-macro bootstrap (4000 draws, projects resampled) 95% interval lower bound above zero."
+  },
+  "justification": {
+    "J1_learning_to_rank": "stacked-v5 vs best heuristic (primary).",
+    "J2_feature_set": "ltr-v5-tuned vs ltr-v2-features.",
+    "J3_tuning": "ltr-v5-tuned vs ltr-v5-default.",
+    "J4_graph_neural_network": "stacked-v5 vs stacked-v5 retrained without graph columns.",
+    "J5_code_embeddings": "stacked-v5 vs stacked-v5 retrained without semantic embedding columns; also on the cold-start slice (seed with fewer than 3 past changes).",
+    "J6_contrastive_head": "coembed score alone vs raw embedding cosine alone, Recall@10, all queries and cold-start slice.",
+    "J7_calibration": "Platt-calibrated top-10 probabilities vs uncalibrated sigmoid, Brier difference; adopted if the interval upper bound is below zero.",
+    "J8_conformal": "Conformal risk control on the expected share of needed files missing from the capped (50 files per seed) inspection set, primary alpha 0.2; thresholds for alpha 0.1-0.5 are fitted on calibration queries for the app. Justified if the test miss rate at alpha 0.2 is at most alpha plus a 95% normal margin.",
+    "J9_explanation_faithfulness": "Deletion test of the TreeSHAP explanations on the primary model: for the top 5 files of each test query, replacing the channel with the largest positive SHAP total by reference values must lower the file's rank more (log2 rank drop) than replacing the present channel with the smallest |SHAP| total. Same interval rule as J1-J6 (not part of the Holm family).",
+    "consequence": "Verdicts never change the frozen primary model after test access. The app, model card and docs show each component's verdict next to it; a component that is not demonstrated or harmful is labelled so, and its stacked ablation is reported as an equally valid alternative.",
+    "rule": "J1-J6 are justified when the paired 95% interval (projects fixed, Holm-adjusted across J2-J6 for the claim) excludes zero in favour of the component. An inconclusive component is reported as 'not demonstrated'; a component with an interval entirely below zero is reported as harmful. The app shows the label next to each channel."
+  },
+  "bootstrap_draws": 4000,
+  "metrics": [
+    "recall_at_5",
+    "recall_at_10",
+    "ndcg_at_10",
+    "mrr"
+  ],
+  "encoder": {
+    "model": "microsoft/unixcoder-base",
+    "revision": "5604afdc964f6c53782a6813140ade5216b99006",
+    "pooling": "attention-mask-mean",
+    "max_tokens": 256,
+    "text": "path, module docstring line, imported modules, top-level and method definition names"
+  }
+}

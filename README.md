@@ -80,6 +80,23 @@ The FastAPI job service uses shared SQLite state, bounded subprocesses, cancella
 
 Optional Gemini selects validated evidence citations after ranking; it never generates impact scores. Set `GEMINI_API_KEY` and `GEMINI_MODEL` in the server environment and opt in through the UI. The local explanation path needs no credentials. See `docs/operations.md` for provider boundaries and operational limits.
 
+## V5 explainable impact (separately versioned)
+
+V5 adds a new app tab, **Explainable impact V5**, with these parts:
+
+- forecasts for one or more changed files, or for a pasted diff
+- calibrated chances and a conformal inspection set
+- TreeSHAP channel explanations, counterfactuals and GNN evidence
+- a hidden-coupling finder
+
+It works on every connected repository, needing only its Git clone. Check a local branch from the command line:
+
+```powershell
+.venv\Scripts\python.exe scripts\v5_check.py --repo C:\path\to\repo --base origin/main
+```
+
+Models: stacked LambdaMART (Optuna-tuned), a relational graph neural network, UniXcoder code embeddings with a contrastive CoEmbed head, Platt calibration and conformal risk control. Each component is tested for its own contribution on 8 fresh projects. Design, reproduction steps and limits are in [`docs/v5/README.md`](docs/v5/README.md). Results and the justification table are in [`docs/v5/results.md`](docs/v5/results.md). V1–V4 code and artifacts are unchanged.
+
 ## Resume and audit the frozen study
 
 ```powershell

@@ -1,0 +1,136 @@
+21:16:18 records 3721 train 225 selection 225 calibration
+21:16:20 coembed folds
+<home>\.claude\worktrees\project-status-research-f43a44\backend\src\neural_cartographer\v5\coembed.py:69: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:836.)
+  losses.append(float(loss))
+21:24:41 gnn final
+gnn seed 0 {'epoch': 1, 'loss': 3.1376596964628294, 'selection_recall_at_5': 0.5032328191178767}
+gnn seed 0 {'epoch': 2, 'loss': 3.0000854791064144, 'selection_recall_at_5': 0.5037537426388001}
+gnn seed 0 {'epoch': 3, 'loss': 2.941173205711939, 'selection_recall_at_5': 0.5471301255151829}
+gnn seed 0 {'epoch': 4, 'loss': 2.9173561137338733, 'selection_recall_at_5': 0.5353533097383671}
+gnn seed 0 {'epoch': 5, 'loss': 2.880537016049737, 'selection_recall_at_5': 0.5345396974247548}
+gnn seed 0 {'epoch': 6, 'loss': 2.849557172791031, 'selection_recall_at_5': 0.5163293707144282}
+gnn seed 1 {'epoch': 1, 'loss': 3.154540557235431, 'selection_recall_at_5': 0.5086892664593814}
+gnn seed 1 {'epoch': 2, 'loss': 2.9965023715532713, 'selection_recall_at_5': 0.5282981550165459}
+gnn seed 1 {'epoch': 3, 'loss': 2.9479303929907337, 'selection_recall_at_5': 0.5167979946830522}
+gnn seed 1 {'epoch': 4, 'loss': 2.91209365160765, 'selection_recall_at_5': 0.5446304461821704}
+gnn seed 1 {'epoch': 5, 'loss': 2.8866678314243583, 'selection_recall_at_5': 0.523186883571941}
+gnn seed 1 {'epoch': 6, 'loss': 2.867586928124038, 'selection_recall_at_5': 0.5134271962605296}
+gnn seed 1 {'epoch': 7, 'loss': 2.8348999954002014, 'selection_recall_at_5': 0.515234983620041}
+gnn seed 2 {'epoch': 1, 'loss': 3.142387857706595, 'selection_recall_at_5': 0.5294581678432253}
+gnn seed 2 {'epoch': 2, 'loss': 2.994739663706359, 'selection_recall_at_5': 0.5265997423181331}
+gnn seed 2 {'epoch': 3, 'loss': 2.944151379552836, 'selection_recall_at_5': 0.5239216118066692}
+gnn seed 2 {'epoch': 4, 'loss': 2.9082766180604662, 'selection_recall_at_5': 0.5364736400253641}
+gnn seed 2 {'epoch': 5, 'loss': 2.878933350846449, 'selection_recall_at_5': 0.5145828271345513}
+gnn seed 2 {'epoch': 6, 'loss': 2.850153145906135, 'selection_recall_at_5': 0.5148087591420923}
+gnn seed 2 {'epoch': 7, 'loss': 2.844220070453908, 'selection_recall_at_5': 0.5322463981314556}
+21:39:57 gnn epochs 4
+gnn seed 0 {'epoch': 1, 'loss': 3.026642448405426}
+gnn seed 0 {'epoch': 2, 'loss': 2.8793075806647876}
+gnn seed 0 {'epoch': 3, 'loss': 2.816421306242337}
+gnn seed 0 {'epoch': 4, 'loss': 2.782429429054524}
+gnn seed 0 {'epoch': 1, 'loss': 3.15990960388354}
+gnn seed 0 {'epoch': 2, 'loss': 3.0045900420412974}
+gnn seed 0 {'epoch': 3, 'loss': 2.953655430057385}
+gnn seed 0 {'epoch': 4, 'loss': 2.9135406211690174}
+gnn seed 0 {'epoch': 1, 'loss': 3.287166440740336}
+gnn seed 0 {'epoch': 2, 'loss': 3.1224281288345614}
+gnn seed 0 {'epoch': 3, 'loss': 3.073106736163672}
+gnn seed 0 {'epoch': 4, 'loss': 3.0259094999024323}
+21:46:57 ltr v2 + default
+21:47:03 optuna base
+21:54:32 optuna stacked
+<home>\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:451: OptimizeWarning: Unknown solver options: iprint
+  opt_res = optimize.minimize(
+21:59:11 development done {
+ "rose": {
+  "recall_at_5": 0.4601317204115147,
+  "recall_at_10": 0.5640847034259012,
+  "ndcg_at_10": 0.47701641374548315,
+  "mrr": 0.5482773630468374
+ },
+ "cochange-jaccard": {
+  "recall_at_5": 0.3675911064244397,
+  "recall_at_10": 0.46500440689914374,
+  "ndcg_at_10": 0.384227392609291,
+  "mrr": 0.43796153437764795
+ },
+ "decayed-cochange": {
+  "recall_at_5": 0.42184707040847397,
+  "recall_at_10": 0.5391684280631649,
+  "ndcg_at_10": 0.4277893312607994,
+  "mrr": 0.46052444158202066
+ },
+ "import-proximity": {
+  "recall_at_5": 0.20393416098588513,
+  "recall_at_10": 0.3746850436315046,
+  "ndcg_at_10": 0.22659094187761772,
+  "mrr": 0.2397711700477502
+ },
+ "directory-proximity": {
+  "recall_at_5": 0.12311068816241229,
+  "recall_at_10": 0.20537732276238022,
+  "ndcg_at_10": 0.12795303083712953,
+  "mrr": 0.1480731931648729
+ },
+ "random": {
+  "recall_at_5": 0.03739570306236973,
+  "recall_at_10": 0.059073722573722565,
+  "ndcg_at_10": 0.04449014145058497,
+  "mrr": 0.07971041505577649
+ },
+ "ltr-v2-features": {
+  "recall_at_5": 0.46803095924934995,
+  "recall_at_10": 0.5997139406604015,
+  "ndcg_at_10": 0.47282501545770755,
+  "mrr": 0.5034422947786443
+ },
+ "ltr-v5-default": {
+  "recall_at_5": 0.5406401684735018,
+  "recall_at_10": 0.630242974699115,
+  "ndcg_at_10": 0.5214593353961214,
+  "mrr": 0.5738696351180215
+ },
+ "ltr-v5-tuned": {
+  "recall_at_5": 0.5514875088725663,
+  "recall_at_10": 0.6548924635669947,
+  "ndcg_at_10": 0.5420487582446113,
+  "mrr": 0.5932616131272831
+ },
+ "stacked-v5": {
+  "recall_at_5": 0.5623406433923676,
+  "recall_at_10": 0.6671924559722503,
+  "ndcg_at_10": 0.5505117000549444,
+  "mrr": 0.604521043242387
+ },
+ "stacked-v5-no-graph": {
+  "recall_at_5": 0.539336897670231,
+  "recall_at_10": 0.662821226162424,
+  "ndcg_at_10": 0.5466496190355342,
+  "mrr": 0.5984980915340214
+ },
+ "stacked-v5-no-semantic": {
+  "recall_at_5": 0.5501338131855372,
+  "recall_at_10": 0.6697521717600363,
+  "ndcg_at_10": 0.5484505360782342,
+  "mrr": 0.5969154901772097
+ },
+ "gnn-v5": {
+  "recall_at_5": 0.5450757724608298,
+  "recall_at_10": 0.6637465685263629,
+  "ndcg_at_10": 0.5431539139302489,
+  "mrr": 0.5933123752865457
+ },
+ "coembed-v5": {
+  "recall_at_5": 0.2423573404704681,
+  "recall_at_10": 0.3989153503618114,
+  "ndcg_at_10": 0.27982426458854376,
+  "mrr": 0.34227353391435417
+ },
+ "embedding-cosine": {
+  "recall_at_5": 0.2389221460352737,
+  "recall_at_10": 0.355912022910208,
+  "ndcg_at_10": 0.27225258377237216,
+  "mrr": 0.3390673903461903
+ }
+}

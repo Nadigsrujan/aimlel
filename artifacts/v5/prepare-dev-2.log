@@ -1,0 +1,59 @@
+19:48:23 pallets/flask train 300
+19:48:23 psf/requests train 300
+19:48:23 pytest-dev/pytest train 300
+19:48:23 sphinx-doc/sphinx train 300
+19:48:23 pydantic/pydantic train 300
+19:48:23 encode/httpx train 300
+19:48:23 pallets/werkzeug train 300
+19:48:23 pallets/click train 300
+19:48:23 psf/black train 300
+19:48:23 django/django train 300
+19:48:23 scikit-learn/scikit-learn train 300
+19:48:23 sympy/sympy train 300
+19:48:23 pallets/itsdangerous train 74
+19:48:23 pallets/markupsafe train 47
+19:48:23 fastapi/fastapi validation 150
+19:48:23 sqlalchemy/sqlalchemy validation 150
+19:48:23 pydata/xarray validation 150
+chunks 10/418 1s
+chunks 20/418 1s
+chunks 30/418 2s
+chunks 40/418 2s
+chunks 50/418 2s
+chunks 60/418 3s
+chunks 70/418 3s
+chunks 80/418 3s
+chunks 90/418 4s
+chunks 100/418 4s
+chunks 110/418 5s
+chunks 120/418 5s
+chunks 130/418 5s
+chunks 140/418 6s
+chunks 150/418 6s
+chunks 160/418 6s
+chunks 170/418 6s
+chunks 180/418 7s
+chunks 190/418 7s
+chunks 200/418 7s
+chunks 210/418 8s
+chunks 220/418 8s
+chunks 230/418 8s
+chunks 240/418 8s
+chunks 250/418 9s
+chunks 260/418 9s
+chunks 270/418 9s
+chunks 280/418 12s
+chunks 290/418 14s
+chunks 300/418 15s
+chunks 310/418 16s
+chunks 320/418 16s
+chunks 330/418 17s
+chunks 340/418 18s
+chunks 350/418 20s
+chunks 360/418 21s
+chunks 370/418 21s
+chunks 380/418 22s
+chunks 390/418 22s
+chunks 400/418 22s
+chunks 410/418 23s
+chunks 418/418 23s

@@ -1,0 +1,2 @@
+22:10:06 test queries 400
+22:10:44 report written {"J1_learning_to_rank": "justified", "J2_feature_set": "justified", "J3_tuning": "not demonstrated", "J4_graph_neural_network": "not demonstrated", "J5_code_embeddings": "not demonstrated", "J6_contrastive_head": "not demonstrated", "J9_explanation_faithfulness": "justified", "J7_calibration": "justified", "J8_conformal": "not demonstrated"}

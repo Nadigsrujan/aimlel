@@ -1,0 +1,58 @@
+20:08:10 django/django 1024 / 24750
+20:08:28 django/django 2048 / 24750
+20:08:50 django/django 3072 / 24750
+20:09:15 django/django 4096 / 24750
+20:09:44 django/django 5120 / 24750
+20:10:20 django/django 6144 / 24750
+20:11:08 django/django 7168 / 24750
+20:12:04 django/django 8192 / 24750
+20:13:04 django/django 9216 / 24750
+20:14:15 django/django 10240 / 24750
+20:15:33 django/django 11264 / 24750
+20:17:01 django/django 12288 / 24750
+20:18:25 django/django 13312 / 24750
+20:20:04 django/django 14336 / 24750
+20:21:58 django/django 15360 / 24750
+20:24:15 django/django 16384 / 24750
+20:26:28 django/django 17408 / 24750
+20:28:37 django/django 18432 / 24750
+20:30:44 django/django 19456 / 24750
+20:32:55 django/django 20480 / 24750
+20:35:03 django/django 21504 / 24750
+20:37:02 django/django 22528 / 24750
+20:39:06 django/django 23552 / 24750
+20:41:11 django/django 24576 / 24750
+20:41:32 django/django 24750 / 24750
+20:41:32 embedded django/django 24750 texts in 2021 s
+20:41:56 sphinx-doc/sphinx 1024 / 6901
+20:42:31 sphinx-doc/sphinx 2048 / 6901
+20:43:22 sphinx-doc/sphinx 3072 / 6901
+20:44:39 sphinx-doc/sphinx 4096 / 6901
+20:46:30 sphinx-doc/sphinx 5120 / 6901
+20:48:35 sphinx-doc/sphinx 6144 / 6901
+20:50:04 sphinx-doc/sphinx 6901 / 6901
+20:50:04 embedded sphinx-doc/sphinx 6901 texts in 510 s
+20:50:27 pydantic/pydantic 1024 / 6997
+20:50:55 pydantic/pydantic 2048 / 6997
+20:51:27 pydantic/pydantic 3072 / 6997
+20:52:10 pydantic/pydantic 4096 / 6997
+20:53:26 pydantic/pydantic 5120 / 6997
+20:55:24 pydantic/pydantic 6144 / 6997
+20:57:03 pydantic/pydantic 6997 / 6997
+20:57:03 embedded pydantic/pydantic 6997 texts in 418 s
+20:57:22 fastapi/fastapi 1024 / 4886
+20:57:47 fastapi/fastapi 2048 / 4886
+20:58:19 fastapi/fastapi 3072 / 4886
+20:59:02 fastapi/fastapi 4096 / 4886
+21:00:19 fastapi/fastapi 4886 / 4886
+21:00:19 embedded fastapi/fastapi 4886 texts in 196 s
+21:00:55 psf/black 1024 / 1409
+21:01:40 psf/black 1409 / 1409
+21:01:40 embedded psf/black 1409 texts in 80 s
+21:02:37 encode/httpx 1024 / 1389
+21:03:20 encode/httpx 1389 / 1389
+21:03:20 embedded encode/httpx 1389 texts in 100 s
+21:04:25 pallets/click 874 / 874
+21:04:25 embedded pallets/click 874 texts in 65 s
+21:04:35 pallets/itsdangerous 116 / 116
+21:04:35 embedded pallets/itsdangerous 116 texts in 10 s

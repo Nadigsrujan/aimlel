@@ -1,0 +1,47 @@
+21:59:39 cloning encode/starlette
+21:59:45 encode/starlette 3b1f01ec1e19 50 queries
+21:59:45 cloning python-poetry/poetry
+21:59:56 python-poetry/poetry 3e3f1827b91d 50 queries
+21:59:56 cloning pylint-dev/pylint
+22:00:15 pylint-dev/pylint c959e3f29576 50 queries
+22:00:15 cloning networkx/networkx
+22:00:40 networkx/networkx f07485f5a25e 50 queries
+22:00:40 cloning httpie/cli
+22:00:46 httpie/cli 5b604c37c6c6 50 queries
+22:00:46 cloning PyCQA/flake8
+22:00:50 PyCQA/flake8 1a50f8923b5a 50 queries
+22:00:50 cloning Delgan/loguru
+22:00:56 Delgan/loguru 5a371fa0ee42 50 queries
+22:00:56 cloning mitmproxy/mitmproxy
+22:01:20 mitmproxy/mitmproxy ea511942c7c1 50 queries
+chunks 10/40 11s
+chunks 20/40 26s
+chunks 30/40 31s
+chunks 40/40 41s
+22:02:34 encode/starlette 757 / 757
+22:02:34 embedded encode/starlette 757 texts in 31 s
+22:02:48 python-poetry/poetry 1024 / 2946
+22:03:19 python-poetry/poetry 2048 / 2946
+22:04:09 python-poetry/poetry 2946 / 2946
+22:04:09 embedded python-poetry/poetry 2946 texts in 94 s
+22:04:17 pylint-dev/pylint 1024 / 4357
+22:04:28 pylint-dev/pylint 2048 / 4357
+22:04:48 pylint-dev/pylint 3072 / 4357
+22:05:32 pylint-dev/pylint 4096 / 4357
+22:05:47 pylint-dev/pylint 4357 / 4357
+22:05:47 embedded pylint-dev/pylint 4357 texts in 98 s
+22:06:04 networkx/networkx 1024 / 3119
+22:06:39 networkx/networkx 2048 / 3119
+22:07:37 networkx/networkx 3072 / 3119
+22:07:39 networkx/networkx 3119 / 3119
+22:07:39 embedded networkx/networkx 3119 texts in 112 s
+22:08:00 httpie/cli 641 / 641
+22:08:00 embedded httpie/cli 641 texts in 20 s
+22:08:20 PyCQA/flake8 582 / 582
+22:08:20 embedded PyCQA/flake8 582 texts in 20 s
+22:08:38 Delgan/loguru 628 / 628
+22:08:38 embedded Delgan/loguru 628 texts in 18 s
+22:08:50 mitmproxy/mitmproxy 1024 / 2509
+22:09:24 mitmproxy/mitmproxy 2048 / 2509
+22:09:51 mitmproxy/mitmproxy 2509 / 2509
+22:09:51 embedded mitmproxy/mitmproxy 2509 texts in 73 s

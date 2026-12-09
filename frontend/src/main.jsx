@@ -5,6 +5,7 @@ import Observatory from "./components/Observatory.jsx";
 import ResearchPanel from "./components/ResearchPanel.jsx";
 import JobHistory from "./components/JobHistory.jsx";
 import ImpactResults from "./components/ImpactResults.jsx";
+import V5Lab from "./components/V5Lab.jsx";
 import { api } from "./api/client.js";
 import "@xyflow/react/dist/style.css";
 import "./style.css";
@@ -227,6 +228,13 @@ function App() {
           <kbd>01</kbd>
         </button>
         <button
+          className={"nav-item " + (tab === "v5" ? "active" : "")}
+          onClick={() => setTab("v5")}
+        >
+          ✦ <span>Explainable impact V5</span>
+          <kbd>05</kbd>
+        </button>
+        <button
           className={"nav-item " + (tab === "connect" ? "active" : "")}
           onClick={() => setTab("connect")}
         >
@@ -280,7 +288,9 @@ function App() {
             Workspace <span className="slash">/</span>{" "}
             {tab === "observatory"
               ? "Observatory"
-              : tab === "research"
+              : tab === "v5"
+                ? "Explainable impact V5"
+                : tab === "research"
                 ? "Model lab"
                 : tab === "connect"
                   ? "Connect repository"
@@ -334,7 +344,8 @@ function App() {
         </label>
         <div
           className={
-            "metrics " + (tab === "observatory" ? "observatory-hidden" : "")
+            "metrics " +
+            (tab === "observatory" || tab === "v5" ? "observatory-hidden" : "")
           }
         >
           <div>
@@ -381,7 +392,9 @@ function App() {
             </button>
           </div>
         )}
-        {tab === "observatory" ? (
+        {tab === "v5" ? (
+          <V5Lab repo={repo} catalog={catalog} />
+        ) : tab === "observatory" ? (
           repo && (
             <Observatory
               repo={repo}
