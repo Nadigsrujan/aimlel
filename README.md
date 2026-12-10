@@ -8,14 +8,15 @@ The learned system uses typed GraphSAGE, CodeBERT file vectors, and seed/candida
 
 The [Change Intelligence implementation and demo guide](docs/v3/README.md) covers Change Intelligence, the live frozen LambdaMART baseline and the change-aware development pilot.
 
-Double-click **START_NEURAL_CARTOGRAPHER.cmd**, or run from PowerShell:
+Run everything with one command from the project folder (or double-click **START_NEURAL_CARTOGRAPHER.cmd**):
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\raddo\Documents\aiml el 5th sem'
-.\.venv\Scripts\python.exe .\scripts\run_local.py --open
+.\run.cmd
 ```
 
-Keep the terminal open; press **Ctrl+C** to stop. The launcher reuses an existing healthy server and does not reinstall, re-ingest or retrain. Open http://127.0.0.1:8080.
+It creates the Python environment if it is missing (with `uv`), installs any missing Python or npm packages, rebuilds the website when its sources changed, then starts the server and opens http://127.0.0.1:8080. Every step is skipped when already done; it never re-ingests or retrains. Options: `--test` runs the backend and frontend tests first, `--no-open` skips the browser, `--port 8090` picks another port, `--setup-only` prepares without starting, `--dry-run` shows the steps. On macOS/Linux use `./run.sh`. In the Claude desktop app, `.claude/launch.json` starts the same command in the preview pane.
+
+Keep the terminal open; press **Ctrl+C** to stop. A healthy server that is already running is reused.
 
 - [Step-by-step start/stop/troubleshooting](docs/RUN_SERVER.md)
 - [ELI5 evaluator guide and demonstration script](docs/EVALUATOR_GUIDE_ELI5.md)

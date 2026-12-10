@@ -61,3 +61,7 @@ artifacts/releases/neural-cartographer-*.zip
 
 # Office lock files
 ~$*
+
+# Claude Code local state (the shared launch.json is kept)
+.claude/worktrees/
+.claude/settings.local.json

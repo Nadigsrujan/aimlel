@@ -17,3 +17,5 @@ configs/experiments/v4-*.json text eol=lf
 scripts/research_v4.py text eol=lf
 scripts/v4/*.py text eol=lf
 artifacts/v4/*.json text eol=lf
+*.cmd text eol=crlf
+*.sh text eol=lf
