@@ -13,7 +13,8 @@ import {
 import SymbolSource from "./SymbolSource.jsx";
 import ImpactResults from "./ImpactResults.jsx";
 import ChangeWorkbench from "./ChangeWorkbench.jsx";
-import { Info, Plain, Term } from "./Explain.jsx";
+import { TestPlan, MergedTable, OutcomeView, ImportChain, CommitLinks, PushBars, reasons, isTest, FEATURE_WORDS } from "./Readable.jsx";
+import { GoLink, Info, Plain, Term } from "./Explain.jsx";
 import { demoDefaults, samplePatch } from "../demo.js";
 
 // Ranking model used on the explore pages unless the user picks another one:
@@ -40,6 +41,14 @@ const pages = [
   "Repositories & Jobs",
   "Settings & Provenance",
 ];
+const EVENT_WORDS = {
+  prediction_started: "Forecast started",
+  prediction_completed: "Forecast finished",
+  explanation_completed: "Written summary made",
+  job_observed: "Indexing job",
+  reading_completed: "Written summary made",
+};
+
 export default function Observatory({ repo, onJobs, onResearch, page: controlledPage, onPage }) {
   const [innerPage, setInnerPage] = useState("Command Deck");
   const controlled = controlledPage != null;
@@ -645,9 +654,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   the prediction.
                 </Plain>}
                 <p className="result-note">
-                  Hypothetical analysis never edits repository code. Multi-seed
-                  ordering uses reciprocal rank fusion over cached top-100
-                  lists; each original model result is retained.
+                  Nothing in the project is edited. With several seeds, each seed gets its own forecast and the lists are merged; each
+                  seed's own list stays available below.
                 </p>
               </section>
               {run && (
@@ -684,8 +692,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   {run.request.target && (
                     <div className="evidence-panel">
                       <p>
-                        Retrospective forecast completed. Observed co-change
-                        truth is hidden until you reveal it.
+                        Replay finished. The forecast was made without knowing what the commit changed. Press the button to
+                        compare it with what really happened.
                       </p>
                       <button
                         className="secondary"
@@ -703,37 +711,15 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                           }
                         }}
                       >
-                        Reveal observed co-change
+                        Reveal what the commit really changed
                       </button>
-                      {outcome && (
-                        <>
-                          <p>
-                            Actual modified Python files (seed files excluded),
-                            commit {outcome.commit}:
-                          </p>
-                          <ul>
-                            {outcome.paths.map((p) => (
-                              <li key={p}>{p} · {shown?.candidates.some((row) => row.path === p) ? "found in shown ranks" : "missed by shown ranks"}</li>
-                            ))}
-                          </ul>
-                          {!!outcome.paths.length && (
-                            <p>Recall among shown files:{" "}
-                              {((100 * outcome.paths.filter((p) =>
-                                shown?.candidates.some((row) => row.path === p)).length) / outcome.paths.length).toFixed(1)}%
-                            </p>
-                          )}
-                          <p>
-                            Observed co-change is a historical label, not proof
-                            of runtime breakage.
-                          </p>
-                        </>
-                      )}
+                      {outcome && <OutcomeView outcome={outcome} shown={shown} k={k} />}
                     </div>
                   )}
-                  <p>
-                    Run <code>{run.id}</code> ·{" "}
-                    {run.duration_seconds.toFixed(2)}s measured request time ·{" "}
-                    {run.aggregation}
+                  <p className="v5-caption">
+                    Saved as “{run.name}” · took {run.duration_seconds.toFixed(1)} s ·{" "}
+                    {run.results.length > 1 ? `${run.results.length} seeds, lists merged (reciprocal rank fusion)` : "one seed"} ·
+                    ranking values, not chances<Info text="The explore pages show ranking values: higher means more related. Calibrated chances are on Predict impact." />
                   </p>
                   <div className="filters">
                     <button
@@ -756,29 +742,19 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                     </button>
                   </div>
                   {run.results.length > 1 && (
-                    <ol>
-                      {run.aggregate.slice(0, k).map((r) => (
-                        <li key={r.path}>
-                          <button
-                            className="link"
-                            onClick={() => {
-                              const bestSeed = Object.entries(
-                                r.seed_ranks,
-                              ).sort((a, b) => a[1] - b[1])[0]?.[0];
-                              const index = run.results.findIndex(
-                                (result) => result.seed === bestSeed,
-                              );
-                              if (index >= 0) setActiveSeed(index);
-                              setSelected(r.path);
-                            }}
-                          >
-                            {r.path}
-                          </button>{" "}
-                          · RRF {r.rrf.toFixed(5)} ·{" "}
-                          {JSON.stringify(r.seed_ranks)}
-                        </li>
-                      ))}
-                    </ol>
+                    <>
+                      <h4>Merged list for all seeds</h4>
+                      <Plain>
+                        One forecast was made for each changed file; the table merges them. A file near the top of any list, or present
+                        in several lists, ranks high. The columns show where it stood in each separate list.
+                      </Plain>
+                      <MergedTable run={run} k={k} onPick={(r) => {
+                        const bestSeed = Object.entries(r.seed_ranks).sort((a, b) => a[1] - b[1])[0]?.[0];
+                        const index = run.results.findIndex((result) => result.seed === bestSeed);
+                        if (index >= 0) setActiveSeed(index);
+                        setSelected(r.path);
+                      }} />
+                    </>
                   )}
                   <CodeMetropolis
                     graph={displayGraph}
@@ -802,10 +778,9 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   universes”): a flow chart shows how each file moved between the two rankings, and two cities show both forecasts with the
                   same camera. Use it to compare two models, or two ways of making the same change.
                 </Plain>
-                <p>
-                  Compare the first seed of each saved forecast. Matching seed,
-                  SHA and candidate protocol are required for direct score
-                  comparisons.
+                <p className="v5-caption">
+                  Comparison uses the first seed of each forecast. Scores are only directly comparable when both use the same seed and
+                  the same snapshot.
                 </p>
                 {saved
                   .filter((s) => s.request.repo === repo)
@@ -830,8 +805,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                     <p>
                       {comparison.results[0].graph_revision ===
                       result.graph_revision
-                        ? "Same source snapshot"
-                        : "Different snapshots — descriptive comparison only"}
+                        ? "Both forecasts read the same snapshot of the code, so the lists are directly comparable."
+                        : "The two forecasts read different snapshots of the code; compare them only loosely."}
                     </p>
                     <RankFlow
                       left={run}
@@ -856,7 +831,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                           <ol>
                             {v.results[0].candidates.slice(0, k).map((r) => (
                               <li key={r.path}>
-                                {r.path} · {r.score.toFixed(3)}
+                                {r.path} <small className="muted">ranking value {r.score.toFixed(2)}</small>
                               </li>
                             ))}
                           </ol>
@@ -877,11 +852,12 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 <b> Rehearse a change</b> set to that moment: the forecast is made from the code as it was just before the commit, and you
                 can then reveal the files it really changed, a hands-on version of how the model was tested.
               </Plain>
-              <p>
-                Pick a commit to forecast from its parent. Future co-change
-                outcomes remain hidden in this view. First-parent commits only;
-                uncached historical inference may take longer.
-              </p>
+              <div className="rd-steps">
+                {[["1", "Pick a past commit", "from the list below (newest first)."], ["2", "Forecast", "Rehearse a change opens set to the code just before it; press Save & forecast."], ["3", "Reveal", "see which files the commit really changed and how many the forecast found."]].map(([n, h, d]) => (
+                  <div key={n} className="rd-step"><span className="step-n">{n}</span><div><strong>{h}</strong><p>{d}</p></div></div>
+                ))}
+              </div>
+              <p className="v5-caption">Main-line commits only. A commit not seen before can take a little longer, because its snapshot is built first.</p>
               <ol className="commit-ribbon">
                 {history.map((h, i) => (
                   <li key={h.revision}>
@@ -903,21 +879,16 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
               </ol>
               {target && (
                 <p>
-                  Selected historical target: {target}
-                  <button onClick={() => setTarget("")}>
-                    Return to pinned head
-                  </button>
+                  Replaying commit <code>{target.slice(0, 10)}</code>.{" "}
+                  <button className="secondary" onClick={() => setPage("Impact Lab")}>Open it in Rehearse ↗</button>{" "}
+                  <button className="secondary" onClick={() => setTarget("")}>Back to the latest code</button>
                 </p>
               )}
             </section>
           )}
           {page === "Evidence & Explainability" && (
             <section className="evidence-panel">
-              <h3>Evidence Prism / Ask the Cartographer</h3>
-              <p>
-                Questions are bounded to why a saved ranked file merits
-                inspection. No free-form unsupported code claims are generated.
-              </p>
+              <h3>Why is this file on the list?</h3>
               <Plain>
                 Pick a suggested file under <b>Candidate</b>. Each box below holds one kind of evidence; a highlighted box means that kind
                 of evidence was found for this file. The written summary never changes the ranking; hosted providers receive file paths
@@ -939,45 +910,58 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                       onChange={(e) => setSelected(e.target.value)}
                     >
                       <option value="">Select ranked file</option>
-                      {result.candidates.map((c) => (
-                        <option key={c.path}>{c.path}</option>
+                      {result.candidates.map((c, i) => (
+                        <option key={c.path} value={c.path}>#{i + 1} {c.path}</option>
                       ))}
                     </select>
                   </label>
-                  <div className="prism-channels">
-                    {["structural", "history", "semantic"].map((channel) => {
-                      const c = result.candidates.find(
-                        (c) => c.path === selected,
-                      );
-                      return (
-                        <section
-                          key={channel}
-                          className={
-                            (c?.channels || []).includes(channel)
-                              ? "present"
-                              : ""
-                          }
-                        >
-                          <h4>{CHANNEL_NAMES[channel]}<Info text={CHANNEL_HELP[channel]} /></h4>
-                          <pre>
-                            {JSON.stringify(
-                              channel === "structural"
-                                ? c?.evidence?.import_path
-                                : channel === "history"
-                                  ? c?.evidence?.past_commits
-                                  : c?.features,
-                              null,
-                              2,
-                            ) || "Unavailable"}
-                          </pre>
-                        </section>
-                      );
-                    })}
-                  </div>
-                  <p className="result-note">
-                    Channel presence is evidence membership, not additive model
-                    attribution.
-                  </p>
+                  {(() => {
+                    const index = result.candidates.findIndex((c) => c.path === selected);
+                    const c = result.candidates[index];
+                    if (!c) return <p className="v5-caption">Pick a file from the list above.</p>;
+                    const why = reasons(c, result.seed);
+                    const f = c.features || {};
+                    return (
+                      <div className="rd-evidence">
+                        <Plain title="Summary">
+                          <code>{c.path}</code> is <b>#{index + 1}</b> of {result.candidates.length} files for a change to <code>{result.seed}</code>.
+                          {" "}{why.map((r) => r.text).join(". ")}.
+                        </Plain>
+                        <div className="prism-channels">
+                          <section className={(c.channels || []).includes("structural") ? "present" : ""}>
+                            <h4>{CHANNEL_NAMES.structural}<Info text={CHANNEL_HELP.structural} /></h4>
+                            <p className="v5-caption">The chain of imports that connects the changed file to this one.</p>
+                            <ImportChain chain={c.evidence?.import_path} />
+                          </section>
+                          <section className={(c.channels || []).includes("history") ? "present" : ""}>
+                            <h4>{CHANNEL_NAMES.history}<Info text={CHANNEL_HELP.history} /></h4>
+                            <p className="v5-caption">
+                              {f.past_cochange_count ? `${f.past_cochange_count} earlier commits changed both files. The most recent ones (open on GitHub):` : "No earlier commit changed both files."}
+                            </p>
+                            <CommitLinks repo={repo} shas={c.evidence?.past_commits} />
+                          </section>
+                          <section className="present">
+                            <h4>Measured numbers<Info text="The values the ranking model read for this pair of files." /></h4>
+                            <table className="v5-table compact">
+                              <tbody>
+                                {Object.entries(f).map(([name, value]) => (
+                                  <tr key={name}>
+                                    <td>{FEATURE_WORDS[name]?.[0] || name}<Info text={FEATURE_WORDS[name]?.[1] || name} /></td>
+                                    <td>{value == null ? "none" : name.includes("jaccard") || name.includes("proximity") ? `${Math.round(100 * value)}%` : Number.isInteger(value) ? value : value.toFixed(2)}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </section>
+                        </div>
+                        <h4>What pushed it up the list<Info k="SHAP" /></h4>
+                        <PushBars explanation={c.model_explanation} />
+                      </div>
+                    );
+                  })()}
+
+                  <h4>Optional: a written summary with sources</h4>
+                  <p className="v5-caption">Turns the evidence above into a few sentences, each linked to the commit or import it comes from. It never changes the ranking.</p>
                   <label>
                     <span>Provider<Info text="Who writes the summary. Local: fixed templates on this computer, no AI model. Groq or Gemini: a hosted language model picks and words the evidence; it needs an API key on the server and your consent below." /></span>
                     <select
@@ -1029,7 +1013,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   </button>
                   {reading && (
                     <>
-                      <p>{reading.status}</p>
+                      <h4>Written summary</h4>
+                      <p className="v5-caption">{reading.status}</p>
                       <ul>
                         {reading.statements.map((s) => (
                           <li key={s.id}>
@@ -1043,7 +1028,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                         ))}
                       </ul>
                       <p>{reading.limitation}</p>
-                      <code>Evidence hash: {reading.evidence_hash}</code>
+                      <p className="v5-caption">Every sentence above is built from the evidence shown on this page; the bracketed links open the commit it cites.<Info text={"Fingerprint of the evidence used: " + reading.evidence_hash} /></p>
                     </>
                   )}
                 </>
@@ -1052,53 +1037,35 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
           )}
           {page === "Test Constellation" && (
             <section className="evidence-panel">
-              <TestStars
-                graph={displayGraph}
-                result={shown}
-                onSelect={setSelected}
-              />
-              <h3>Test inspection queue</h3>
-              <Plain>
-                In the star map, the inner ring (cyan) holds the top-ranked source files of the forecast and the outer ring (green) the
-                suggested test files; a line joins them only when one imports the other. The queue below orders the test files by the
-                ranking model's score, so the ones most related to your change come first. This is a suggestion from history and
-                imports: the tests are not run here, so it does not prove which tests cover the change.
-              </Plain>
+              <h3>Which tests should I run after this change?</h3>
               {!result ? (
                 <p>
                   <button className="primary" disabled={busy || !selected} onClick={(e) => forecast(e, true, true)}>
-                    {busy ? "Forecast running…" : `Run a forecast for ${selected || "the selected file"}`}
+                    {busy ? "Forecast running…" : `Find tests for ${selected || "the selected file"}`}
                   </button>{" "}
-                  Test suggestions come from a forecast; this runs one for the selected file.
+                  This forecasts the change to the selected file and lists the test files most linked to it.
                 </p>
               ) : (
                 <>
-                  {result.recommended_tests?.length ? (
-                    <ol>
-                      {result.recommended_tests.map((t) => (
-                        <li key={t.path}>
-                          <button
-                            className="link"
-                            onClick={() => setSelected(t.path)}
-                          >
-                            {t.path}
-                          </button>{" "}
-                          · score {t.score?.toFixed(3)}<Info text="Ranking value from the model: higher means more related to the changed file. It is not a chance of failing." /> ·{" "}
-                          {(t.channels || []).map((c) => ({ structural: "imports", history: "past co-change", semantic: "similar code", directory: "same folder" }[c] || c)).join(", ")}
-                        </li>
-                      ))}
-                    </ol>
-                  ) : (
-                    <p>
-                      No known recommended test in this result; this does not
-                      prove zero test coverage.
-                    </p>
-                  )}
-                  <SymbolSource
-                    key={selected}
-                    result={sourceResult}
-                    path={selected}
+                  <TestPlan
+                    result={result}
+                    selected={selected}
+                    onSelect={setSelected}
+                    testCount={graph.nodes.filter((n) => n.kind === "file" && isTest(n.path)).length}
                   />
+                  <h4>Map of the links</h4>
+                  <Plain>
+                    Inner ring (cyan): the source files most likely to change with yours. Outer ring (green): the suggested tests. A line
+                    means one file imports the other. A test with no line was suggested from history (they changed together before).
+                    Click a dot to select that file.
+                  </Plain>
+                  <TestStars graph={displayGraph} result={shown} onSelect={setSelected} />
+                  {selected && isTest(selected) && (
+                    <>
+                      <h4>Code of {selected}</h4>
+                      <SymbolSource key={selected} result={sourceResult} path={selected} />
+                    </>
+                  )}
                 </>
               )}
             </section>
@@ -1142,17 +1109,16 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   Runs on this computer only (localhost). Repository code and tests are never executed by the explore pages.
                 </dd>
               </dl>
-              <button className="secondary" onClick={onResearch}>
-                Inspect real research artifacts ↗
-              </button>
+              <p>
+                <GoLink to="data">See every data source and real training examples ↗</GoLink>{" "}
+                <button className="secondary" onClick={onResearch}>Open the results ↗</button>
+              </p>
             </section>
           )}
           <section className="flight-recorder">
             <div className="section-heading">
-              <h3>Predictive Flight Recorder</h3>
-              <span className="snapshot-badge">
-                PERSISTED EVENTS · REPLAYABLE SSE
-              </span>
+              <h3>What the server just did</h3>
+              <span className="snapshot-badge">LIVE SERVER LOG</span>
             </div>
             <Plain>
               A live log of what the server is doing: forecasts started and finished, explanations written, indexing jobs. Times are
@@ -1168,11 +1134,12 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                     <time>
                       {new Date(e.observed_at * 1000).toLocaleTimeString()}
                     </time>
-                    <strong>{e.type.replaceAll("_", " ")}</strong>
+                    <strong>{EVENT_WORDS[e.type] || e.type.replaceAll("_", " ")}</strong>
                     <span>
-                      {e.state?.progress?.stage ||
-                        e.state?.status ||
-                        e.run?.slice(0, 12)}
+                      {e.repo || e.state?.repo || ""}
+                      {e.duration_seconds ? ` · ${e.duration_seconds.toFixed(1)} s` : ""}
+                      {e.state?.status ? ` · ${e.state.status}` : ""}
+                      {e.state?.progress?.stage && e.state.progress.stage !== "complete" ? ` · ${e.state.progress.stage}` : ""}
                     </span>
                   </li>
                 ))}

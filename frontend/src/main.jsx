@@ -11,6 +11,7 @@ import Home from "./components/Home.jsx";
 import Learn from "./components/Learn.jsx";
 import Results from "./components/Results.jsx";
 import { Guide, Info, NavCtx, PageHead, Plain, PlainProvider, PlainToggle, Term } from "./components/Explain.jsx";
+import DataSources from "./components/DataSources.jsx";
 import { NAV, PAGE_IDS, PAGE_INFO, OBSERVATORY, FROM_OBSERVATORY, V5_MODES, pageLabel } from "./pages.jsx";
 import { api } from "./api/client.js";
 import { DEMO_REPO, demoDefaults } from "./demo.js";
@@ -298,6 +299,8 @@ function App() {
             <Learn />
           ) : tab === "results" ? (
             <Results />
+          ) : tab === "data" ? (
+            <DataSources />
           ) : V5_MODES.includes(tab) ? (
             <V5Lab repo={repo} catalog={catalog} mode={tab} />
           ) : OBSERVATORY[tab] ? (

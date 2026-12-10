@@ -26,6 +26,7 @@ export const NAV = [
   ]],
   ["Evidence", [
     ["results", "★", "Results"],
+    ["data", "◫", "Data sources"],
     ["archive", "▥", "Earlier studies"],
   ]],
   ["Setup", [
@@ -117,15 +118,21 @@ export const PAGE_INFO = {
   },
   tests: {
     title: "Tests to run",
-    lead: "Test files linked to the forecast, ordered so the most relevant run first.",
-    plain: <>When you change code you should run the tests most likely to catch a mistake. This page ranks test files by how strongly the model links them to your change, shown as a star map and as a queue. The tests are not run here.</>,
-    steps: ["If no forecast exists yet, press “Run a forecast for <file>”.", "Read the queue from the top; click a test to open its source.", "In the star map, lines show real import links between suggested tests and suggested source files."],
+    lead: "Answers one question: after changing this file, which test files should I run first?",
+    plain: <>When you change a file, some tests are far more likely than others to catch a mistake. This page finds the test files tied to your file, either because they changed together in the past or because they reach it through imports, and puts them in order: <b>Run first</b>, <b>Then run</b>, <b>If time allows</b>. Each test shows the reasons in words, and a ready <code>pytest</code> command runs them. Nothing is executed here; you run the command yourself.</>,
+    steps: ["Flask's blueprints.py is preselected; press “Find tests for …” (or pick another file in Code city first).", "Read the answer box and the ordered list; each test lists why it was chosen.", "Copy the pytest command and run it in the project.", "Optional: the map shows which tests import which source files."],
   },
   quick: {
     title: "Quick impact search",
     lead: "The simplest view: one seed file, one ranking method, a ranked list and an import graph.",
     plain: <>A fast, no-frills search using the earlier ranking methods. Scores here are ranking values (higher = more related), <b>not</b> chances. For calibrated chances and explanations use <b>Predict impact</b>.</>,
     steps: ["An example seed file is already selected; pick another from the list if you like.", "Choose a ranking method and how many results to show.", "Press “Find related files”, then click a file to see its evidence."],
+  },
+  data: {
+    title: "Data sources",
+    lead: "What the models learned from and were tested on, and how each training example is built, shown on real records.",
+    plain: <>All data is public: the Git history and Python source code of 25 open-source projects on GitHub. Nothing private is used and no project code is ever run. Each training example is one real commit: the code is rewound to just before it, one changed file is the starting point, and every other Python file becomes a candidate labelled 1 if the commit really changed it and 0 if not. The page shows the projects and their role, the rules, and real examples you can step through.</>,
+    steps: ["Read the totals and the four sources at the top.", "The projects table shows each project's role: training, validation or test.", "Under “Look inside one example”, step through real cached examples; click a row to see the numbers and the text the code model reads."],
   },
   provenance: {
     title: "Data & run log",

@@ -79,12 +79,6 @@ export function TestStars({ graph, result, onSelect }) {
     );
   return (
     <section>
-      <h3>Test Constellation · static associations</h3>
-      <p className="result-note">
-        Green satellites are recommended test files. Cyan nodes are ranked
-        source files. A tether exists only for a resolved static import; an
-        import is not measured coverage. No tests were executed.
-      </p>
       <Stage>
         {nodes.map((n) => (
           <group key={n.path} position={[n.x, n.test ? 2 : 0, n.z]}>

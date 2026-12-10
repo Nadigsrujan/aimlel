@@ -73,6 +73,20 @@ def install(core):
     def v5_research():
         return service.research()
 
+    @app.get("/api/v5/data")
+    def v5_data():
+        from . import datasource
+
+        return run(datasource.summary)
+
+    @app.get("/api/v5/data/example")
+    def v5_data_example(repo: str, index: int = 0):
+        from . import datasource
+
+        if not valid_repo(repo):
+            raise HTTPException(422, "Invalid repository")
+        return run(datasource.example, repo, max(0, min(index, 100_000)))
+
     @app.get("/api/v5/files")
     def v5_files(repo: str, query: str = "", limit: int = 30):
         if not valid_repo(repo):
