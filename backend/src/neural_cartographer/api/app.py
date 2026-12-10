@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import threading
+import time
 import uuid
 from contextlib import asynccontextmanager
 
@@ -109,6 +110,7 @@ def research_status():
 
 
 FRONTEND_DIST = ROOT / "frontend/dist"
+STARTED = time.time()
 if (FRONTEND_DIST / "assets").is_dir():
     app.mount(
         "/assets", StaticFiles(directory=str(FRONTEND_DIST / "assets")), name="assets"
@@ -144,6 +146,9 @@ def health():
         "status": "ok",
         "schema_version": 1,
         "frontend_ready": (FRONTEND_DIST / "index.html").is_file(),
+        # Lets the launcher tell whether this server runs the folder's latest code.
+        "root": str(ROOT.resolve()),
+        "started": STARTED,
     }
 
 

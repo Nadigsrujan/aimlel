@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { modelName } from "../labels.js";
 import { api } from "../api/client.js";
+import { Info, Plain, Th, Term } from "./Explain.jsx";
 function Curve({ rows, field, label, zero = false }) {
   const values = rows.map((r) => r[field]),
     min = zero ? 0 : Math.min(...values),
@@ -80,11 +81,16 @@ export default function ResearchInstrument() {
       .filter(Number.isFinite)
       .sort((a, b) => a - b);
   return (
-    <section className="research-instrument">
+    <section className="research-instrument card" id="stage1-curves">
       <div className="section-heading">
-        <h3>Model Ablation Observatory</h3>
+        <h3>Stage 1 · training and ablations<Info k="Ablation" /></h3>
         <span className="snapshot-badge">RECORDED VALIDATION DATA</span>
       </div>
+      <Plain>
+        The left chart shows the training error (“loss”) going down as the model practised, one point per round (epoch). The right chart shows
+        how many real files it found on the validation projects after each round. Pick a variant to compare the full model with versions that
+        use only one kind of evidence (an <Term t="Ablation" />). The table then compares them commit by commit: a positive difference means the full model did better.
+      </Plain>
       <p className="result-note">
         Fixed development query pools. These charts are actual training history
         and validation measurements, distinct from the held-out study shown
@@ -92,7 +98,7 @@ export default function ResearchInstrument() {
       </p>
       <div className="filters">
         <label>
-          Measured variant
+          <span>Variant to compare<Info text="The full model ('GraphSAGE · learned fusion') or a version trained on one kind of evidence only." /></span>
           <select value={variant} onChange={(e) => setVariant(e.target.value)}>
             {Object.keys(data.comparison).map((v) => (
               <option key={v} value={v}>{modelName(v)}</option>
@@ -100,7 +106,7 @@ export default function ResearchInstrument() {
           </select>
         </label>
         <label>
-          Case metric
+          <span>Score<Info text="Which score to compare per commit. Recall@5 is the simplest: share of real files in the top 5." /></span>
           <select value={metric} onChange={(e) => setMetric(e.target.value)}>
             {[
               "recall_at_5",
@@ -147,10 +153,10 @@ export default function ResearchInstrument() {
         <table>
           <thead>
             <tr>
-              <th>Validation case</th>
-              <th>Full</th>
-              <th>Selected</th>
-              <th>Difference</th>
+              <Th text="One real commit from a validation project. Click to open it on GitHub.">Validation case</Th>
+              <Th text="Score of the full model on this commit.">Full</Th>
+              <Th text="Score of the selected variant on this commit.">Selected</Th>
+              <Th text="Full minus selected. Positive (green) means the full model did better on this commit.">Difference</Th>
             </tr>
           </thead>
           <tbody>
@@ -189,7 +195,7 @@ export default function ResearchInstrument() {
           </tbody>
         </table>
       </div>
-      <h4>Error-case explorer · lowest {metric} first</h4>
+      <h4>Hardest cases · lowest score first<Info text="The commits where the selected variant did worst. Looking at failures shows what the model cannot yet do." /></h4>
       <ol>
         {[...cases]
           .sort((a, b) => a[metric] - b[metric])

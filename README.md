@@ -16,7 +16,7 @@ Run everything with one command from the project folder (or double-click **START
 
 It creates the Python environment if it is missing (with `uv`), installs any missing Python or npm packages, rebuilds the website when its sources changed, then starts the server and opens http://127.0.0.1:8080. Every step is skipped when already done; it never re-ingests or retrains. Options: `--test` runs the backend and frontend tests first, `--no-open` skips the browser, `--port 8090` picks another port, `--setup-only` prepares without starting, `--dry-run` shows the steps. On macOS/Linux use `./run.sh`. In the Claude desktop app, `.claude/launch.json` starts the same command in the preview pane.
 
-Keep the terminal open; press **Ctrl+C** to stop. A healthy server that is already running is reused.
+Keep the terminal open; press **Ctrl+C** to stop. A server that is already running is reused only if it runs this folder's latest code and website build; otherwise the latest version starts on the next free port. The website is rebuilt automatically whenever its source changes (for example after `git pull`).
 
 - [Step-by-step start/stop/troubleshooting](docs/RUN_SERVER.md)
 - [ELI5 evaluator guide and demonstration script](docs/EVALUATOR_GUIDE_ELI5.md)

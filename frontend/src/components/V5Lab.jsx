@@ -2,13 +2,14 @@ import React, { useEffect, useMemo, useState } from "react";
 import { modelName } from "../labels.js";
 import { api } from "../api/client.js";
 import { SeedPicker, BlastRadius, CityOverlay, Precedents, Hotspots, Suspects } from "./Insight.jsx";
+import { Info, Plain, Term, Th, Tip, inWords, GLOSSARY } from "./Explain.jsx";
 
 const CHANNEL_LABEL = {
   history: "History",
   ownership: "Ownership",
   structure: "Structure",
-  semantic: "Code semantics",
-  graph: "Graph neural net",
+  semantic: "Code meaning",
+  graph: "Graph",
 };
 const J_LABEL = {
   J1_learning_to_rank: "Learning to rank vs best heuristic",
@@ -38,9 +39,9 @@ function ChannelBars({ channels, verdicts }) {
       {entries.map(([name, value]) => (
         <div key={name} className="v5-bar-row" role="listitem">
           <span>
-            {CHANNEL_LABEL[name] || name}
+            <Term t={CHANNEL_LABEL[name] || name} />
             {verdicts && CHANNEL_TEST[name] && verdicts[CHANNEL_TEST[name]] !== "justified" && (
-              <small className="v5-unproven" title="This channel's added value was not demonstrated on fresh projects">unproven</small>
+              <Tip text="This channel's added value was not demonstrated on the fresh test projects. It is still used, but its benefit is unproven."><small className="v5-unproven">unproven</small></Tip>
             )}
           </span>
           <div className="v5-bar-track">
@@ -65,18 +66,22 @@ function Explanation({ item, verdicts }) {
   return (
     <div className="v5-explain">
       <p className="v5-narrative">{e.narrative}</p>
+      <Plain>
+        The model gave <code>{item.path}</code> a {pct(item.probability)} chance of needing a change: {inWords(item.probability)} files with a score like this really did change in past tests.
+        The bars below show which kinds of evidence pushed it up (green, to the right) or down (red, to the left) compared with an average file.
+      </Plain>
       <div className="v5-explain-grid">
         <section>
-          <h4>Why it ranks here (TreeSHAP by channel)</h4>
-          <p className="v5-caption">Push on this file's score compared with an average candidate file.</p>
+          <h4>Why it ranks here<Info k="SHAP" /></h4>
+          <p className="v5-caption">Push of each kind of evidence on this file's score, compared with an average candidate file (TreeSHAP).</p>
           <ChannelBars channels={e.channels} verdicts={verdicts} />
         </section>
         <section>
-          <h4>What-if: remove one channel</h4>
-          <p className="v5-caption">Rank if every file lost that evidence. Other files move too, so this can differ from the bar's sign.</p>
+          <h4>What-if: remove one kind of evidence<Info k="What-if test" /></h4>
+          <p className="v5-caption">Where this file would rank if every file lost that evidence. Other files move too, so this can differ from the bar's direction.</p>
           <table className="v5-table">
             <thead>
-              <tr><th>Without</th><th>Rank</th><th>Shift</th></tr>
+              <tr><Th text="The kind of evidence removed for every file.">Without</Th><Th text="Rank now → rank without that evidence. Rank 1 is the top of the list.">Rank</Th><Th text="How far the file would move. 'Drops' means that evidence was helping it.">Shift</Th></tr>
             </thead>
             <tbody>
               {Object.entries(e.counterfactuals).map(([channel, c]) => (
@@ -92,10 +97,10 @@ function Explanation({ item, verdicts }) {
           </table>
         </section>
       </div>
-      <h4>Top feature contributions</h4>
+      <h4>The individual facts that mattered most<Info k="Feature" /></h4>
       <table className="v5-table">
         <thead>
-          <tr><th>Evidence</th><th>Channel</th><th>Value</th><th>SHAP</th></tr>
+          <tr><Th k="Feature">Evidence</Th><Th k="Channel">Kind</Th><Th text="The measured value of this fact for this file pair (often on a log or 0–1 scale).">Value</Th><Th text="How much this one fact pushed the score up (+) or down (−). Bigger numbers matter more." >Push (SHAP)</Th></tr>
         </thead>
         <tbody>
           {e.features.slice(0, 8).map((f) => (
@@ -110,7 +115,7 @@ function Explanation({ item, verdicts }) {
       </table>
       {e.gnn && (
         <>
-          <h4>Graph neural network evidence</h4>
+          <h4>Graph neural network evidence<Info k="Graph neural network" /></h4>
           <p className="v5-muted">
             Removing import messages changes this file's GNN score by {signed(-e.gnn.relation_effect.imports, 2)};
             removing co-change messages changes it by {signed(-e.gnn.relation_effect.cochange, 2)}.
@@ -131,15 +136,15 @@ function Explanation({ item, verdicts }) {
   );
 }
 
-function Results({ result, repo, changed }) {
+function Results({ result, repo, changed, alpha = 0.2 }) {
   const [open, setOpen] = useState(0);
   if (!result) return null;
   return (
     <div className="v5-results">
       <div className="v5-summary">
-        <span>{modelName(result.model)}</span>
+        <span><Tip text="The model that made this forecast: LambdaMART over 33 facts, with the graph network and the code reader stacked in."><span className="term">{modelName(result.model)}</span></Tip></span>
         <span>revision <code>{result.revision.slice(0, 10)}</code></span>
-        <span>{result.files_considered} files considered</span>
+        <span>{result.files_considered} files considered<Info k="Candidate file" /></span>
         <span>
           seeds:{" "}
           {result.seeds.map((s) => (
@@ -164,9 +169,11 @@ function Results({ result, repo, changed }) {
         caption="Height = calibrated chance of needing a change; seeds shown at full height."
       />
       <div className="v5-set">
-        <strong>Inspection set ({result.inspection_set.files.length} files)</strong>
+        <strong>Files to check ({result.inspection_set.files.length})<Info k="Conformal inspection set" /></strong>
         <p>{result.inspection_set.statement}</p>
+        <Plain>Open the files marked <em className="set-demo">in set</em> before you ship. On fresh test projects, a list sized like this caught {inWords(1 - alpha)} of the files that really changed. Want fewer misses? Lower the “Allowed miss rate” above: the list gets longer.</Plain>
       </div>
+      <h4 className="list-title">Ranked files<span className="muted" style={{ marginLeft: 8, fontWeight: 400 }}>· click a row to see why</span></h4>
       <ol className="v5-list">
         {result.results.map((item, i) => (
           <li key={item.path} className={open === i ? "open" : ""}>
@@ -177,7 +184,7 @@ function Results({ result, repo, changed }) {
                 {item.is_test && <em>test</em>}
                 {item.in_inspection_set && <em className="set">in set</em>}
               </span>
-              <span className="v5-prob">
+              <span className="v5-prob" title={`Calibrated chance: ${inWords(item.probability)} files like this needed a change`}>
                 <span style={{ width: pct(item.probability) }} />
                 {pct(item.probability)}
               </span>
@@ -267,9 +274,11 @@ function Research({ research }) {
   );
 }
 
-export default function V5Lab({ repo: initialRepo, catalog }) {
+export default function V5Lab({ repo: initialRepo, catalog, mode: controlledMode }) {
   const [repo, setRepo] = useState(initialRepo || "");
-  const [mode, setMode] = useState("forecast");
+  const [innerMode, setMode] = useState("forecast");
+  const mode = controlledMode || innerMode;
+  const embedded = Boolean(controlledMode);
   const [status, setStatus] = useState(null);
   const [seeds, setSeeds] = useState([]);
   const [patch, setPatch] = useState("");
@@ -308,7 +317,7 @@ export default function V5Lab({ repo: initialRepo, catalog }) {
 
   return (
     <section className="v5-lab">
-      <div className="v5-head">
+      {!embedded && <div className="v5-head">
         <div>
           <span className="section-tag">EXPLAINABLE IMPACT</span>
           <h2>Which files will this change also need, and why?</h2>
@@ -328,77 +337,78 @@ export default function V5Lab({ repo: initialRepo, catalog }) {
             </ul>
           )}
         </div>
-      </div>
-      <div className="v5-controls">
-        <label>
+      </div>}
+      {embedded && status && !status.available && <div className="alert" role="alert"><strong>Models not trained</strong><span>The prediction models are missing in this workspace. Run the training step (see the README) and reload.</span></div>}
+      {(mode === "forecast" || mode === "check") && <div className="v5-controls">
+        {!embedded && <label>
           Repository
           <select value={repo} onChange={(e) => setRepo(e.target.value)}>
             {!repos.includes(repo) && repo && <option>{repo}</option>}
             {repos.map((r) => <option key={r}>{r}</option>)}
           </select>
-        </label>
+        </label>}
         <label>
-          Results
+          <span>Results to show<Info text="How many ranked files to list. Explanations are computed for the top 5." /></span>
           <select value={topK} onChange={(e) => setTopK(Number(e.target.value))}>
             {[5, 10, 20, 30].map((k) => <option key={k}>{k}</option>)}
           </select>
         </label>
         <label>
-          Allowed miss rate
+          <span>Allowed miss rate<Info k="Allowed miss rate" /></span>
           <select value={alpha} onChange={(e) => setAlpha(Number(e.target.value))}>
             {[0.1, 0.2, 0.3, 0.4, 0.5].map((a) => <option key={a} value={a}>{Math.round(a * 100)}% (inspection set)</option>)}
           </select>
         </label>
         <label>
-          Code encoder
+          <span>Code reader<Info text="Whether to use UniXcoder to compare what the code does. 'Off' is faster and uses history, structure and the graph network only." /></span>
           <select value={encoder} onChange={(e) => setEncoder(e.target.value)}>
             <option value="auto">UniXcoder (cached)</option>
             <option value="off">Off (history + structure + GNN)</option>
           </select>
         </label>
-      </div>
-      <div className="v5-tabs" role="tablist">
+      </div>}
+      {!embedded && <div className="v5-tabs" role="tablist">
         {[["forecast", "Forecast"], ["check", "Change check (diff)"], ["broke", "What broke this?"], ["hotspots", "Blast-radius map"], ["coupling", "Hidden coupling"], ["trust", "Why trust it"]].map(([key, label]) => (
           <button key={key} role="tab" aria-selected={mode === key} className={mode === key ? "active" : ""} onClick={() => setMode(key)}>
             {label}
           </button>
         ))}
-      </div>
+      </div>}
       {error && <div className="alert" role="alert"><strong>Action needed</strong><span>{error}</span><button onClick={() => setError("")} aria-label="Dismiss error">×</button></div>}
       {mode === "forecast" && (
         <>
           <SeedPicker repo={repo} seeds={seeds} setSeeds={setSeeds} />
           <button className="primary" disabled={busy || !seeds.length || !status?.available} onClick={() => run({ seeds })}>
-            {busy ? "Forecasting… (first run indexes history and embeds files)" : `Forecast impact of ${seeds.length || "…"} file${seeds.length === 1 ? "" : "s"}`}
+            {busy ? "Forecasting… (the first run on a project reads its history and code, so it takes longer)" : seeds.length ? `Forecast impact of ${seeds.length} file${seeds.length === 1 ? "" : "s"}` : "Add a file above to start"}
           </button>
-          <Results result={result} repo={repo} />
+          <Results result={result} repo={repo} alpha={alpha} />
         </>
       )}
       {mode === "check" && (
         <>
-          <p className="v5-muted">
+          {!embedded && <p className="v5-muted">
             Paste a unified diff (for example <code>git diff main</code>). Every changed Python file becomes a seed and
             already-changed files are never suggested.
-          </p>
+          </p>}
           <textarea className="v5-patch" value={patch} onChange={(e) => setPatch(e.target.value)} placeholder="diff --git a/src/app.py b/src/app.py" aria-label="Unified diff" />
           <button className="primary" disabled={busy || !patch.trim() || !status?.available} onClick={() => run({ patch })}>
             {busy ? "Checking…" : "Did this change forget something?"}
           </button>
-          <Results result={result} repo={repo} changed={patchFiles} />
+          <Results result={result} repo={repo} changed={patchFiles} alpha={alpha} />
         </>
       )}
-      {mode === "broke" && <Suspects repo={repo} />}
-      {mode === "hotspots" && <Hotspots repo={repo} />}
+      {mode === "broke" && <Suspects repo={repo} embedded={embedded} />}
+      {mode === "hotspots" && <Hotspots repo={repo} embedded={embedded} />}
       {mode === "coupling" && (
         <>
-          <p className="v5-muted">
+          {!embedded && <p className="v5-muted">
             Pairs of files that keep changing together although no import path links them within two steps.
             These hidden dependencies often point to duplicated logic or implicit contracts.
-          </p>
+          </p>}
           <button className="primary" disabled={busy || !repo} onClick={loadCoupling}>{busy ? "Mining history…" : "Find hidden coupling"}</button>
           {coupling && coupling.pairs.length > 0 && (
             <table className="v5-table">
-              <thead><tr><th>Files</th><th>Changed together</th><th>Confidence</th><th>Last together</th></tr></thead>
+              <thead><tr><Th text="The two files of the pair.">Files</Th><Th k="Co-change">Changed together</Th><Th text="When the first file changed, how often the second changed too (and the other way round).">How reliably</Th><Th text="Days since the last commit that changed both.">Last together</Th></tr></thead>
               <tbody>
                 {coupling.pairs.map((p) => (
                   <tr key={p.files.join("|")}>
@@ -411,6 +421,7 @@ export default function V5Lab({ repo: initialRepo, catalog }) {
               </tbody>
             </table>
           )}
+          {coupling && coupling.pairs.length > 0 && <Plain>Read the first row like this: these two files changed in the same commit {coupling.pairs[0].cochanges} times. When the first one changed, the second changed {pct(coupling.pairs[0].confidence[0])} of the time. Yet neither imports the other, so nothing in the code warns you that they belong together.</Plain>}
           {coupling && !coupling.pairs.length && <p className="v5-muted">No hidden coupling found ({coupling.definition}).</p>}
         </>
       )}

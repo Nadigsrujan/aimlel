@@ -1,6 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { modelName, protocolName } from "../labels.js";
 import { api } from "../api/client.js";
+import { GLOSSARY, Info, Plain } from "./Explain.jsx";
+
+const HEAD_HELP = {
+  "Recall@1": GLOSSARY["Recall@5"].replace("top 5", "top 1"), "Recall@5": GLOSSARY["Recall@5"], "Recall@10": GLOSSARY["Recall@10"], MRR: GLOSSARY.MRR,
+  "Macro Recall@5": GLOSSARY["Recall@5"], "Macro NDCG@10": GLOSSARY["NDCG@10"], "Macro Brier": GLOSSARY["Brier score"], "ECE (10 equal-mass bins)": GLOSSARY.ECE,
+  APFD: GLOSSARY.APFD, APFDc: "APFD adjusted for how long each test takes.", "Time to first failure": "Seconds until the first failing test runs. Lower is better.",
+  "Missed failures": "Failing tests that the order did not run within the time budget.", "Reviewed precision": "Of the suggestions reviewers checked, the share they confirmed.",
+  "Miss rate": GLOSSARY["Miss rate"], "Python peak": "Highest memory use of the Python process during the forecast.", Forecast: "Median time for one forecast.",
+  Propagation: "Median time to trace import propagation.", Baseline: "Test outcome before the patch.", Patched: "Test outcome after the patch.",
+};
 
 const fixed = (value, digits = 3) =>
   value === null || value === undefined ? "—" : Number(value).toFixed(digits);
@@ -21,6 +31,7 @@ function Table({ caption, head, rows }) {
             {head.map((cell) => (
               <th key={cell} scope="col">
                 {cell}
+                {HEAD_HELP[cell] && <Info text={HEAD_HELP[cell]} />}
               </th>
             ))}
           </tr>
@@ -246,12 +257,16 @@ export default function ResearchExtended() {
   return (
     <>
       <h3>Live verification: retries, stability and orderings</h3>
+      <Plain>Real tests were run several times, before and after a patch, to separate genuine failures from flaky ones. Then different test orders were compared: a good order runs the failing tests first, so problems show up sooner.</Plain>
       <LiveRuntime value={values["runtime-live"]} />
       <h3>Measured performance</h3>
+      <Plain>How long the tool takes on real projects, measured on this machine. Seconds per forecast, and peak memory.</Plain>
       <Performance value={values.performance} />
       <h3>Outcome feedback error analysis</h3>
+      <Plain>When people mark suggestions as right, wrong or missed, the counts appear here, grouped to show where the tool tends to make mistakes.</Plain>
       <Feedback value={values.feedback} />
-      <h3>Preregistered exploratory experiments</h3>
+      <h3>Preregistered exploratory experiments<Info k="Preregistration" /></h3>
+      <Plain>Four extra ideas, each with a rule written in advance for whether it would be adopted. Calibration (E1) passed and is used in the final model; the others are reported even where they did not pass.</Plain>
       <V4 value={values.v4} />
     </>
   );

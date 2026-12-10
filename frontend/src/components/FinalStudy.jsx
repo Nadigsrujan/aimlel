@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { modelName } from "../labels.js";
+import { Bars, Info, PairBars, Plain, Term, Th, inWords } from "./Explain.jsx";
 
 const percent = (value) => `${(100 * value).toFixed(1)}%`;
 const interval = (value) =>
@@ -44,11 +45,11 @@ export default function FinalStudy() {
     ...Object.entries(report.leave_one_out || {}),
   ];
   return (
-    <section className="final-study">
+    <section className="final-study card" id="stage1-test">
       <div className="section-heading">
         <div>
-          <span className="section-tag">FROZEN / UNSEEN PROJECTS</span>
-          <h3>The held-out result.</h3>
+          <span className="section-tag">STAGE 1 · FROZEN TEST ON UNSEEN PROJECTS</span>
+          <h3>Stage 1 · held-out test<Info k="Held-out projects" /></h3>
         </div>
         <span
           className={`study-outcome ${report.success_gate_met ? "met" : "unmet"}`}
@@ -63,15 +64,19 @@ export default function FinalStudy() {
         repository-macro metrics. The gate requires gains in both Recall@5 and
         NDCG@10 over the validation-selected baseline.
       </p>
+      <Plain>
+        The first model ({modelName("heterogeneous")}) found {inWords(report.macro.heterogeneous.recall_at_5)} real files in its top 5, against {inWords(report.macro[baseline].recall_at_5)} for the best simple rule ({modelName(baseline)}).
+        {report.success_gate_met ? " That passed the pre-set bar." : " That did not pass the pre-set bar, so later stages tried other designs: LambdaMART in Stage 2, and the stacked model in the final study."}
+      </Plain>
       <div className="study-table">
         <table>
           <thead>
             <tr>
-              <th>Frozen system</th>
-              <th>Recall@5</th>
-              <th>95% interval</th>
-              <th>NDCG@10</th>
-              <th>Candidate ceiling</th>
+              <Th>Frozen system</Th>
+              <Th k="Recall@5">Recall@5</Th>
+              <Th k="95% confidence interval">95% interval</Th>
+              <Th k="NDCG@10">NDCG@10</Th>
+              <Th k="Candidate ceiling">Candidate ceiling</Th>
             </tr>
           </thead>
           <tbody>
@@ -91,66 +96,18 @@ export default function FinalStudy() {
           </tbody>
         </table>
       </div>
-      <h4>Across repositories</h4>
-      <div className="study-table">
-        <table>
-          <thead>
-            <tr>
-              <th>Project</th>
-              <th>Fusion Recall@5</th>
-              <th>Baseline Recall@5</th>
-              <th>Fusion NDCG@10</th>
-            </tr>
-          </thead>
-          <tbody>
-            {projects.map((repo) => (
-              <tr key={repo}>
-                <th>{repo}</th>
-                <td>
-                  {percent(
-                    report.per_repository.heterogeneous[repo].recall_at_5,
-                  )}
-                </td>
-                <td>
-                  {percent(report.per_repository[baseline][repo].recall_at_5)}
-                </td>
-                <td>
-                  {report.per_repository.heterogeneous[repo].ndcg_at_10.toFixed(
-                    3,
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <h4>Across projects<Info text="Recall@5 per held-out project: the learned model against the best rule." /></h4>
+      <PairBars a="GraphSAGE fusion" b={modelName(baseline)}
+        rows={projects.map((repo) => ({ label: repo, a: report.per_repository.heterogeneous[repo].recall_at_5, b: report.per_repository[baseline][repo].recall_at_5 }))} />
       {!!ablations.length && (
         <>
-          <h4>Evidence contribution</h4>
+          <h4>Evidence contribution<Info k="Ablation" /></h4>
           <p className="result-note">
             Single-channel and channel-removal models use the same held-out
             queries and candidate pools.
           </p>
-          <div className="study-table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Ablation</th>
-                  <th>Recall@5</th>
-                  <th>NDCG@10</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ablations.map(([name, values]) => (
-                  <tr key={name}>
-                    <th>{name.replace(/-/g, " ")}</th>
-                    <td>{percent(values.recall_at_5)}</td>
-                    <td>{values.ndcg_at_10.toFixed(3)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Bars max={1} rows={[["heterogeneous", report.macro.heterogeneous], ...ablations].map(([name, values]) => ({ key: name, label: name === "heterogeneous" ? "Full model (all evidence)" : modelName(name).replace(/-/g, " "), value: values.recall_at_5, note: `NDCG@10 ${values.ndcg_at_10.toFixed(3)}` }))} />
+          <Plain>Each bar is the model with some evidence removed or kept alone. If removing a kind of evidence makes the bar shorter than the full model, that evidence was pulling its weight.</Plain>
           {typeof report.channel_removal_gate_met === "boolean" && (
             <p className="result-note">
               {report.channel_removal_gate_met
@@ -162,7 +119,7 @@ export default function FinalStudy() {
       )}
       {(report.swebench || report.bugsinpy) && (
         <>
-          <h4>Exploratory external cases</h4>
+          <h4>Exploratory external cases<Info text="Extra checks on public bug datasets (SWE-bench Verified, BugsInPy). Exploratory only: not part of the pass/fail decision." /></h4>
           <p className="result-note">
             A known changed file is the seed. These checks measure file ranking,
             not issue repair or benchmark test-suite reproduction.
@@ -200,7 +157,7 @@ export default function FinalStudy() {
       )}
       {report.calibration && (
         <details>
-          <summary>Calibration diagnostic · held-out pairs</summary>
+          <summary>Calibration diagnostic · held-out pairs <Info k="Calibration" /></summary>
           <p>
             Validation-fitted calibrator, assessed on held-out pairs. AP{" "}
             {report.calibration.average_precision.toFixed(4)} · Brier{" "}
@@ -214,10 +171,10 @@ export default function FinalStudy() {
             <table>
               <thead>
                 <tr>
-                  <th>Probability bin</th>
-                  <th>Pairs</th>
-                  <th>Mean calibrated estimate</th>
-                  <th>Observed frequency</th>
+                  <Th text="A band of predicted chances, e.g. 0.1–0.2.">Probability bin</Th>
+                  <Th text="How many (seed, file) pairs fell in this band.">Pairs</Th>
+                  <Th text="The average chance the model stated for pairs in this band.">Mean calibrated estimate</Th>
+                  <Th text="How often those pairs really changed together. Close to the estimate = well calibrated.">Observed frequency</Th>
                 </tr>
               </thead>
               <tbody>
@@ -255,12 +212,12 @@ export default function FinalStudy() {
             <table>
               <thead>
                 <tr>
-                  <th>Comparator</th>
-                  <th>Recall@5</th>
-                  <th>Recall@10</th>
-                  <th>MAP@10</th>
-                  <th>NDCG@10</th>
-                  <th>MRR</th>
+                  <Th>Comparator</Th>
+                  <Th k="Recall@5">Recall@5</Th>
+                  <Th k="Recall@10">Recall@10</Th>
+                  <Th k="MAP@10">MAP@10</Th>
+                  <Th k="NDCG@10">NDCG@10</Th>
+                  <Th k="MRR">MRR</Th>
                 </tr>
               </thead>
               <tbody>

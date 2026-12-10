@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "../api/client.js";
 import { CodeMetropolis } from "./Lazy3D.jsx";
+import { Info, Plain, Term, Th, inWords } from "./Explain.jsx";
 
 const pct = (v, d = 0) => (v == null ? "—" : `${(v * 100).toFixed(d)}%`);
 const enc = encodeURIComponent;
@@ -44,14 +45,19 @@ export function BlastRadius({ result }) {
   if (!b) return null;
   return (
     <div className="insight-blast" aria-label="Blast radius">
-      <div><strong>{b.expected_files.toFixed(1)}</strong><span>other files expected to change</span></div>
-      <div><strong>{b.likely_files}</strong><span>likely (chance ≥ 50%)</span></div>
-      <div><strong>{b.possible_files}</strong><span>possible (chance ≥ 20%)</span></div>
-      <div><strong>{b.inspection_files}</strong><span>to inspect for the miss-rate target</span></div>
+      <div><strong>{b.expected_files.toFixed(1)}</strong><span>other files expected to change<Info k="Blast radius" /></span></div>
+      <div><strong>{b.likely_files}</strong><span>likely (chance ≥ 50%)<Info text="More likely than not to need a change." /></span></div>
+      <div><strong>{b.possible_files}</strong><span>possible (chance ≥ 20%)<Info text="At least 1 in 5 chance of needing a change." /></span></div>
+      <div><strong>{b.inspection_files}</strong><span>files to check<Info k="Conformal inspection set" /></span></div>
       <p className="v5-caption">
         The expected count is the sum of the calibrated chances over all {b.candidates} candidate files. Adding
         chances is valid only because they are calibrated; treat it as an average over many similar changes.
       </p>
+      <Plain>
+        Expect this change to ripple into about {Math.round(b.expected_files)} other file{Math.round(b.expected_files) === 1 ? "" : "s"}.
+        {b.likely_files ? ` ${b.likely_files} of them are more likely than not.` : " No single file is more likely than not, so the impact is spread out."} To
+        stay within your chosen miss rate, check the {b.inspection_files} files marked “in set” below.
+      </Plain>
     </div>
   );
 }
@@ -165,7 +171,7 @@ export function Precedents({ repo, result, changed }) {
     <section className="insight-precedents">
       {hints.length > 0 && (
         <div className="insight-hints">
-          <h4>Often changed in similar past changes, but not in yours</h4>
+          <h4>Often changed in similar past changes, but not in yours<Info text="Files (any type, including docs and config) that were edited in most of the past commits most similar to yours, but are not in your change." /></h4>
           <ul>
             {hints.slice(0, 6).map((h) => (
               <li key={h.path}>
@@ -179,7 +185,8 @@ export function Precedents({ repo, result, changed }) {
           <p className="v5-caption">Includes docs, changelogs and config, which the forecast model does not rank.</p>
         </div>
       )}
-      <h4>How was this done before?</h4>
+      <h4>How was this done before?<Info k="Precedent" /></h4>
+      <Plain>These are real earlier commits that changed the same file(s) as you. Files shown in amber are also in your forecast, which is independent evidence that the prediction is sensible. Click a commit to read its actual diff.</Plain>
       {data.precedents.length === 0 && (
         <p className="v5-muted">No past commit changed these files together with other files ({data.candidates} examined).</p>
       )}
@@ -210,7 +217,7 @@ export function Precedents({ repo, result, changed }) {
   );
 }
 
-export function Hotspots({ repo }) {
+export function Hotspots({ repo, embedded }) {
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -222,10 +229,10 @@ export function Hotspots({ repo }) {
   }
   return (
     <>
-      <p className="v5-muted">
+      {!embedded && <p className="v5-muted">
         Which files have the biggest blast radius? Measured from history alone, without picking a seed: how many
         different files have repeatedly changed together with each file.
-      </p>
+      </p>}
       <button className="primary" disabled={busy || !repo} onClick={load}>{busy ? "Measuring…" : "Map the blast radius"}</button>
       {error && <p className="v5-note">{error}</p>}
       {data && (
@@ -238,7 +245,7 @@ export function Hotspots({ repo }) {
             caption="Height = reach, scaled to the largest in the repository."
           />
           <table className="v5-table">
-            <thead><tr><th>File</th><th>Reach</th><th>Typical files per change</th><th>Commits</th><th>Most frequent partners</th></tr></thead>
+            <thead><tr><Th>File</Th><Th text="How many different files have repeatedly changed together with this one. The bar compares it with the file that has the largest reach.">Reach</Th><Th text="When this file changes, how many other files usually change in the same commit.">Typical files per change</Th><Th text="How many commits changed this file.">Commits</Th><Th text="The files that most often change together with it.">Most frequent partners</Th></tr></thead>
             <tbody>
               {data.top.map((r) => (
                 <tr key={r.path}>
@@ -254,6 +261,10 @@ export function Hotspots({ repo }) {
             </tbody>
           </table>
           <p className="v5-caption">{data.definition}. {data.files} files at revision {data.revision.slice(0, 10)}.</p>
+          <Plain>
+            The top file, <code>{data.top[0]?.path}</code>, has changed together with {data.top[0]?.reach} different files. When it changes, about {data.top[0]?.typical_followers.toFixed(0)} other files usually change in the same commit.
+            Treat the files at the top of this list as high-risk: change them carefully, review them closely, and make sure they are well tested.
+          </Plain>
         </>
       )}
     </>
@@ -284,7 +295,7 @@ function Timeline({ suspects, selected, onSelect }) {
   );
 }
 
-export function Suspects({ repo }) {
+export function Suspects({ repo, embedded }) {
   const [targets, setTargets] = useState([]);
   const [trace, setTrace] = useState("");
   const [good, setGood] = useState("");
@@ -303,11 +314,11 @@ export function Suspects({ repo }) {
   const chosen = data?.suspects.find((s) => s.sha === selected) || data?.suspects[0];
   return (
     <>
-      <p className="v5-muted">
+      {!embedded && <p className="v5-muted">
         Something broke. Name the failing file or test, or paste a stack trace, and the recent commits are ranked by
         how likely they are to have affected it. The forecast model is run backwards: for each shortlisted commit it
         estimates the chance that the failing file needed a change alongside that commit.
-      </p>
+      </p>}
       <SeedPicker repo={repo} seeds={targets} setSeeds={setTargets} label="Search the failing file"
         placeholder="Search the failing file or test…" />
       <textarea className="v5-patch insight-trace" value={trace} onChange={(e) => setTrace(e.target.value)}
@@ -337,6 +348,11 @@ export function Suspects({ repo }) {
             <span>revision <code>{data.revision.slice(0, 10)}</code></span>
           </div>
           <Timeline suspects={data.suspects} selected={chosen?.sha} onSelect={setSelected} />
+          <Plain>
+            Each bar is one recent commit, oldest on the left. Taller means more suspicious. Amber bars changed the failing file directly;
+            green bars were scored by the model; grey bars only got the quick history-and-imports score. The list below is sorted from most to least suspicious.
+            The top suspect is <b>{data.suspects[0]?.subject}</b>. Confirm it with the <Term t="git bisect" /> commands at the end.
+          </Plain>
           <p className="v5-caption">
             <span className="insight-key direct" /> changed the failing file
             <span className="insight-key model" /> model chance
@@ -361,7 +377,7 @@ export function Suspects({ repo }) {
                       {s.file_count > s.files.length ? ` and ${s.file_count - s.files.length} more` : ""}</p>
                     {s.links.length > 0 && (
                       <table className="v5-table">
-                        <thead><tr><th>Changed file</th><th>Failing file</th><th>Co-change confidence</th><th>Import steps</th></tr></thead>
+                        <thead><tr><Th text="A file this commit changed.">Changed file</Th><Th text="The file or test that is failing.">Failing file</Th><Th text="When the changed file changed in the past, how often the failing file changed too.">Co-change confidence</Th><Th text="How many import links separate the two files (fewer = closer).">Import steps</Th></tr></thead>
                         <tbody>
                           {s.links.map((l) => (
                             <tr key={l.from + l.to}>

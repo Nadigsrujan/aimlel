@@ -4,7 +4,7 @@
 
 You do not need to reinstall packages, re-download repositories or train the model each time.
 
-**Easiest:** open the project folder and double-click **START_NEURAL_CARTOGRAPHER.cmd**. It starts the local server and opens your default browser. If the application is already running, it opens the existing instance instead of creating a duplicate server.
+**Easiest:** open the project folder and double-click **START_NEURAL_CARTOGRAPHER.cmd**. It starts the local server and opens your default browser. If the latest version is already running, it opens that instance instead of creating a duplicate server. If an older version (or another folder's copy) is running, the latest version starts on the next free port and the launcher says which one.
 
 **PowerShell:** open a terminal and run:
 
@@ -21,13 +21,13 @@ The one server serves both the API and the already-built frontend. There is no n
 
 ## If port 8080 is busy
 
-If this project's server is already running, the launcher reports its URL. To run a separate instance on another port:
+If this project's latest version is already running, the launcher reports its URL. If port 8080 is held by an older version or by another program, the launcher picks the next free port by itself and prints it. To choose the port yourself:
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\run_local.py --port 8081 --open
 ```
 
-Use [http://127.0.0.1:8081](http://127.0.0.1:8081) for that instance. If an unrelated application occupies the requested port, choose another port rather than stopping unfamiliar processes.
+Use [http://127.0.0.1:8081](http://127.0.0.1:8081) for that instance. The launcher never stops a server or another program; stop an old Neural Cartographer window yourself with Ctrl+C when you no longer need it.
 
 The direct compatibility command also works:
 

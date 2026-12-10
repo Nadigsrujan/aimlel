@@ -24,9 +24,12 @@ const pages = [
   "Repositories & Jobs",
   "Settings & Provenance",
 ];
-export default function Observatory({ repo, onJobs, onResearch }) {
-  const [page, setPage] = useState("Command Deck"),
-    [graph, setGraph] = useState(null),
+export default function Observatory({ repo, onJobs, onResearch, page: controlledPage, onPage }) {
+  const [innerPage, setInnerPage] = useState("Command Deck");
+  const controlled = controlledPage != null;
+  const page = controlled ? controlledPage : innerPage;
+  const setPage = controlled ? (p) => onPage?.(p) : setInnerPage;
+  const [graph, setGraph] = useState(null),
     [selected, setSelected] = useState(""),
     [query, setQuery] = useState(""),
     [seeds, setSeeds] = useState([]),
@@ -288,7 +291,7 @@ export default function Observatory({ repo, onJobs, onResearch }) {
   }
   return (
     <div className="observatory">
-      <nav className="observatory-tabs" aria-label="Observatory sections">
+      {!controlled && <nav className="observatory-tabs" aria-label="Observatory sections">
         {pages.map((p) => (
           <button
             key={p}
@@ -302,13 +305,13 @@ export default function Observatory({ repo, onJobs, onResearch }) {
           </button>
         ))}
         <button onClick={onResearch}>Research Bench ↗</button>
-      </nav>
+      </nav>}
       {error && (
         <p className="alert" role="alert">
           {error}
         </p>
       )}
-      <div className="observatory-heading">
+      {!controlled && <div className="observatory-heading">
         <div>
           <span className="section-tag">NEURAL CARTOGRAPHER / OBSERVATORY</span>
           <h2>{page}</h2>
@@ -322,7 +325,7 @@ export default function Observatory({ repo, onJobs, onResearch }) {
         <span className="snapshot-badge">
           FILE-LEVEL MODEL · SOURCE-LEVEL INSPECTION
         </span>
-      </div>
+      </div>}
       {graph && (
         <>
           <div className="command-rail">

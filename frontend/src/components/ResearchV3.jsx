@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { modelName } from "../labels.js";
+import { modelName, systemKind } from "../labels.js";
+import { Bars, Card, Info, Plain, Term, Th, inWords } from "./Explain.jsx";
 import ResearchExtended from "./ResearchExtended.jsx";
 import { api } from "../api/client.js";
 
@@ -14,26 +15,7 @@ function Holdout({ report }) {
         {report.queries} queries across{" "}
         {Object.keys(report.file.per_repository).length} held-out repositories.
       </p>
-      <div className="v3-table">
-        <table>
-          <thead>
-            <tr>
-              <th>System</th>
-              <th>File Recall@5</th>
-              <th>File NDCG@10</th>
-            </tr>
-          </thead>
-          <tbody>
-            {Object.entries(report.file.macro).map(([name, metrics]) => (
-              <tr key={name}>
-                <th scope="row">{modelName(name)}</th>
-                <td>{percent(metrics.recall_at_5)}</td>
-                <td>{metrics.ndcg_at_10.toFixed(3)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <Bars max={1} rows={Object.entries(report.file.macro).sort((a, b) => b[1].recall_at_5 - a[1].recall_at_5).map(([name, metrics]) => ({ key: name, label: modelName(name), value: metrics.recall_at_5, note: `NDCG@10 ${metrics.ndcg_at_10.toFixed(3)}`, tone: systemKind(name) }))} />
       <p>
         Change-aware minus seed-only Recall@5 was{" "}
         {(difference.difference * 100).toFixed(1)} percentage points. The paired
@@ -41,6 +23,10 @@ function Holdout({ report }) {
         {difference.ci_95.map((value) => (100 * value).toFixed(1)).join(" to ")}{" "}
         percentage points.
       </p>
+      <Plain>
+        “Change-aware” models also look at <i>what</i> was edited inside the seed file, not just which file. Here that changed Recall@5 by {(difference.difference * 100).toFixed(1)} points;
+        {difference.ci_95[0] > 0 ? " the whole interval is above zero, so the extra information helped." : " the interval includes zero, so the benefit was not proven and the idea was not carried into the final model."}
+      </Plain>
       <p>
         Symbol labels were available for {report.symbol_evaluable_queries}{" "}
         queries. The symbol scan retrieved {report.symbol_retrieved_labels} of{" "}
@@ -105,8 +91,9 @@ export default function ResearchV3() {
     };
   }, []);
   return (
-    <section className="analysis-panel v3-panel">
-      <h3>Frozen baseline study</h3>
+    <section className="v3-panel">
+      <Card title="Stage 2 · frozen baseline study" info="Freeze" sub="Twelve ranking methods, frozen first, then tested once on fresh projects" className="anchor">
+      <span id="stage2" />
       {error && <p role="alert">{error}</p>}
       {data && (
         <>
@@ -117,28 +104,15 @@ export default function ResearchV3() {
               ? "The preregistered gate was met."
               : "The preregistered gate was not met."}
           </p>
-          <div className="v3-table">
-            <table>
-              <thead>
-                <tr>
-                  <th>System</th>
-                  <th>Macro Recall@5</th>
-                  <th>Macro NDCG@10</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.entries(data.macro)
-                  .sort(([, a], [, b]) => b.recall_at_5 - a.recall_at_5)
-                  .map(([name, row]) => (
-                    <tr key={name}>
-                      <th scope="row">{modelName(name)}</th>
-                      <td>{(100 * row.recall_at_5).toFixed(1)}%</td>
-                      <td>{row.ndcg_at_10.toFixed(3)}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
+          <div className="chart-head"><span>Recall@5<Info k="Recall@5" /></span><span className="legend"><span className="sw learned" />learned models<span className="sw rule" />simple rules</span></div>
+          <Bars max={1} highlight={data.choice.primary}
+            rows={Object.entries(data.macro).sort(([, a], [, b]) => b.recall_at_5 - a.recall_at_5).map(([name, row]) => ({ key: name, label: modelName(name), value: row.recall_at_5, note: `NDCG@10 ${row.ndcg_at_10.toFixed(3)}`, tone: systemKind(name) }))} />
+          <Plain>
+            Each bar is one method, scored on {data.queries} commits from projects it never saw; longer is better. The learned ranker chosen in advance, {modelName(data.choice.primary)},
+            found {inWords(data.macro[data.choice.primary].recall_at_5)} real files in its top 5 ({(100 * data.macro[data.choice.primary].recall_at_5).toFixed(1)}%), against {(100 * data.macro[data.choice.baseline].recall_at_5).toFixed(1)}% for the
+            best rule, {modelName(data.choice.baseline)}. {data.pre_registered_gate.met ? "The gap passed the pre-set statistical test, so learning to rank became the core of the final model." : "The gap did not pass the pre-set test."}
+            Random picking finds only {(100 * (data.macro["random-v1"]?.recall_at_5 ?? 0)).toFixed(1)}%, which shows how hard the task is.
+          </Plain>
           <details>
             <summary>Evaluation revisions and freeze</summary>
             <p>
@@ -159,6 +133,13 @@ export default function ResearchV3() {
           </details>
         </>
       )}
+      </Card>
+      <Card title="Stage 3 · change-aware and symbol pilots" sub="Ideas tried on development data, then checked on fresh projects" className="anchor">
+      <span id="stage3" />
+      <Plain>
+        These pilots asked whether the tool could do better by reading <i>what</i> changed inside the seed file (a “change-aware” model), and whether it could
+        point to individual functions and classes instead of whole files. “Validation” numbers are from development projects only; the fresh-project check comes after.
+      </Plain>
       <h3>Change-aware development pilot</h3>
       {pilot && <p>{pilot.status}</p>}
       {pilot?.validation_macro_recall_at_5 && (
@@ -204,9 +185,16 @@ export default function ResearchV3() {
       ) : (
         <p>{more.symbols?.status}</p>
       )}
-      <h3>Change-aware fresh-project evaluation</h3>
+      <h3>Change-aware fresh-project evaluation<Info k="Held-out projects" /></h3>
       <Holdout report={more.holdout} />
-      <h3>Controlled runtime verification</h3>
+      </Card>
+      <Card title="Stage 4 · checks beyond ranking" sub="Running real tests, speed, user feedback and exploratory experiments" className="anchor">
+      <span id="stage4" />
+      <Plain>
+        Ranking files is only useful if it holds up in practice. These checks run real test suites in a sandbox, time the tool on real projects, collect
+        reviewer feedback on forecasts, and record extra experiments that were tried and judged by pre-set adoption rules.
+      </Plain>
+      <h3>Controlled runtime verification<Info text="A small project with known bugs, where the tests were actually run before and after a patch to see which ones fail." /></h3>
       {more["runtime-fixture"]?.outcomes ? (
         <ul>
           {Object.entries(more["runtime-fixture"].outcomes)
@@ -220,7 +208,7 @@ export default function ResearchV3() {
       ) : (
         <p>{more["runtime-fixture"]?.status}</p>
       )}
-      <h3>Local file forecast reviews</h3>
+      <h3>Local file forecast reviews<Info text="Counts of forecasts saved on this machine and how reviewers judged them." /></h3>
       {more.reviews?.counts && Object.keys(more.reviews.counts).length ? (
         <ul>
           {Object.entries(more.reviews.counts).map(([kind, count]) => (
@@ -236,6 +224,7 @@ export default function ResearchV3() {
         </p>
       )}
       <ResearchExtended />
+      </Card>
     </section>
   );
 }

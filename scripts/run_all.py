@@ -3,15 +3,18 @@
 Steps, each skipped when already done:
   1. Python packages: installed into .venv from the pinned requirements (uses uv if present, else pip).
   2. Frontend packages: npm ci when frontend/node_modules is missing or older than package-lock.json.
-  3. Frontend build: npm run build when any frontend source is newer than frontend/dist.
+  3. Frontend build: npm run build when the frontend sources differ from the ones the build was made from
+     (a content fingerprint, so edits, pulls, merges and deleted files are all caught).
   4. Optional --test: backend unit tests, frontend tests and a production build.
-  5. Start the server (reuses a healthy running one) and open the browser.
+  5. Start the server and open the browser. A server already running is reused only if it serves this
+     folder's latest build and code; otherwise this version starts on the next free port.
 
 It never trains models, re-ingests repositories or edits the frozen study files.
 Usage: run.cmd [--test] [--no-open] [--port 8080] [--setup-only] [--dry-run]
 """
 
 import argparse
+import hashlib
 import importlib.util
 import os
 from pathlib import Path
@@ -56,16 +59,18 @@ def python_packages(dry):
             run([sys.executable, "-m", "pip", "install", "-r", requirements], dry)
 
 
-def newest(paths):
-    stamp = 0.0
+def fingerprint(paths):
+    """SHA-256 over every source file's relative path and bytes."""
+    digest = hashlib.sha256()
+    files = []
     for path in paths:
         if path.is_file():
-            stamp = max(stamp, path.stat().st_mtime)
+            files.append(path)
         elif path.is_dir():
-            for item in path.rglob("*"):
-                if item.is_file():
-                    stamp = max(stamp, item.stat().st_mtime)
-    return stamp
+            files.extend(p for p in path.rglob("*") if p.is_file() and not p.name.endswith((".test.js", ".DS_Store")))
+    for item in sorted(files, key=lambda p: p.relative_to(FRONTEND).as_posix()):
+        digest.update(item.relative_to(FRONTEND).as_posix().encode() + b"\0" + item.read_bytes() + b"\0")
+    return digest.hexdigest()
 
 
 def frontend(dry, force_build=False):
@@ -76,7 +81,10 @@ def frontend(dry, force_build=False):
     needs_install = not modules.is_file() or (lock.is_file() and lock.stat().st_mtime > modules.stat().st_mtime)
     sources = [FRONTEND / "src", FRONTEND / "public", FRONTEND / "index.html", FRONTEND / "package.json",
                FRONTEND / "vite.config.js"]
-    needs_build = force_build or not built.is_file() or newest(sources) > built.stat().st_mtime
+    stamp = FRONTEND / "dist/.source-fingerprint"
+    current = fingerprint(sources)
+    recorded = stamp.read_text().strip() if stamp.is_file() else ""
+    needs_build = force_build or not built.is_file() or recorded != current
     if not (needs_install or needs_build):
         say("Frontend: build is up to date")
         return
@@ -88,8 +96,10 @@ def frontend(dry, force_build=False):
     if needs_install:
         say("Frontend packages: installing")
         run([npm, "ci"], dry, cwd=FRONTEND)
-    say("Frontend: building")
+    say("Frontend: building the latest version" if recorded else "Frontend: building")
     run([npm, "run", "build"], dry, cwd=FRONTEND)
+    if not dry:
+        stamp.write_text(current + "\n")
 
 
 def tests(dry):
