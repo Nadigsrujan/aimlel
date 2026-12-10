@@ -9,6 +9,8 @@ import ScenarioTwins from "./ScenarioTwins.jsx";
 import CandidateReview from "./CandidateReview.jsx";
 import FeedbackPanel from "./FeedbackPanel.jsx";
 import { buildPlan, toHtml, toJson, toMarkdown } from "../v3/plan.js";
+import { Info, Plain, Term } from "./Explain.jsx";
+import { demoDefaults } from "../demo.js";
 
 const operations = [
   ["add_required_parameter", "Add a required parameter"],
@@ -223,6 +225,14 @@ export default function ChangeWorkbench({
   const [classified, setClassified] = useState(false);
   const [reviewed, setReviewed] = useState(false);
   const [exported, setExported] = useState(false);
+  // Preselect the demo function when the project has one, so "Forecast change" works straight away.
+  useEffect(() => {
+    let live = true;
+    demoDefaults(repo).then((d) => {
+      if (live && d.symbol && path === d.seed && graph.nodes.some((n) => n.path === path && n.qualified_name === d.symbol)) setSymbol((v) => v || d.symbol);
+    });
+    return () => { live = false; };
+  }, [repo, path]);
   const symbols = graph.nodes.filter(
     (node) => node.path === path && node.kind !== "file" && node.qualified_name,
   );
@@ -305,10 +315,15 @@ export default function ChangeWorkbench({
   return (
     <section className="analysis-panel v3-panel">
       <h3>Change Intelligence</h3>
-      <p>
-        Inspect a proposal against the pinned revision and compare the
-        change-aware pilot with the frozen LambdaMART baseline.
-      </p>
+      <Plain>
+        Describe a planned change and see where it lands, down to single functions. An example is filled in:{" "}
+        <b>{readable(operation)}</b> on <code>{symbol || symbols[0]?.qualified_name || "a function"}</code> in <code>{path || "a file"}</code>.
+        Three buttons: <b>Inspect</b> checks what kind of change it is; <b>Trace static relationships</b> follows the code's own calls
+        and imports outward from it; <b>Forecast change</b> ranks the files and functions likely to need edits, with tests to run and
+        an exportable plan. This page uses an experimental <Term t="Change-aware ranker">change-aware model</Term> (Stage 3); it did not
+        beat the plain ranker on files, so each result is shown next to the plain ranker's rank for comparison. Its function-level
+        ranking did beat static analysis on the development projects (21.9% against 11.0%).
+      </Plain>
       <DemoGuide
         state={{
           mode,
@@ -344,7 +359,7 @@ export default function ChangeWorkbench({
       />
       <fieldset disabled={Boolean(busy)} className="v3-fields">
         <label>
-          Input mode{" "}
+          <span>Input mode<Info text="How to describe the change: pick an operation on a function (hypothetical), describe it in words (intent), paste a real git diff (patch), or paste the whole new file (replacement source)." /></span>{" "}
           <select
             value={mode}
             onChange={(event) => {
@@ -378,7 +393,7 @@ export default function ChangeWorkbench({
         {mode === "hypothesis" ? (
           <>
             <label>
-              Symbol{" "}
+              <span>Symbol<Info text="The function, method or class you plan to change. Names are written Class::method." /></span>{" "}
               <select
                 value={symbol || symbols[0]?.qualified_name || ""}
                 onChange={(event) => setSymbol(event.target.value)}
@@ -394,7 +409,7 @@ export default function ChangeWorkbench({
               </select>
             </label>
             <label>
-              Proposed operation{" "}
+              <span>Proposed operation<Info text="The kind of edit. Different edits ripple differently: adding a required parameter breaks every caller, while changing a default value usually does not." /></span>{" "}
               <select
                 value={operation}
                 onChange={(event) => setOperation(event.target.value)}
@@ -423,7 +438,7 @@ export default function ChangeWorkbench({
           </label>
         )}
         <label>
-          Compare a feature intervention{" "}
+          <span>Compare a feature intervention<Info k="Feature intervention" /></span>{" "}
           <select
             value={mask}
             onChange={(event) => setMask(event.target.value)}
@@ -498,6 +513,10 @@ export default function ChangeWorkbench({
       {preview && (
         <>
           <h4>Detected change events</h4>
+          <Plain>
+            What the tool understood about the change: which function or class is affected, what kind of change it is, and how sure the
+            code comparison is. Line numbers show where the code was before and after.
+          </Plain>
           <p className="result-note">
             <code>{preview.revision.slice(0, 12)}</code> · Source preview only
           </p>
@@ -544,7 +563,12 @@ export default function ChangeWorkbench({
       )}
       {propagation && (
         <>
-          <h4>Static propagation</h4>
+          <h4>Static propagation<Info k="Static propagation" /></h4>
+          <Plain>
+            Starting from the changed code, the diagram follows real calls, imports and inheritance one step at a time (press
+            <b> Play</b> or move the depth slider, up to 3 steps). These are certain links in the code, but they miss hidden links such as
+            files that only change together by habit; the learned ranking adds those.
+          </Plain>
           <p className="result-note">
             {propagation.files_scanned} of {propagation.eligible_files} files
             scanned. Paths are resolved source relationships.
@@ -643,6 +667,11 @@ export default function ChangeWorkbench({
       {result && (
         <>
           <h4>Learned file rankings</h4>
+          <Plain>
+            Files ranked by the change-aware model, best first. The last column gives the same file's rank from the plain ranker that
+            only knows the changed file, not the kind of edit; when the two agree, you can be more confident. Click a file to see its
+            score, its model inputs and the functions inside it.
+          </Plain>
           <p>
             {result.candidate_count} eligible files · {result.model.status} ·{" "}
             <code>{result.model.feature_schema}</code>
@@ -657,6 +686,11 @@ export default function ChangeWorkbench({
             selected={candidate}
             choose={setCandidate}
           />
+          <Plain>
+            <b>Compare the repository maps</b> (below) shows two code cities side by side with a shared camera. For a real patch, the
+            right one is the project rebuilt in memory after the change, with a table of the classes and functions added, removed or
+            changed. Nothing on disk is modified.
+          </Plain>
           <ScenarioTwins
             graph={graph}
             forecast={result}
@@ -690,7 +724,7 @@ export default function ChangeWorkbench({
             )}
           {!!result.intervention && (
             <>
-              <h4>Feature intervention</h4>
+              <h4>Feature intervention<Info k="Feature intervention" /></h4>
               <p className="result-note">
                 True inference with selected inputs set to zero. The original
                 training and weights still apply.
@@ -744,6 +778,10 @@ export default function ChangeWorkbench({
             </p>
           )}
           <ModelDetails candidate={selected} model={result.model} />
+          {selected && result.id && <Plain>
+            Below: <b>Review this file suggestion</b> lets you mark whether the suggestion was right, and <b>Outcome feedback</b> lists
+            your notes. Feedback stays on this computer and is only used for error analysis, never to train the model.
+          </Plain>}
           {selected && result.id && (
             <CandidateReview
               key={result.id + selected.path}
@@ -758,10 +796,18 @@ export default function ChangeWorkbench({
               selected={selected?.path}
             />
           )}
+          {result.symbol_ranking && <Plain>
+            <b>Learned function, method and class rankings</b> (open it below) goes one level deeper than files: the functions most
+            likely to need an edit, best first. Click one to open its code in the city.
+          </Plain>}
           <RankedSymbols
             ranking={result.symbol_ranking}
             onSelectPath={(path, symbol) => onSelectPath(path, symbol, result)}
           />
+          {selected && <Plain>
+            <b>Neural Inference Observatory</b> (below) opens the earlier graph network (GraphSAGE, Stage 1) for this pair of files: how
+            each file is represented inside the network, drawn in two dimensions. It is a look inside, not the model that ranks this page.
+          </Plain>}
           {selected && (
             <NeuralTrace
               key={result.revision + result.seed + selected.path}
@@ -772,6 +818,7 @@ export default function ChangeWorkbench({
             />
           )}
           <h4>Suggested test files</h4>
+          <Plain>Test files linked to the change by imports or past co-change, to run first. They are suggestions; nothing is run unless you use the verification panel below.</Plain>
           <p className="result-note">{result.test_evidence}</p>
           <ul>
             {result.test_files.map((row) => (
@@ -779,7 +826,7 @@ export default function ChangeWorkbench({
             ))}
           </ul>
           <h4 id="v3-inspection-plan" tabIndex={-1}>
-            Inspection plan
+            Inspection plan<Info k="Inspection plan" />
           </h4>
           <p className="result-note" role="status">
             Runtime evidence: {plan.runtime.reason}
@@ -809,6 +856,10 @@ export default function ChangeWorkbench({
           </div>
         </>
       )}
+      {mode === "patch" && <Plain>
+        <b>Experimental Verification and Regression Planner</b> (below) can apply this patch in a locked-down Docker container and run
+        chosen tests, to see which tests really fail. It is optional, needs Docker and your approval, and is kept separate from the prediction.
+      </Plain>}
       {mode === "patch" && (
         <VerificationPanel
           repo={repo}

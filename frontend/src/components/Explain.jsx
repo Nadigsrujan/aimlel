@@ -88,6 +88,12 @@ export const GLOSSARY = {
   "BM25": "A classic text-search scoring method, used by search engines.",
   "LSA": "Latent semantic analysis: an older way to compare text by meaning using matrix maths.",
   "Optuna": "A tool that automatically tries many settings to find good ones (hyperparameter tuning).",
+  "Reciprocal rank fusion": "A simple way to merge several ranked lists: each file gets 1/(60 + its rank) from every list, and the totals are sorted. A file ranked high in any list rises to the top.",
+  "Ranking value": "A score used only to sort files: higher means more related. Unlike a calibrated chance, 0.8 does not mean 80%.",
+  "Change-aware ranker": "An experimental model that also looks at what kind of edit is planned (for example removing a parameter). It did not beat the plain ranker for files, so it is shown for comparison only.",
+  "Static propagation": "Following the code's own links (calls, imports, inheritance) outward from the changed function, step by step, without any learning.",
+  "Feature intervention": "Re-running the same trained model with one kind of input set to zero, to see how much the ranking depends on it.",
+  "Inspection plan": "An exportable checklist of the files, functions and tests to review for a change, with the evidence for each.",
   "APFD": "Average percentage of faults detected: how early a test order finds the failures. Higher is better.",
   "Inspection list": "The files the tool says you should open and check before shipping the change.",
 };

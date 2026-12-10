@@ -1,4 +1,5 @@
 import React from "react";
+import { Info, Plain } from "./Explain.jsx";
 
 export default function ModelDetails({ candidate, model }) {
   const detail = candidate?.model_explanation;
@@ -6,6 +7,11 @@ export default function ModelDetails({ candidate, model }) {
   return (
     <details className="v3-model-details" open>
       <summary>Model inputs and signed contributions</summary>
+      <Plain>
+        How the score of <code>{candidate.path}</code> was built. Each row is one input the model received, with its value and how much
+        it pushed the score up (positive) or down (negative). Bias is the starting point; adding all contributions to it gives the
+        file's score exactly. Scores here rank files; they are not percentages.
+      </Plain>
       <p className="result-note">
         {detail.method} for {candidate.path}. The contribution values and bias
         reconstruct the raw model score. Scores are uncalibrated.
@@ -27,9 +33,9 @@ export default function ModelDetails({ candidate, model }) {
         <table>
           <thead>
             <tr>
-              <th>Input</th>
-              <th>Value</th>
-              <th>Contribution</th>
+              <th>Input<Info text="One measured fact about this pair of files, such as import distance or how often they changed together." /></th>
+              <th>Value<Info text="The measured number for this file." /></th>
+              <th>Contribution<Info k="SHAP" /></th>
             </tr>
           </thead>
           <tbody>

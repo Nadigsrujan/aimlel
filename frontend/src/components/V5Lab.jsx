@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { modelName } from "../labels.js";
 import { api } from "../api/client.js";
+import { demoDefaults, samplePatch } from "../demo.js";
 import { SeedPicker, BlastRadius, CityOverlay, Precedents, Hotspots, Suspects } from "./Insight.jsx";
 import { Info, Plain, Term, Th, Tip, inWords, GLOSSARY } from "./Explain.jsx";
 
@@ -297,7 +298,17 @@ export default function V5Lab({ repo: initialRepo, catalog, mode: controlledMode
   const repos = useMemo(() => (catalog || []).filter((r) => r.available !== false).map((r) => r.repo), [catalog]);
 
   useEffect(() => { if (initialRepo) setRepo(initialRepo); }, [initialRepo]);
-  useEffect(() => { setSeeds([]); setResult(null); setCoupling(null); }, [repo]);
+  useEffect(() => {
+    let live = true;
+    setSeeds([]); setPatch(""); setResult(null); setCoupling(null);
+    // Preload a ready example so the page can be run with one click.
+    demoDefaults(repo).then(({ seed }) => {
+      if (!live || !seed) return;
+      setSeeds([seed]);
+      setPatch(samplePatch(seed));
+    });
+    return () => { live = false; };
+  }, [repo]);
   useEffect(() => {
     api("/api/v5/status").then(setStatus).catch((e) => setError(e.message));
     api("/api/v5/research").then(setResearch).catch(() => setResearch({}));

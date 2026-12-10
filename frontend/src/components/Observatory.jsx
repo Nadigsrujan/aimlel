@@ -13,6 +13,22 @@ import {
 import SymbolSource from "./SymbolSource.jsx";
 import ImpactResults from "./ImpactResults.jsx";
 import ChangeWorkbench from "./ChangeWorkbench.jsx";
+import { Info, Plain, Term } from "./Explain.jsx";
+import { demoDefaults, samplePatch } from "../demo.js";
+
+// Ranking model used on the explore pages unless the user picks another one:
+// LambdaMART on the original 7 features, the winner of the frozen Stage 2 study.
+const EXPLORE_DEFAULT = "xgboost-ltr-v2";
+const CHANNEL_NAMES = {
+  structural: "Structure: import path",
+  history: "History: past commits that changed both",
+  semantic: "All measured features",
+};
+const CHANNEL_HELP = {
+  structural: "The chain of imports that connects the changed file to this file, read from the code as it was before the change. Empty means no import path within three steps.",
+  history: "Earlier commits that edited both the changed file and this file. Only commits before the snapshot are used.",
+  semantic: "Every number the ranking model received for this pair: import distance, folder closeness, co-change counts, recency and code similarity.",
+};
 const pages = [
   "Command Deck",
   "Code Metropolis",
@@ -86,14 +102,18 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
       api("/api/v1/observatory/history?" + new URLSearchParams({ repo })),
       api("/api/v1/models"),
     ])
-      .then(([g, h, m]) => {
+      .then(async ([g, h, m]) => {
+        const demo = await demoDefaults(repo);
         if (id !== generation.current) return;
         setGraph(g);
         setHistory(h);
         setModels(m.rankers);
-        setRanker(m.default);
-        const first = g.nodes.find((n) => n.kind === "file");
+        setRanker(m.rankers.includes(EXPLORE_DEFAULT) ? EXPLORE_DEFAULT : m.default);
+        // Preselect a ready example file so every page can be run with one click.
+        const files = g.nodes.filter((n) => n.kind === "file");
+        const first = files.find((n) => n.path === demo.seed) || files[0];
         setSelected(first?.path || "");
+        if (first?.path === demo.seed) setDiff(samplePatch(demo.seed));
       })
       .catch((e) => id === generation.current && setError(e.message));
     api("/api/v1/observatory/runs")
@@ -128,7 +148,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
     setReadingBusy(false);
     setOutcome(null);
   }, [selected, run?.id, activeSeed, provider, style]);
-  async function forecast(e, selectedOnly = false) {
+  async function forecast(e, selectedOnly = false, stay = false) {
     e?.preventDefault();
     const id = ++generation.current;
     const requestedSeeds = selectedOnly
@@ -150,7 +170,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
       if (id !== generation.current) return;
       setRun(value);
       setActiveSeed(0);
-      setPage("Impact Lab");
+      if (!stay) setPage("Impact Lab");
       setSaved(await api("/api/v1/observatory/runs"));
       setSelected(value.results[0].candidates[0]?.path || selected);
     } catch (e) {
@@ -330,7 +350,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
         <>
           <div className="command-rail">
             <label>
-              Search files, classes, functions <kbd>/</kbd>
+              <span>Search files, classes, functions <kbd>/</kbd><Info text="Finds any file, class or function in the code as it was at the pinned commit. Picking a result opens it in the code city. Press / to jump here." /></span>
               <input
                 ref={searchRef}
                 value={query}
@@ -339,7 +359,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
               />
             </label>
             <label>
-              Ranking model
+              <span>Ranking model<Info text="Which model orders the files on these explore pages. The default, LambdaMART on 7 features, won the frozen Stage 2 study (54.9% Recall@5 against 49.1% for the best rule). The others are earlier or simpler methods, kept for comparison. Scores here are ranking values, not chances; the final explainable model with calibrated chances is on Predict impact." /></span>
               <select
                 value={ranker}
                 onChange={(e) => setRanker(e.target.value)}
@@ -354,7 +374,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
               disabled={busy || !selected}
               onClick={(e) => forecast(e, true)}
             >
-              {busy ? "Forecast running…" : "Forecast selected file ↗"}
+              {busy ? "Forecast running…" : `Forecast ${selected ? selected.split("/").pop() : "selected file"} ↗`}
             </button>
           </div>
           {!!query && (
@@ -440,16 +460,23 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
               )}
             </>
           )}
+          {["Command Deck", "Code Metropolis"].includes(page) && (
+            <Plain>
+              Each building is a file (or a class or function inside it), grouped into districts by folder; height grows with
+              the amount of code. <b>{selected || "The selected file"}</b> is preselected: press <b>Forecast</b> at the top to light up the
+              files most likely to change with it (amber), with linked tests in green. Click any building to read its source below.
+            </Plain>
+          )}
           {page === "Command Deck" && (
             <div className="observatory-stats">
               {[
-                ["Source entities", graph.nodes.length],
-                ["Files", graph.nodes.filter((n) => n.kind === "file").length],
-                ["Resolved relations", graph.edges.length],
-                ["Unresolved / external", graph.quality.unresolved_edges],
-              ].map(([label, value]) => (
+                ["Source entities", graph.nodes.length, "Files, classes, functions and methods found by parsing the code (it is never run)."],
+                ["Files", graph.nodes.filter((n) => n.kind === "file").length, "Python files in the project at the pinned commit."],
+                ["Resolved relations", graph.edges.length, "Links the parser could connect to a definition inside the project: imports, calls, inheritance and containment."],
+                ["Unresolved / external", graph.quality.unresolved_edges, "Links to code outside the project (standard library, other packages) or names that could not be resolved statically, for example ones built at runtime."],
+              ].map(([label, value, help]) => (
                 <button key={label} onClick={() => setPage("Code Metropolis")}>
-                  <small>{label}</small>
+                  <small>{label}<Info text={help} /></small>
                   <strong>{value.toLocaleString()}</strong>
                 </button>
               ))}
@@ -467,6 +494,11 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   ＋ Add owning file to scenario
                 </button>
               </div>
+              <Plain>
+                The source of <code>{selected}</code> exactly as it was at the pinned commit. <b>Add owning file to scenario</b> adds it as
+                a changed file on <b>Rehearse a change</b> (up to five). The <b>Code MRI</b> is a cutaway of this one file: its classes and
+                functions stacked like floors, so you can see how it is organised.
+              </Plain>
               <button className="secondary" onClick={() => setMRI(!mri)}>
                 {mri ? "Hide Code MRI" : "Open Code MRI cutaway"}
               </button>
@@ -521,8 +553,15 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
             <>
               <section className="analysis-panel">
                 <h3>Rehearse a change</h3>
+                <Plain>
+                  A safe “what if”: nothing in the project is edited. A sample diff for <code>{selected}</code> is filled in below. Press
+                  <b> Use changed files as seeds</b> to take the changed files from it (or keep the selected file), name the scenario and
+                  press <b>Save &amp; forecast scenario</b>. With several seeds, the lists of each seed are merged with
+                  <Term t="Reciprocal rank fusion"> reciprocal rank fusion</Term>: a file ranked high for any seed rises to the top. Saved
+                  scenarios can be reopened and compared side by side below.
+                </Plain>
                 <label>
-                  Optional unified diff · preview only
+                  <span>Optional unified diff · preview only<Info text="Paste the output of git diff. Only the file names are used, to pick the seeds; the code itself is not changed or run." /></span>
                   <textarea
                     rows="4"
                     value={diff}
@@ -583,7 +622,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   </button>
                 ))}
                 <label>
-                  Cached visible Top K
+                  <span>Files to show<Info text="How many ranked files to display. The model ranks the top 100; this only changes how many you see." /></span>
                   <input
                     type="range"
                     min="1"
@@ -600,6 +639,11 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 >
                   Save & forecast scenario
                 </button>
+                {target && <Plain>
+                  This scenario is a <b>replay</b> of commit <code>{target.slice(0, 9)}</code> (chosen on History timeline): the forecast is
+                  made from the code just before it, and after the forecast you can reveal which files that commit really changed, to check
+                  the prediction.
+                </Plain>}
                 <p className="result-note">
                   Hypothetical analysis never edits repository code. Multi-seed
                   ordering uses reciprocal rank fusion over cached top-100
@@ -753,6 +797,11 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
               )}
               <section className="evidence-panel">
                 <h3>Saved scenarios & parallel universes</h3>
+                <Plain>
+                  Every forecast is saved. <b>Open</b> brings one back; <b>Compare</b> puts it next to the current one (“parallel
+                  universes”): a flow chart shows how each file moved between the two rankings, and two cities show both forecasts with the
+                  same camera. Use it to compare two models, or two ways of making the same change.
+                </Plain>
                 <p>
                   Compare the first seed of each saved forecast. Matching seed,
                   SHA and candidate protocol are required for direct score
@@ -823,6 +872,11 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
             <section className="evidence-panel">
               <EvolutionSculpture history={history} onCommit={setTarget} />
               <h3>Temporal Rift · actual pinned Git history</h3>
+              <Plain>
+                The sculpture and the list show the project's real commits over time (newest first). Picking a commit opens
+                <b> Rehearse a change</b> set to that moment: the forecast is made from the code as it was just before the commit, and you
+                can then reveal the files it really changed, a hands-on version of how the model was tested.
+              </Plain>
               <p>
                 Pick a commit to forecast from its parent. Future co-change
                 outcomes remain hidden in this view. First-parent commits only;
@@ -864,12 +918,22 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 Questions are bounded to why a saved ranked file merits
                 inspection. No free-form unsupported code claims are generated.
               </p>
+              <Plain>
+                Pick a suggested file under <b>Candidate</b>. Each box below holds one kind of evidence; a highlighted box means that kind
+                of evidence was found for this file. The written summary never changes the ranking; hosted providers receive file paths
+                and commit details only, never source code.
+              </Plain>
               {!run ? (
-                <p>Run a forecast first to create immutable evidence.</p>
+                <p>
+                  <button className="primary" disabled={busy || !selected} onClick={(e) => forecast(e, true, true)}>
+                    {busy ? "Forecast running…" : `Run a forecast for ${selected || "the selected file"}`}
+                  </button>{" "}
+                  The evidence comes from a saved forecast; this runs one for the selected file.
+                </p>
               ) : (
                 <>
                   <label>
-                    Candidate
+                    <span>Candidate<Info text="A file from the forecast's ranked list. Its evidence is shown below." /></span>
                     <select
                       value={selected}
                       onChange={(e) => setSelected(e.target.value)}
@@ -894,7 +958,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                               : ""
                           }
                         >
-                          <h4>{channel}</h4>
+                          <h4>{CHANNEL_NAMES[channel]}<Info text={CHANNEL_HELP[channel]} /></h4>
                           <pre>
                             {JSON.stringify(
                               channel === "structural"
@@ -915,7 +979,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                     attribution.
                   </p>
                   <label>
-                    Provider
+                    <span>Provider<Info text="Who writes the summary. Local: fixed templates on this computer, no AI model. Groq or Gemini: a hosted language model picks and words the evidence; it needs an API key on the server and your consent below." /></span>
                     <select
                       value={provider}
                       onChange={(e) => setProvider(e.target.value)}
@@ -928,7 +992,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                     </select>
                   </label>
                   <label>
-                    Reading style
+                    <span>Reading style<Info text="Concise: a few short sentences. Technical: names the features and numbers. Evaluator: also states the limits of the evidence." /></span>
                     <select
                       value={style}
                       onChange={(e) => setStyle(e.target.value)}
@@ -994,12 +1058,19 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 onSelect={setSelected}
               />
               <h3>Test inspection queue</h3>
-              <p>
-                Tests ranked by model evidence; no sandbox execution or runtime
-                coverage claim.
-              </p>
+              <Plain>
+                In the star map, the inner ring (cyan) holds the top-ranked source files of the forecast and the outer ring (green) the
+                suggested test files; a line joins them only when one imports the other. The queue below orders the test files by the
+                ranking model's score, so the ones most related to your change come first. This is a suggestion from history and
+                imports: the tests are not run here, so it does not prove which tests cover the change.
+              </Plain>
               {!result ? (
-                <p>Forecast a change to populate test recommendations.</p>
+                <p>
+                  <button className="primary" disabled={busy || !selected} onClick={(e) => forecast(e, true, true)}>
+                    {busy ? "Forecast running…" : `Run a forecast for ${selected || "the selected file"}`}
+                  </button>{" "}
+                  Test suggestions come from a forecast; this runs one for the selected file.
+                </p>
               ) : (
                 <>
                   {result.recommended_tests?.length ? (
@@ -1012,8 +1083,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                           >
                             {t.path}
                           </button>{" "}
-                          · score {t.score?.toFixed(3)} ·{" "}
-                          {(t.channels || []).join(", ")}
+                          · score {t.score?.toFixed(3)}<Info text="Ranking value from the model: higher means more related to the changed file. It is not a chance of failing." /> ·{" "}
+                          {(t.channels || []).map((c) => ({ structural: "imports", history: "past co-change", semantic: "similar code", directory: "same folder" }[c] || c)).join(", ")}
                         </li>
                       ))}
                     </ol>
@@ -1035,33 +1106,40 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
           {page === "Settings & Provenance" && (
             <section className="evidence-panel">
               <h3>Immutable source. Honest predictions.</h3>
+              <Plain>
+                Where every number on the explore pages comes from. The code is read at one fixed commit (the snapshot) and never run.
+                The final explainable model, with calibrated chances, is used on the <b>Predict &amp; explain</b> pages; the explore pages
+                use the ranking model chosen at the top. The event log below records what the server did, as it happened.
+              </Plain>
               <dl>
-                <dt>Snapshot</dt>
-                <dd>{graph.revision}</dd>
+                <dt>Snapshot<Info text="The exact Git commit the code was read from. Results can be reproduced from it." /></dt>
+                <dd><code>{graph.revision}</code></dd>
                 <dt>Scope</dt>
                 <dd>
-                  Python file-level potential co-change; real
-                  functions/classes/tests available for source inspection.
+                  Python files. Predictions are at file level (which files will change together); classes, functions and tests are
+                  shown for inspection, and Change intelligence adds a separate function-level ranking.
                 </dd>
-                <dt>Scores</dt>
+                <dt>Model on these pages</dt>
+                <dd>{modelName(ranker)}</dd>
+                <dt>Scores<Info k="Calibration" /></dt>
                 <dd>
-                  Uncalibrated ranking values. No probability or guaranteed
-                  failure claims.
+                  Here: ranking values, higher means more related, not chances. On Predict impact: calibrated chances (Platt scaling),
+                  so 30% means about 3 in 10 such files really changed.
                 </dd>
-                <dt>Protocol</dt>
+                <dt>How the models were tested</dt>
                 <dd>
-                  7 training / 2 validation / 3 held-out repositories. Frozen
-                  GraphSAGE weights and pinned CodeBERT embeddings.
+                  On projects never used to build them, from the code just before each change and only earlier history. The final
+                  model: 14 training, 3 validation and 8 unseen test projects (see Results). The earlier models are described on
+                  Earlier studies.
                 </dd>
-                <dt>Hosted explanations</dt>
+                <dt>Written summaries</dt>
                 <dd>
-                  Opt-in evidence metadata only. Set GROQ_API_KEY and GROQ_MODEL
-                  server-side; missing credentials trigger deterministic local
-                  fallback.
+                  Optional. Without GROQ_API_KEY or GEMINI_API_KEY on the server, summaries use local templates. When enabled and
+                  allowed, only file paths and commit details are sent, never source code.
                 </dd>
                 <dt>Security</dt>
                 <dd>
-                  Localhost service. Repository code and tests are not executed.
+                  Runs on this computer only (localhost). Repository code and tests are never executed by the explore pages.
                 </dd>
               </dl>
               <button className="secondary" onClick={onResearch}>
@@ -1076,10 +1154,10 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 PERSISTED EVENTS · REPLAYABLE SSE
               </span>
             </div>
-            <p className="result-note">
-              Timestamps mark server observations. Earlier job stages are not
-              reconstructed or given fabricated durations.
-            </p>
+            <Plain>
+              A live log of what the server is doing: forecasts started and finished, explanations written, indexing jobs. Times are
+              when the server saw each event; nothing is reconstructed afterwards.
+            </Plain>
             <ol>
               {events
                 .slice(-12)

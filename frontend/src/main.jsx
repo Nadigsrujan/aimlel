@@ -13,6 +13,7 @@ import Results from "./components/Results.jsx";
 import { Guide, Info, NavCtx, PageHead, Plain, PlainProvider, PlainToggle, Term } from "./components/Explain.jsx";
 import { NAV, PAGE_IDS, PAGE_INFO, OBSERVATORY, FROM_OBSERVATORY, V5_MODES, pageLabel } from "./pages.jsx";
 import { api } from "./api/client.js";
+import { DEMO_REPO, demoDefaults } from "./demo.js";
 import "@xyflow/react/dist/style.css";
 import "./style.css";
 import "./ui.css";
@@ -78,6 +79,7 @@ function App() {
       (previous) =>
         preferred ||
         previous ||
+        rows.find((r) => r.repo === DEMO_REPO && r.available)?.repo ||
         rows.find((r) => r.available)?.repo ||
         rows[0]?.repo ||
         "",
@@ -88,7 +90,8 @@ function App() {
       refresh(),
       api("/api/v1/models").then((v) => {
         setRankers(v.rankers);
-        setRanker(v.default);
+        // LambdaMART (7 features) won the frozen Stage 2 study, so it is the default here.
+        setRanker(v.rankers.includes("xgboost-ltr-v2") ? "xgboost-ltr-v2" : v.default);
       }),
       api("/api/v1/jobs").then((rows) => {
         const active = rows.find((row) =>
@@ -125,10 +128,11 @@ function App() {
     }
     setStatus("Loading snapshot…");
     api("/api/files?" + new URLSearchParams({ repo, target }))
-      .then((rows) => {
+      .then(async (rows) => {
+        const { seed: preferred } = await demoDefaults(repo);
         if (active) {
           setFiles(rows);
-          setSeed(rows[0] || "");
+          setSeed(rows.includes(preferred) ? preferred : rows[0] || "");
           setStatus(
             rows.length ? "Snapshot ready" : "No supported Python files",
           );
@@ -342,7 +346,7 @@ function App() {
                     </select>
                   </label>
                   <label>
-                    <span>Ranking method<Info text="Which method sorts the files. 'GraphSAGE · learned fusion' is a trained graph network; the others are simple rules (co-change, imports, folders, code similarity)." /></span>
+                    <span>Ranking method<Info text="Which method sorts the files. The default, LambdaMART on 7 features, won the frozen Stage 2 study. 'GraphSAGE · learned fusion' is the Stage 1 graph network; the others are simple rules (co-change, imports, folders, code similarity)." /></span>
                     <select value={ranker} onChange={(e) => setRanker(e.target.value)}>
                       {rankers.map((r) => <option key={r} value={r}>{names[r] || r}</option>)}
                     </select>
@@ -363,7 +367,6 @@ function App() {
               </section>
               {result ? (
                 <>
-                  <Plain>Each row is a file related to <code>{seed}</code>; the bar is its ranking score (higher = more related, but <b>not</b> a chance). Click a file to see the evidence: shared history, import paths or similar code. The graph shows the import links found between them.</Plain>
                   <ImpactResults key={repo + result.graph_revision + seed + ranker} result={result} />
                 </>
               ) : (

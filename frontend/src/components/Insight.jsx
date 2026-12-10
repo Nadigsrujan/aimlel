@@ -2,6 +2,7 @@
 // examples, completeness hints, a repository hotspot map and reverse mode.
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "../api/client.js";
+import { demoDefaults } from "../demo.js";
 import { CodeMetropolis } from "./Lazy3D.jsx";
 import { Info, Plain, Term, Th, inWords } from "./Explain.jsx";
 
@@ -172,6 +173,7 @@ export function Precedents({ repo, result, changed }) {
       {hints.length > 0 && (
         <div className="insight-hints">
           <h4>Often changed in similar past changes, but not in yours<Info text="Files (any type, including docs and config) that were edited in most of the past commits most similar to yours, but are not in your change." /></h4>
+          <Plain>A completeness check: when changes like yours were made before, these files were usually edited too. It often catches files the model does not rank, such as the changelog, docs or configuration. “Changed in 4 of the 5 most similar past commits” means 4 of those 5 commits edited it.</Plain>
           <ul>
             {hints.slice(0, 6).map((h) => (
               <li key={h.path}>
@@ -304,7 +306,12 @@ export function Suspects({ repo, embedded }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState("");
-  useEffect(() => { setTargets([]); setData(null); }, [repo]);
+  useEffect(() => {
+    let live = true;
+    setTargets([]); setData(null);
+    demoDefaults(repo).then(({ failing }) => { if (live && failing) setTargets([failing]); });
+    return () => { live = false; };
+  }, [repo]);
   async function run() {
     setBusy(true); setError(""); setSelected("");
     try {
@@ -343,8 +350,8 @@ export function Suspects({ repo, embedded }) {
         <div className="insight-suspects">
           <div className="v5-summary">
             <span>failing: {data.targets.map((t) => <code key={t}>{t}</code>)}</span>
-            <span>{data.window} commits examined</span>
-            <span>{data.model_runs} model runs</span>
+            <span>{data.window} commits examined<Info text="How many recent commits were considered as possible causes." /></span>
+            <span>{data.model_runs} model runs<Info text="How many shortlisted commits were checked with the forecast model run backwards. The rest got only the quick history-and-imports score." /></span>
             <span>revision <code>{data.revision.slice(0, 10)}</code></span>
           </div>
           <Timeline suspects={data.suspects} selected={chosen?.sha} onSelect={setSelected} />
@@ -358,6 +365,11 @@ export function Suspects({ repo, embedded }) {
             <span className="insight-key model" /> model chance
             <span className="insight-key cheap" /> history/import pre-score only
           </p>
+          <Plain>
+            Click a suspect to open it. Each card says why it is suspected: it edited the failing file directly, or the model's chance
+            that the failing file needed a change alongside it. Inside you see the files it changed, how each is linked to the failing
+            file (past co-change and import steps) and the commit's real diff.
+          </Plain>
           <ol className="insight-cards">
             {data.suspects.map((s, i) => (
               <li key={s.sha}>
@@ -396,7 +408,9 @@ export function Suspects({ repo, embedded }) {
           </ol>
           {data.bisect && (
             <div className="v5-set">
-              <strong>Confirm with git bisect</strong>
+              <strong>Confirm with git bisect<Info k="git bisect" /></strong>
+              <p className="v5-caption">The ranking says where to look first; these commands give the proof. Run them in the project: Git
+                checks out halfway commits, you run the failing test and answer good or bad, and it narrows down to the commit that broke it.</p>
               <pre className="insight-patch">{data.bisect.commands.join("\n")}</pre>
             </div>
           )}

@@ -10,7 +10,7 @@ export const RANKER_NAMES = {
   "popularity-v1": "Change frequency",
   "heterogeneous-v1": "GraphSAGE · learned fusion",
   "heterogeneous": "GraphSAGE · learned fusion",
-  "xgboost-ltr-v2": "LambdaMART · frozen",
+  "xgboost-ltr-v2": "LambdaMART, 7 features (Stage 2 winner)",
   "random-v1": "Random baseline",
   "change-ltr-v3": "Change-aware LambdaMART",
   "stacked-v5": "Stacked explainable ranker",

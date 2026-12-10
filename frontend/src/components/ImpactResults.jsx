@@ -5,6 +5,10 @@ import SymbolSource from "./SymbolSource.jsx";
 import EvidenceSummary from "./EvidenceSummary.jsx";
 import ModelDetails from "./ModelDetails.jsx";
 import { graphView } from "../graph/view.js";
+import { Info, Plain, Term } from "./Explain.jsx";
+
+const CHANNEL_WORDS = { structural: "imports", history: "past co-change", directory: "same folder", semantic: "similar code" };
+const words = (channels) => (channels || []).map((c) => CHANNEL_WORDS[c] || c).join(", ");
 
 export default function ImpactResults({ result, selectedPath, onSelect }) {
   const [localSelected, setLocalSelected] = useState(
@@ -54,12 +58,21 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
         inspect its evidence. Graph lines show only retrieved static import
         paths.
       </p>
+      {result.candidates[0] && (
+        <Plain>
+          {result.seed ? <>Changing <code>{result.seed}</code>: the</> : "The"} file most related to it is <code>{result.candidates[0].path}</code>
+          {result.candidates[0].channels?.length ? <> (linked by {words(result.candidates[0].channels)})</> : null}, out of{" "}
+          {result.candidate_count} files. The list is ordered by a <Term t="Ranking value">ranking value</Term>, higher means more
+          related, not a percentage. The graph on the left draws the import links between the changed file and the suggestions. Click
+          any file to see its source and the evidence for it.
+        </Plain>
+      )}
       <div className="filters">
         <button className="secondary" onClick={download}>
           Export analysis ↓
         </button>
         <label>
-          Evidence channel
+          <span>Evidence channel<Info text="Show only files supported by one kind of evidence: an import link, past commits that changed both files, the same folder, or similar code." /></span>
           <select
             value={channel}
             onChange={(event) => setChannel(event.target.value)}
@@ -72,7 +85,7 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
           </select>
         </label>
         <label>
-          Minimum score
+          <span>Minimum score<Info text="Hide files whose ranking value is below this number." /></span>
           <input
             type="number"
             step="0.01"
@@ -101,7 +114,7 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
           </ReactFlow>
         </div>
         <aside className="rankings">
-          <h2>Ranked files</h2>
+          <h2>Ranked files<Info text="Most related first. The small text gives the ranking value and which kinds of evidence link the file to the changed one." /></h2>
           <ol>
             {candidates.map((row) => (
               <li key={row.path}>
@@ -114,7 +127,7 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
                 </button>
                 <small>
                   Score {row.score.toFixed(3)} ·{" "}
-                  {(row.channels || []).join(", ")}
+                  {words(row.channels)}
                 </small>
               </li>
             ))}
@@ -124,10 +137,10 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
       {!!recommendedTests.length && (
         <section className="test-recommendations">
           <h2>Tests to inspect</h2>
-          <p>
-            Test files ranked by the same evidence model; this does not
-            establish runtime coverage.
-          </p>
+          <Plain>
+            Test files ranked by the same model, so the tests most related to the change come first. A suggestion, not proof: the
+            tests are not run here.
+          </Plain>
           {recommendedTests.map((row) => (
             <button
               className="secondary"
@@ -142,8 +155,13 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
       {candidate && (
         <section className="evidence-panel">
           <h2>Evidence: {candidate.path}</h2>
+          <Plain>
+            The evidence for <code>{candidate.path}</code>, all taken from before the cut-off commit below: its source code, a short
+            reading of why it was suggested, the model's inputs and how each one pushed the score, the import path from the changed
+            file, and the past commits that changed both files (each links to GitHub).
+          </Plain>
           <p>
-            Cutoff:{" "}
+            Cutoff<Info text="Only code and history up to this commit were used, so the result could have been produced at that time." />:{" "}
             <code>{result.evidence_cutoff || result.graph_revision}</code>
           </p>
           <SymbolSource
@@ -157,12 +175,12 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
             candidate={candidate}
           />
           <ModelDetails candidate={candidate} model={result.model_provenance} />
-          <h3>Static import path</h3>
+          <h3>Static import path<Info text="The chain of imports from the changed file to this file, read from the code (not run). Within three steps." /></h3>
           <p>
             {candidate.evidence?.import_path?.join(" → ") ||
               "No resolved import path within three hops."}
           </p>
-          <h3>Past co-change commits</h3>
+          <h3>Past co-change commits<Info k="Co-change" /></h3>
           {candidate.evidence?.past_commits?.length ? (
             <ul>
               {candidate.evidence.past_commits.map((sha) => (
@@ -181,7 +199,7 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
             <p>No qualifying past co-change found.</p>
           )}
           <details>
-            <summary>Feature values</summary>
+            <summary>Feature values (the exact numbers the model received)</summary>
             <pre>{JSON.stringify(candidate.features, null, 2)}</pre>
           </details>
         </section>
