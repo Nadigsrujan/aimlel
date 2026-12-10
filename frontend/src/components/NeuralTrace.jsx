@@ -42,7 +42,7 @@ export default function NeuralTrace({ repo, revision, seed, candidate }) {
     <details className="v3-model-details">
       <summary>Neural Inference Observatory</summary>
       <p>
-        Read intermediate tensors from the frozen v1 GraphSAGE checkpoint at
+        Read intermediate tensors from the frozen GraphSAGE checkpoint at
         this revision.
       </p>
       <button type="button" onClick={trace} disabled={loading}>

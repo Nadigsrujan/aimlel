@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "../api/client.js";
-import CodeMetropolis from "./CodeMetropolis.jsx";
+import { CodeMetropolis } from "./Lazy3D.jsx";
 import {
   diffMarks,
   diffMatches,
@@ -133,7 +133,7 @@ export default function ScenarioTwins({
                     ? "Pinned revision"
                     : earlier
                       ? "Earlier proposal"
-                      : "Seed-only v2 forecast"
+                      : "Seed-only forecast"
                 }
                 graph={graph}
                 selected={selected}

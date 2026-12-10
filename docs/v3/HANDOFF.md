@@ -1,4 +1,4 @@
-# Neural Cartographer V3 implementation handoff
+# Neural Cartographer Change Intelligence implementation handoff
 
 The local Flask forecasting demo and the controlled Docker regression demo work. The full V3 master plan remains open. This handoff gives the next coding agent the exact working files, a reproducible baseline, and the remaining tasks in dependency order.
 

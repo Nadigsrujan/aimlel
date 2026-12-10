@@ -2,11 +2,11 @@
 
 A local Python repository explorer for change-impact ranking, revision-specific source evidence, static import paths, and past co-change history. The React interface supports repository search, historical snapshots, ranking filters, test-file recommendations, and JSON export.
 
-The learned system uses typed GraphSAGE, CodeBERT file vectors, and seed/candidate features. Learned checkpoints are exposed only after training; heuristic and semantic scores are uncalibrated ranking values. Final research results are not implied by a successful UI demonstration. See `docs/implementation-status.md` for the verified completion boundary.
+The learned system uses typed GraphSAGE, CodeBERT file vectors, and seed/candidate features. Learned checkpoints are exposed only after training; heuristic and semantic scores are uncalibrated ranking values. Final research results are not implied by a successful UI demonstration. See `docs/implementation-status.md` for the verified completion boundary, and [docs/index.md](docs/index.md) for a map of all documentation.
 
 ## Daily start (already installed in this folder)
 
-The [V3 implementation and demo guide](docs/v3/README.md) covers Change Intelligence, live v2 LambdaMART and the V3 development pilot.
+The [Change Intelligence implementation and demo guide](docs/v3/README.md) covers Change Intelligence, the live frozen LambdaMART baseline and the change-aware development pilot.
 
 Double-click **START_NEURAL_CARTOGRAPHER.cmd**, or run from PowerShell:
 
@@ -80,9 +80,9 @@ The FastAPI job service uses shared SQLite state, bounded subprocesses, cancella
 
 Optional Gemini selects validated evidence citations after ranking; it never generates impact scores. Set `GEMINI_API_KEY` and `GEMINI_MODEL` in the server environment and opt in through the UI. The local explanation path needs no credentials. See `docs/operations.md` for provider boundaries and operational limits.
 
-## V5 explainable impact (separately versioned)
+## Explainable impact
 
-V5 adds a new app tab, **Explainable impact V5**, with these parts:
+The **Explainable impact** tab has these parts:
 
 - forecasts for one or more changed files, or for a pasted diff
 - calibrated chances and a conformal inspection set
@@ -95,7 +95,22 @@ It works on every connected repository, needing only its Git clone. Check a loca
 .venv\Scripts\python.exe scripts\v5_check.py --repo C:\path\to\repo --base origin/main
 ```
 
-Models: stacked LambdaMART (Optuna-tuned), a relational graph neural network, UniXcoder code embeddings with a contrastive CoEmbed head, Platt calibration and conformal risk control. Each component is tested for its own contribution on 8 fresh projects. Design, reproduction steps and limits are in [`docs/v5/README.md`](docs/v5/README.md). Results and the justification table are in [`docs/v5/results.md`](docs/v5/results.md). V1–V4 code and artifacts are unchanged.
+Models: stacked LambdaMART (Optuna-tuned), a relational graph neural network, UniXcoder code embeddings with a contrastive CoEmbed head, Platt calibration and conformal risk control. Each component is tested for its own contribution on 8 fresh projects. Design, reproduction steps and limits are in [`docs/v5/README.md`](docs/v5/README.md). Results and the justification table are in [`docs/v5/results.md`](docs/v5/results.md). Code and artifacts of the earlier studies are unchanged.
+
+Internal folder, script and API names keep their original study suffixes (`v3/`, `v5/`, `/api/v5/`) because the frozen study records verify those files by path and checksum. The interface and documentation titles do not use them.
+
+## Configuration (keys, databases, services)
+
+Core ranking, forecasts, explanations and the 3D views need **no API key and no database server**.
+
+| Setting | Needed for | How |
+|---|---|---|
+| `GROQ_API_KEY`, `GROQ_MODEL` | Optional hosted citation selection (Evidence & Explainability) | Copy `.env.example` to `.env` and fill in; without it the local path is used |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Same, using Gemini | Same as above |
+| `NC_V3_RUNNER_IMAGE` | Optional Docker test verification in Change Intelligence | Build `scripts/v3/runner.Dockerfile`, then set the variable to the image ID (`sha256:…`) in the shell that starts the server |
+| `NEURAL_CARTOGRAPHER_HOME` | Optional: keep data and artifacts outside the project folder | Defaults to the project folder |
+
+Databases are local SQLite files that the server creates on first use (jobs, scenarios, snapshot and embedding caches under `artifacts/`). The first code-embedding run downloads the pinned UniXcoder model from Hugging Face; no account or token is needed.
 
 ## Resume and audit the frozen study
 

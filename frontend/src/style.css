@@ -1834,3 +1834,11 @@ pre {
 }
 .v5-caption { color: var(--muted); font-size: 12px; margin: -4px 0 8px; }
 .v5-unproven { display: block; color: #f2c66d; font-size: 10px; }
+
+.lazy-3d-loading {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  color: var(--muted, #8b98a5);
+  font-size: 0.9rem;
+}

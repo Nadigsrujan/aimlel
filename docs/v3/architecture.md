@@ -1,4 +1,4 @@
-# V3 architecture and data flow
+# Change Intelligence architecture and data flow
 
 ```mermaid
 flowchart LR

@@ -1,4 +1,4 @@
-# Neural Cartographer V3
+# Neural Cartographer — Change Intelligence
 
 Start with `START_NEURAL_CARTOGRAPHER.cmd` from the configured workspace. Stop and restart an older running instance to load the new routes and frontend. The regular launch command and existing saved runs still work.
 

@@ -1,14 +1,15 @@
 import { displaySnapshot } from "../graph/snapshot.js";
+import { modelName } from "../labels.js";
 import RankFlow from "./RankFlow.jsx";
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { api } from "../api/client.js";
 import {
+  CodeMetropolis,
   TestStars,
   CodeMRI,
   EvolutionSculpture,
   RiskTerrain,
-} from "./AnalyticalViews.jsx";
-import CodeMetropolis from "./CodeMetropolis.jsx";
+} from "./Lazy3D.jsx";
 import SymbolSource from "./SymbolSource.jsx";
 import ImpactResults from "./ImpactResults.jsx";
 import ChangeWorkbench from "./ChangeWorkbench.jsx";
@@ -341,7 +342,7 @@ export default function Observatory({ repo, onJobs, onResearch }) {
                 onChange={(e) => setRanker(e.target.value)}
               >
                 {models.map((m) => (
-                  <option key={m} value={m}>{m === "xgboost-ltr-v2" ? "LambdaMART · frozen v2" : m}</option>
+                  <option key={m} value={m}>{modelName(m)}</option>
                 ))}
               </select>
             </label>
@@ -400,8 +401,8 @@ export default function Observatory({ repo, onJobs, onResearch }) {
                 <p className="result-note">
                   {changeOverlay.runtimeCoverage
                     ? "Observed patched-run coverage on the pinned source map."
-                    : "V3 proposed-change ranking on the pinned source map."}{" "}
-                  <button className="secondary" onClick={() => setChangeOverlay(null)}>Clear V3 overlay</button>
+                    : "Proposed-change ranking on the pinned source map."}{" "}
+                  <button className="secondary" onClick={() => setChangeOverlay(null)}>Clear change overlay</button>
                 </p>
               )}
               <CodeMetropolis
@@ -759,7 +760,7 @@ export default function Observatory({ repo, onJobs, onResearch }) {
                   .map((s) => (
                     <div className="saved-run" key={s.id}>
                       <span>
-                        {s.name} · {s.revision.slice(0, 8)} · {s.request.ranker}
+                        {s.name} · {s.revision.slice(0, 8)} · {modelName(s.request.ranker)}
                       </span>
                       <button className="secondary" onClick={() => load(s.id)}>
                         Open
@@ -797,7 +798,7 @@ export default function Observatory({ repo, onJobs, onResearch }) {
                             cameraBus={cameraBus}
                           />
                           <p>
-                            {v.request.ranker} ·{" "}
+                            {modelName(v.request.ranker)} ·{" "}
                             {v.results[0].graph_revision.slice(0, 12)}
                           </p>
                           <ol>

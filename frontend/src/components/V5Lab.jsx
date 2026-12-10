@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { modelName } from "../labels.js";
 import { api } from "../api/client.js";
 
 const CHANNEL_LABEL = {
@@ -10,7 +11,7 @@ const CHANNEL_LABEL = {
 };
 const J_LABEL = {
   J1_learning_to_rank: "Learning to rank vs best heuristic",
-  J2_feature_set: "V5 feature set vs V2 features",
+  J2_feature_set: "Extended feature set vs baseline features",
   J3_tuning: "Optuna tuning vs defaults",
   J4_graph_neural_network: "Graph neural network channel",
   J5_code_embeddings: "Code embeddings channel",
@@ -135,7 +136,7 @@ function Results({ result }) {
   return (
     <div className="v5-results">
       <div className="v5-summary">
-        <span>{result.model}</span>
+        <span>{modelName(result.model)}</span>
         <span>revision <code>{result.revision.slice(0, 10)}</code></span>
         <span>{result.files_considered} files considered</span>
         <span>
@@ -332,7 +333,7 @@ export default function V5Lab({ repo: initialRepo, catalog }) {
     <section className="v5-lab">
       <div className="v5-head">
         <div>
-          <span className="section-tag">V5 / EXPLAINABLE IMPACT</span>
+          <span className="section-tag">EXPLAINABLE IMPACT</span>
           <h2>Which files will this change also need, and why?</h2>
           <p className="v5-muted">
             Stacked LambdaMART over history, ownership, structure, UniXcoder + CoEmbed code semantics and a

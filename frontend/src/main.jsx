@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { RANKER_NAMES } from "./labels.js";
 import { createRoot } from "react-dom/client";
 import ArchiveExplorer from "./components/ArchiveExplorer.jsx";
 import Observatory from "./components/Observatory.jsx";
@@ -9,17 +10,7 @@ import V5Lab from "./components/V5Lab.jsx";
 import { api } from "./api/client.js";
 import "@xyflow/react/dist/style.css";
 import "./style.css";
-const names = {
-  "combined-v1": "Combined evidence",
-  "path-distance-v1": "Directory proximity",
-  "imports-v1": "Static imports",
-  "cochange-v1": "Historical co-change",
-  "semantic-v1": "Code similarity",
-  "popularity-v1": "Change frequency",
-  "heterogeneous-v1": "GraphSAGE · learned fusion",
-  "xgboost-ltr-v2": "LambdaMART · frozen v2",
-  "random-v1": "Random baseline",
-};
+const names = RANKER_NAMES;
 function App() {
   const [catalog, setCatalog] = useState([]),
     [repo, setRepo] = useState(
@@ -231,8 +222,8 @@ function App() {
           className={"nav-item " + (tab === "v5" ? "active" : "")}
           onClick={() => setTab("v5")}
         >
-          ✦ <span>Explainable impact V5</span>
-          <kbd>05</kbd>
+          ✦ <span>Explainable impact</span>
+          <kbd>02</kbd>
         </button>
         <button
           className={"nav-item " + (tab === "connect" ? "active" : "")}
@@ -289,7 +280,7 @@ function App() {
             {tab === "observatory"
               ? "Observatory"
               : tab === "v5"
-                ? "Explainable impact V5"
+                ? "Explainable impact"
                 : tab === "research"
                 ? "Model lab"
                 : tab === "connect"

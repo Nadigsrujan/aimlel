@@ -1,4 +1,4 @@
-# Neural Cartographer V5 — explainable change impact
+# Neural Cartographer — explainable change impact
 
 V5 answers one question for any Python Git repository: **"I am changing these files. Which other files will I probably need to change too, how sure is the model, and why?"**
 

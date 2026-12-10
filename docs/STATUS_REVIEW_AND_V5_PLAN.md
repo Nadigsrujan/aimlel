@@ -1,4 +1,4 @@
-# Neural Cartographer — status review, research comparison and V5 plan
+# Neural Cartographer — status review, research comparison and improvement plan
 
 Reviewed 9 December 2026 at commit `dc75a72` (branch `claude/project-status-research-f43a44`).
 Scope: the whole repository, the V1–V4 studies, a fresh test run, and literature up to late 2026.

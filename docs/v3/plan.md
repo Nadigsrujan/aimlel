@@ -1,4 +1,4 @@
-# V3 implementation plan
+# Change Intelligence implementation plan
 
 Begin with the existing file forecast. Serve the frozen v2 LambdaMART model through the current ranker picker and saved runs. Compare it against the existing rankers and show its original training and evaluation evidence.
 

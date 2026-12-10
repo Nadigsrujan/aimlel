@@ -54,3 +54,10 @@ architecture-page-*.png
 
 
 artifacts/observatory-graphs/
+
+# Large local bundles (the model archive v2-models.zip is needed by the app and stays tracked)
+*_Handoff.zip
+artifacts/releases/neural-cartographer-*.zip
+
+# Office lock files
+~$*

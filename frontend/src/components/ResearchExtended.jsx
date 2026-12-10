@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { modelName, protocolName } from "../labels.js";
 import { api } from "../api/client.js";
 
 const fixed = (value, digits = 3) =>
@@ -163,16 +164,16 @@ function V4({ value }) {
   return (
     <>
       <p>
-        {value.status} · protocol {value.protocol} · {queries} test queries from{" "}
+        {String(value.status).replace(/\s*\bV\d\b/g, "")} · protocol {protocolName(value.protocol)} · {queries} test queries from{" "}
         {Object.keys(value.test_queries).join(", ")}. Fitting and training used development
         repositories only.
       </p>
-      <h4>E1 · Calibration of change-ltr-v3 scores</h4>
+      <h4>E1 · Calibration of change-aware LambdaMART scores</h4>
       <Table
         caption={`Top-10 candidate probabilities (test positive rate ${pct(e1.test_positive_rate)})`}
         head={["Method", "Macro Brier", "ECE (10 equal-mass bins)"]}
         rows={Object.entries(e1.methods).map(([name, row]) => [
-          name,
+          modelName(name),
           fixed(row.brier.macro, 4),
           fixed(row.ece_10_equal_mass, 4),
         ])}
@@ -187,7 +188,7 @@ function V4({ value }) {
         caption={`${e2.evaluable_queries} evaluable queries (commit subject as intent); label coverage ${pct(e2.label_coverage)}`}
         head={["Method", "Recall@1", "Recall@5", "Recall@10", "MRR"]}
         rows={Object.entries(e2.metrics).map(([name, row]) => [
-          name,
+          modelName(name),
           pct(row.recall_at_1),
           pct(row.recall_at_5),
           pct(row.recall_at_10),
@@ -209,13 +210,13 @@ function V4({ value }) {
         caption={`Trained on ${e3.training_queries} development queries in ${fixed(e3.training_seconds.temporal, 0)} s`}
         head={["Model", "Macro Recall@5", "Macro NDCG@10"]}
         rows={Object.entries(e3.metrics).map(([name, row]) => [
-          name,
+          modelName(name),
           pct(row.recall_at_5.macro),
           fixed(row.ndcg_at_10.macro),
         ])}
       />
       <p>
-        GNN minus change-ltr-v3 Recall@5: {interval(e3.primary_gnn_minus_v3_recall_at_5)}. Static
+        GNN minus change-aware LambdaMART Recall@5: {interval(e3.primary_gnn_minus_v3_recall_at_5)}. Static
         edges only: {interval(e3.static_only_minus_v3_recall_at_5)}.
       </p>
       <Verdict adopted={e3.adopted} rule="Adopted only if the interval's lower bound is above zero." />
@@ -250,7 +251,7 @@ export default function ResearchExtended() {
       <Performance value={values.performance} />
       <h3>Outcome feedback error analysis</h3>
       <Feedback value={values.feedback} />
-      <h3>V4 preregistered exploratory experiments</h3>
+      <h3>Preregistered exploratory experiments</h3>
       <V4 value={values.v4} />
     </>
   );

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { modelName } from "../labels.js";
 import { ReactFlow, Background, Controls } from "@xyflow/react";
 import SymbolSource from "./SymbolSource.jsx";
 import EvidenceSummary from "./EvidenceSummary.jsx";
@@ -47,7 +48,7 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
         {result.candidate_count} candidate files
       </p>
       <p className="result-note">
-        Ranker: <strong>{result.ranker}</strong>.{" "}
+        Ranker: <strong>{modelName(result.ranker)}</strong>.{" "}
         {result.model_status && <>Checkpoint: {result.model_status}. </>}Scores
         are uncalibrated ranking values, not probabilities. Select a file to
         inspect its evidence. Graph lines show only retrieved static import

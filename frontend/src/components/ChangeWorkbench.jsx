@@ -307,7 +307,7 @@ export default function ChangeWorkbench({
       <h3>Change Intelligence</h3>
       <p>
         Inspect a proposal against the pinned revision and compare the
-        change-aware pilot with frozen v2 LambdaMART.
+        change-aware pilot with the frozen LambdaMART baseline.
       </p>
       <DemoGuide
         state={{
@@ -653,7 +653,7 @@ export default function ChangeWorkbench({
           <Comparison
             rows={result.candidates}
             other={result.baseline}
-            heading="Seed-only v2 rank"
+            heading="Seed-only baseline rank"
             selected={candidate}
             choose={setCandidate}
           />

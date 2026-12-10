@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import CodeMetropolis from "./CodeMetropolis.jsx";
+import { CodeMetropolis } from "./Lazy3D.jsx";
 export default function ArchiveExplorer() {
   const [graph, setGraph] = useState(null),
     [selected, setSelected] = useState(""),

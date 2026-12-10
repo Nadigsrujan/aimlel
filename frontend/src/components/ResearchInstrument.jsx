@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { modelName } from "../labels.js";
 import { api } from "../api/client.js";
 function Curve({ rows, field, label, zero = false }) {
   const values = rows.map((r) => r[field]),
@@ -94,7 +95,7 @@ export default function ResearchInstrument() {
           Measured variant
           <select value={variant} onChange={(e) => setVariant(e.target.value)}>
             {Object.keys(data.comparison).map((v) => (
-              <option key={v}>{v}</option>
+              <option key={v} value={v}>{modelName(v)}</option>
             ))}
           </select>
         </label>
@@ -108,7 +109,7 @@ export default function ResearchInstrument() {
               "map_at_10",
               "mrr",
             ].map((v) => (
-              <option key={v}>{v}</option>
+              <option key={v} value={v}>{modelName(v)}</option>
             ))}
           </select>
         </label>
@@ -136,7 +137,7 @@ export default function ResearchInstrument() {
         across {latencies.length} validation queries. Excludes ingestion,
         embeddings, feature preparation and browser rendering.
       </p>
-      <h4>Paired case differences · full fusion vs {variant}</h4>
+      <h4>Paired case differences · full fusion vs {modelName(variant)}</h4>
       <p className="result-note">
         Each row is matched by repository and commit. Positive delta favors full
         fusion. Candidate ranks were not saved in this report; these are

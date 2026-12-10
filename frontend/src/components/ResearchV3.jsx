@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { modelName } from "../labels.js";
 import ResearchExtended from "./ResearchExtended.jsx";
 import { api } from "../api/client.js";
 
@@ -25,7 +26,7 @@ function Holdout({ report }) {
           <tbody>
             {Object.entries(report.file.macro).map(([name, metrics]) => (
               <tr key={name}>
-                <th scope="row">{name}</th>
+                <th scope="row">{modelName(name)}</th>
                 <td>{percent(metrics.recall_at_5)}</td>
                 <td>{metrics.ndcg_at_10.toFixed(3)}</td>
               </tr>
@@ -48,7 +49,7 @@ function Holdout({ report }) {
       <ul>
         {Object.entries(report.symbol.macro).map(([name, metrics]) => (
           <li key={name}>
-            {name} · {percent(metrics.recall_at_5)} Recall@5 ·{" "}
+            {modelName(name)} · {percent(metrics.recall_at_5)} Recall@5 ·{" "}
             {percent(metrics.recall_at_10)} Recall@10
           </li>
         ))}
@@ -105,13 +106,13 @@ export default function ResearchV3() {
   }, []);
   return (
     <section className="analysis-panel v3-panel">
-      <h3>Frozen v2 research</h3>
+      <h3>Frozen baseline study</h3>
       {error && <p role="alert">{error}</p>}
       {data && (
         <>
           <p>
-            {data.queries} fresh-project queries. {data.choice.primary} versus{" "}
-            {data.choice.baseline}.{" "}
+            {data.queries} fresh-project queries. {modelName(data.choice.primary)} versus{" "}
+            {modelName(data.choice.baseline)}.{" "}
             {data.pre_registered_gate.met
               ? "The preregistered gate was met."
               : "The preregistered gate was not met."}
@@ -130,7 +131,7 @@ export default function ResearchV3() {
                   .sort(([, a], [, b]) => b.recall_at_5 - a.recall_at_5)
                   .map(([name, row]) => (
                     <tr key={name}>
-                      <th scope="row">{name}</th>
+                      <th scope="row">{modelName(name)}</th>
                       <td>{(100 * row.recall_at_5).toFixed(1)}%</td>
                       <td>{row.ndcg_at_10.toFixed(3)}</td>
                     </tr>
@@ -158,7 +159,7 @@ export default function ResearchV3() {
           </details>
         </>
       )}
-      <h3>V3 change-aware development pilot</h3>
+      <h3>Change-aware development pilot</h3>
       {pilot && <p>{pilot.status}</p>}
       {pilot?.validation_macro_recall_at_5 && (
         <>
@@ -171,7 +172,7 @@ export default function ResearchV3() {
             {Object.entries(pilot.validation_macro_recall_at_5).map(
               ([name, score]) => (
                 <li key={name}>
-                  {name} · {(100 * score).toFixed(1)}% validation macro Recall@5
+                  {modelName(name)} · {(100 * score).toFixed(1)}% validation macro Recall@5
                 </li>
               ),
             )}
@@ -182,7 +183,7 @@ export default function ResearchV3() {
           </details>
         </>
       )}
-      <h3>V3 symbol development pilot</h3>
+      <h3>Symbol development pilot</h3>
       {more.symbols?.validation_macro_recall ? (
         <>
           <p>
@@ -193,7 +194,7 @@ export default function ResearchV3() {
             {Object.entries(more.symbols.validation_macro_recall).map(
               ([name, scores]) => (
                 <li key={name}>
-                  {name} · {percent(scores["5"])} validation Recall@5 ·{" "}
+                  {modelName(name)} · {percent(scores["5"])} validation Recall@5 ·{" "}
                   {percent(scores["10"])} validation Recall@10
                 </li>
               ),
@@ -203,7 +204,7 @@ export default function ResearchV3() {
       ) : (
         <p>{more.symbols?.status}</p>
       )}
-      <h3>V3 fresh-project evaluation</h3>
+      <h3>Change-aware fresh-project evaluation</h3>
       <Holdout report={more.holdout} />
       <h3>Controlled runtime verification</h3>
       {more["runtime-fixture"]?.outcomes ? (

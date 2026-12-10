@@ -1,4 +1,4 @@
-# V4 preregistered exploratory experiments
+# Preregistered exploratory experiments
 
 V4 tests three of the open research items from [the V3 handoff](../v3/HANDOFF.md), each as a separately versioned experiment. The protocol is [`configs/experiments/v4-exploratory.json`](../../configs/experiments/v4-exploratory.json). Nothing frozen in V1, V2 or V3 was retrained, re-selected or overwritten. The frozen `change-ltr-v3` model and the V2 LambdaMART release are only read.
 

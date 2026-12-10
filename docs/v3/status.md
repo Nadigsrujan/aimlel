@@ -1,4 +1,4 @@
-# V3 handoff completion status
+# Change Intelligence handoff completion status
 
 This records what was done against the four primary fixes in [the handoff](HANDOFF.md), the check that exercised each part, and what is still open. Frozen V1, V2 and V3 inputs were not edited. The new code is in new modules (`scripts/v3/graphdiff.py`, `selection.py`, `demo.py`, `frontend/src/v3/`) or in the unfrozen V3 adapter files (`api.py`, `patches.py`, `runtime.py`).
 

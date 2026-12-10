@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { modelName } from "../labels.js";
 import { api } from "../api/client.js";
 import ResearchInstrument from "./ResearchInstrument.jsx";
 import FinalStudy from "./FinalStudy.jsx";
@@ -101,7 +102,7 @@ export default function ResearchPanel() {
               .map(([name, value]) => (
                 <div className="benchmark-row" key={name}>
                   <div>
-                    <span>{name}</span>
+                    <span>{modelName(name)}</span>
                     <strong>{(value * 100).toFixed(1)}%</strong>
                   </div>
                   <div className="benchmark-track">

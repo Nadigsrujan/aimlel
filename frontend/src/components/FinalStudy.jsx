@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { modelName } from "../labels.js";
 
 const percent = (value) => `${(100 * value).toFixed(1)}%`;
 const interval = (value) =>
@@ -77,7 +78,7 @@ export default function FinalStudy() {
             {names.map((name) => (
               <tr key={name}>
                 <th>
-                  {name === "heterogeneous" ? "Fusion GraphSAGE" : baseline}
+                  {name === "heterogeneous" ? "Fusion GraphSAGE" : modelName(baseline)}
                 </th>
                 <td>{percent(report.macro[name].recall_at_5)}</td>
                 <td>
@@ -266,7 +267,7 @@ export default function FinalStudy() {
                 {Object.entries(report.supplemental_comparators.macro).map(
                   ([name, m]) => (
                     <tr key={name}>
-                      <td>{name}</td>
+                      <td>{modelName(name)}</td>
                       <td>{percent(m.recall_at_5)}</td>
                       <td>{percent(m.recall_at_10)}</td>
                       <td>{m.map_at_10.toFixed(3)}</td>
