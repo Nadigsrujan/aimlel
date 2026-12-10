@@ -1,0 +1,637 @@
+{
+ "repo": "pydata/xarray",
+ "head": "2846938bbb820c5108bec6e9c80c785c0c8bf2b1",
+ "queries": [
+  {
+   "fix": "569f2fba58e7f1293ba474cc3663e7ba37ba0bbf",
+   "subject": "Fix nightly MultiIndex test failure and new test warnings (#11655)",
+   "revision": "a8484b26b40d55280f085f24e22f2c25c5351c65",
+   "targets": [
+    "xarray/tests/backends/test_zarr.py",
+    "xarray/tests/test_indexes.py"
+   ],
+   "sources": [
+    "xarray/plot/utils.py"
+   ],
+   "culprits": [
+    "f515b4d12d2ca019feff3ec772300ce33fbfad54"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 10,
+    "prescore": 24,
+    "model": 24
+   },
+   "model_runs": 8,
+   "seconds": 29.1
+  },
+  {
+   "fix": "ca4963c56c17bd44b1de6452b4fdcf423d04fc3a",
+   "subject": "Fix CI: mypy errors and doctest warning (#11535)",
+   "revision": "ec0e4e0c44188b0214025cad29936ec1860172c7",
+   "targets": [
+    "xarray/tests/__init__.py",
+    "xarray/tests/test_plot.py"
+   ],
+   "sources": [
+    "doc/conf.py",
+    "xarray/namedarray/dtypes.py",
+    "xarray/namedarray/pycompat.py"
+   ],
+   "culprits": [
+    "3dc9eb83149a1214059a5381541b99aeff5dbaf9"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 7,
+    "direct_then_recency": 11,
+    "prescore": 25,
+    "model": 25
+   },
+   "model_runs": 8,
+   "seconds": 10.8
+  },
+  {
+   "fix": "8bed33fe790eb9599cc302bc590cd8d9eb659338",
+   "subject": "Fix mypy errors with newer pandas-stubs (#11066)",
+   "revision": "018ad08b12e8471b8bcc0135ce59b227f50da54b",
+   "targets": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_duck_array_ops.py",
+    "xarray/tests/test_plot.py"
+   ],
+   "sources": [
+    "xarray/coding/cftimeindex.py",
+    "xarray/core/coordinates.py",
+    "xarray/core/dataset.py",
+    "xarray/core/extension_array.py",
+    "xarray/core/indexes.py",
+    "xarray/core/missing.py"
+   ],
+   "culprits": [
+    "15f9b9b785a9721f12f29a82de642711df53bb55"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 24,
+    "direct_then_recency": 9,
+    "prescore": 9,
+    "model": 9
+   },
+   "model_runs": 8,
+   "seconds": 13.0
+  },
+  {
+   "fix": "3a05647183180662daac2f2c8844b4c5ad060d6a",
+   "subject": "Fix equivalent() for NumPy scalar NaN comparison (#10838)",
+   "revision": "20d377347154412aed41697da23274ca48c0fd54",
+   "targets": [
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_utils.py"
+   ],
+   "sources": [
+    "xarray/core/utils.py"
+   ],
+   "culprits": [
+    "86948187248d6d26ea11519b6cb27bb888f6f3a7"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 24,
+    "direct_then_recency": 24,
+    "prescore": 3,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 22.6
+  },
+  {
+   "fix": "c131fbf1bb5ab7769728867b70bdf5179f01b40f",
+   "subject": "Fix reverting default netCDF engine (and prepare 2025.10.1 release) (#10828)",
+   "revision": "7659b2df8f5e826978412f1a40a3133f891fb9bd",
+   "targets": [
+    "xarray/tests/test_backends_api.py"
+   ],
+   "sources": [
+    "xarray/backends/api.py",
+    "xarray/backends/writers.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/dataset.py",
+    "xarray/core/options.py"
+   ],
+   "culprits": [
+    "4722bf1301c55a6d8178e7202c5a4c47b61ea88e",
+    "64704605a4912946d2835e54baa2905b8b4396a9"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 12,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 15.7
+  },
+  {
+   "fix": "78b3e9d8e18109b10b8478ece38caf699ee38eff",
+   "subject": "Fix to_netcdf(compute=False) with Dask distributed (#10730)",
+   "revision": "36ee5009cd62200509dec632a12c61af00d4bf73",
+   "targets": [
+    "xarray/tests/test_distributed.py"
+   ],
+   "sources": [
+    "xarray/backends/api.py"
+   ],
+   "culprits": [
+    "89c913a986f83cbfe39c2491be9afa964a005cf4"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 27,
+    "direct_then_recency": 27,
+    "prescore": 1,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 14.6
+  },
+  {
+   "fix": "d2c9fd8b4760497c3b9e35639b902269ad2cf296",
+   "subject": "fix: don't destroy dtypes in to_dataframe (#10705)",
+   "revision": "7893348b7952316cb28d3b38c6aa6db8a2c320fe",
+   "targets": [
+    "xarray/tests/test_dataarray.py"
+   ],
+   "sources": [
+    "xarray/core/coordinates.py"
+   ],
+   "culprits": [
+    "a13a2556a29b3c5ba342a402b2598bab42939b46"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 12.0
+  },
+  {
+   "fix": "7a3cd0c21e7c21ed1f624bce95ee12e9e82aef02",
+   "subject": "Fix unreleased bug in DataTree.to_zarr() with mode='r+' (#10685)",
+   "revision": "0b0791be0eb4cfe49537cfc2e1ced8ff4fd7c771",
+   "targets": [
+    "xarray/tests/test_backends_datatree.py"
+   ],
+   "sources": [
+    "xarray/core/datatree_io.py"
+   ],
+   "culprits": [
+    "89c913a986f83cbfe39c2491be9afa964a005cf4"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 14,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 8.7
+  },
+  {
+   "fix": "f95bd2d3bc5584761e0683b04e74a8ea6712c5fc",
+   "subject": "(fix): `ndim` accessible as `np.ndim` on `PandasExtensionArray` (#10414)",
+   "revision": "97fb90b2711c2a712faa189b9564857bb4930505",
+   "targets": [
+    "xarray/tests/test_variable.py"
+   ],
+   "sources": [
+    "xarray/coding/variables.py",
+    "xarray/core/duck_array_ops.py",
+    "xarray/core/extension_array.py",
+    "xarray/core/indexing.py",
+    "xarray/indexes/range_index.py"
+   ],
+   "culprits": [
+    "245be4b8e154c53c287a9fb95d63a72f611980ea"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 20,
+    "direct_then_recency": 20,
+    "prescore": 2,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 18.0
+  },
+  {
+   "fix": "c8affb3c17769121a3a9895f8cfad6ed137a6e0f",
+   "subject": "Fix BinGrouper when labels is not specified (#10295)",
+   "revision": "dd9a46b7a035b9d0a9dad921fb2a4d8c6943d9d9",
+   "targets": [
+    "xarray/tests/test_groupby.py"
+   ],
+   "sources": [
+    "xarray/groupers.py"
+   ],
+   "culprits": [
+    "e37bfbf1bff63476de9e9d95eedbbd66d864f588"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 19,
+    "direct_then_recency": 5,
+    "prescore": 5,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 10.8
+  },
+  {
+   "fix": "93a4c03db25e6c4a07b3672ea349f49c5cb707e8",
+   "subject": "(fix): remove `_getattr__` method for `PandasExtensionArray` (#10250)",
+   "revision": "b741d8cad4555fc3d7db637cfd8d7c03f6c5ab32",
+   "targets": [
+    "xarray/tests/__init__.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_duck_array_ops.py",
+    "xarray/tests/test_groupby.py"
+   ],
+   "sources": [
+    "xarray/core/dataset.py",
+    "xarray/core/extension_array.py",
+    "xarray/core/formatting.py",
+    "xarray/core/indexing.py",
+    "xarray/core/variable.py"
+   ],
+   "culprits": [
+    "2f1751df7fb1d7c2baab9f559b220eb37ecc14e0",
+    "6167eaa29a363b37914a1fd74b4e215d4fdbc7b4"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 11,
+    "direct_then_recency": 5,
+    "prescore": 5,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 9.0
+  },
+  {
+   "fix": "969d991ef41dd2be55d7d98609a447733fac1bac",
+   "subject": "Fix mypy (#10232)",
+   "revision": "a66d5b57581ccb855b72bb045d4d6d39c8df7fa9",
+   "targets": [
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_datatree.py",
+    "xarray/tests/test_pandas_to_xarray.py"
+   ],
+   "sources": [
+    "xarray/computation/fit.py",
+    "xarray/core/utils.py",
+    "xarray/plot/dataarray_plot.py",
+    "xarray/plot/utils.py"
+   ],
+   "culprits": [
+    "fe40be3950ee6863f469c625875e4d9c7cd0f857"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 17,
+    "direct_then_recency": 4,
+    "prescore": 4,
+    "model": 4
+   },
+   "model_runs": 8,
+   "seconds": 9.2
+  },
+  {
+   "fix": "ec88c2885ffb5ecdc61c7c739541954785096472",
+   "subject": "Fix GroupBy first, last with flox (#10173)",
+   "revision": "fe40be3950ee6863f469c625875e4d9c7cd0f857",
+   "targets": [
+    "xarray/tests/conftest.py",
+    "xarray/tests/test_groupby.py"
+   ],
+   "sources": [
+    "xarray/core/groupby.py"
+   ],
+   "culprits": [
+    "2da7f557a75161aa193aef5314d26d61a29e90a5"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 16.4
+  },
+  {
+   "fix": "d62b276751b0f8b412e2b22aeb0f309f6bab7a27",
+   "subject": "Fix some typing (#9988)",
+   "revision": "1c7ee65d560fa3067dc4424c672393839fa972d3",
+   "targets": [
+    "xarray/tests/test_backends_datatree.py"
+   ],
+   "sources": [
+    "xarray/backends/api.py",
+    "xarray/backends/zarr.py",
+    "xarray/core/datatree_io.py",
+    "xarray/core/types.py"
+   ],
+   "culprits": [
+    "60a4a49bdc75ba89c0b47c10df8fd133c0cc31a3"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 21,
+    "direct_then_recency": 21,
+    "prescore": 7,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 11.9
+  },
+  {
+   "fix": "5761de6812015e3a1deb1cee86e6905a30575155",
+   "subject": "fix upstream dev issues (#9953)",
+   "revision": "6bea71572120c0eef2e4bf8d269d32b17a39dc35",
+   "targets": [
+    "xarray/tests/test_variable.py"
+   ],
+   "sources": [
+    "xarray/coding/times.py"
+   ],
+   "culprits": [
+    "6bea71572120c0eef2e4bf8d269d32b17a39dc35"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 10.4
+  },
+  {
+   "fix": "e6742862faca1cc28a557f9621e48b872cde4a3e",
+   "subject": "fix cf decoding of grid_mapping (#9765)",
+   "revision": "0f8ff5c2e890d3fe03cfc86e9024024a1f3cfce8",
+   "targets": [
+    "xarray/tests/test_conventions.py"
+   ],
+   "sources": [
+    "xarray/conventions.py"
+   ],
+   "culprits": [
+    "bce5ce489a8caa2949f9c6798d30a6ba9ed86557"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 16,
+    "direct_then_recency": 16,
+    "prescore": 2,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 21.1
+  },
+  {
+   "fix": "55ec43609b79448ef0e6f9bb83fa929fde6bc399",
+   "subject": "Fix typos found by codespell (#9721)",
+   "revision": "a26c81677ed5c3ae45fd874469c0799b539bc54d",
+   "targets": [
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_plot.py"
+   ],
+   "sources": [
+    "xarray/backends/zarr.py",
+    "xarray/core/groupby.py",
+    "xarray/plot/dataset_plot.py"
+   ],
+   "culprits": [
+    "a00bc919edffc1e5fb5703b2dcd6a4749acf2619",
+    "b133fdca71fd614b8056c3e995062b2834320ba5"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 10,
+    "prescore": 6,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 11.4
+  },
+  {
+   "fix": "577221db8479fe6175206648e3b0a0c9f22d0cfe",
+   "subject": "Fix writing of DataTree subgroups to zarr or netCDF (#9677)",
+   "revision": "fc05da90e860312171ae30d16a79f0a72f8e0f5d",
+   "targets": [
+    "xarray/tests/test_backends_datatree.py"
+   ],
+   "sources": [
+    "xarray/core/datatree.py",
+    "xarray/core/datatree_io.py"
+   ],
+   "culprits": [
+    "5fd50c501f4ff03067b5a87429033597e7efa02e"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 7,
+    "prescore": 6,
+    "model": 7
+   },
+   "model_runs": 8,
+   "seconds": 14.7
+  },
+  {
+   "fix": "df87f692ea3d68ec90bc19fb227996413ee083a0",
+   "subject": "Fix multiple grouping with missing groups (#9650)",
+   "revision": "01831a4507f4c1f5bd362041521d5fdb7274addf",
+   "targets": [
+    "xarray/tests/test_groupby.py"
+   ],
+   "sources": [
+    "xarray/core/dataarray.py",
+    "xarray/core/dataset.py",
+    "xarray/core/groupby.py"
+   ],
+   "culprits": [
+    "b9780e7a32b701736ebcf33d9cb0b380e92c91d5"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 5,
+    "prescore": 3,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 17.5
+  },
+  {
+   "fix": "7486f4ee794a7b8ea7185d912a226a9d97c3ec19",
+   "subject": "Bug fixes for DataTree indexing and aggregation (#9626)",
+   "revision": "56f0e488e2fea17e3aa38310cd49ab0718fd9a15",
+   "targets": [
+    "xarray/tests/test_datatree.py"
+   ],
+   "sources": [
+    "xarray/core/datatree.py"
+   ],
+   "culprits": [
+    "707231e3ae17d2dcb68975e5189c42421a88d0df",
+    "c057d13ab3df3f5dbc5e23b7de6ff9a728cf669e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 7,
+    "direct_then_recency": 5,
+    "prescore": 5,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 9.3
+  },
+  {
+   "fix": "ab84e048c2d80c82af692ec52dc37d31fc49f123",
+   "subject": "Fix DataTree repr to not repeat inherited coordinates (#9532)",
+   "revision": "2a6212e1255ea56065ec1bfad8d484fbdad33945",
+   "targets": [
+    "xarray/tests/test_datatree.py"
+   ],
+   "sources": [
+    "xarray/core/formatting.py"
+   ],
+   "culprits": [
+    "a6bacfe1fe3e4ce1e13367130d41009be441ae67"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 19,
+    "direct_then_recency": 7,
+    "prescore": 7,
+    "model": 7
+   },
+   "model_runs": 7,
+   "seconds": 18.9
+  },
+  {
+   "fix": "781877cb76dd2806dbefded817ce7e012f5a4c2e",
+   "subject": "Fix `DataTree.coords.__setitem__` by adding `DataTreeCoordinates` class (#9451)",
+   "revision": "fac2c89ee634ff572e6c6318c40b1b729a07cbac",
+   "targets": [
+    "xarray/tests/test_datatree.py"
+   ],
+   "sources": [
+    "xarray/core/coordinates.py",
+    "xarray/core/datatree.py"
+   ],
+   "culprits": [
+    "12c690f4bd72141798d7c3991a95abf88b5d76d3",
+    "40666b2ed9caadd134714ca185f612961a04fca9",
+    "fac2c89ee634ff572e6c6318c40b1b729a07cbac"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 7,
+   "seconds": 11.7
+  },
+  {
+   "fix": "40666b2ed9caadd134714ca185f612961a04fca9",
+   "subject": "Fix inheritance in DataTree.copy() (#9457)",
+   "revision": "45a0027b2ddfef8c8b19ca518360838f4d9480c1",
+   "targets": [
+    "xarray/tests/test_datatree.py"
+   ],
+   "sources": [
+    "asv_bench/benchmarks/datatree.py",
+    "xarray/core/datatree.py",
+    "xarray/core/formatting.py",
+    "xarray/core/formatting_html.py"
+   ],
+   "culprits": [
+    "0af197985840a715c3566b6bdb5f355b21224e92"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 6,
+    "prescore": 24,
+    "model": 24
+   },
+   "model_runs": 8,
+   "seconds": 9.2
+  },
+  {
+   "fix": "68e86f46fd7964887a77a20e7f0320673625bc1c",
+   "subject": "Fix rechunking to a frequency with empty bins. (#9364)",
+   "revision": "28dfea76a8edcb4fa8c90801964f39bc706b38ab",
+   "targets": [
+    "xarray/tests/test_dataset.py"
+   ],
+   "sources": [
+    "xarray/core/dataset.py"
+   ],
+   "culprits": [
+    "af12604d6f700a53abec009e488ba31ba8d74ada"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 16,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 21.4
+  },
+  {
+   "fix": "1ac19c4231e3e649392add503ae5a13d8e968aef",
+   "subject": "cftime: Fix resampling when time bins straddle \"0001-01-01\" (#9116)",
+   "revision": "c7cb9f7eadb750618ea11121c2741b331fdf966c",
+   "targets": [
+    "xarray/tests/test_cftime_offsets.py",
+    "xarray/tests/test_groupby.py"
+   ],
+   "sources": [
+    "xarray/coding/cftime_offsets.py"
+   ],
+   "culprits": [
+    "71fce9b0be5a00004a4ba0ff30c3e661f1790cdb"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 22,
+    "direct_then_recency": 7,
+    "prescore": 7,
+    "model": 7
+   },
+   "model_runs": 8,
+   "seconds": 10.5
+  }
+ ]
+}

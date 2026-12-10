@@ -1,0 +1,620 @@
+{
+ "repo": "python-poetry/poetry",
+ "head": "3e3f1827b91d1c9b11be8fe6a8bcdb59732d2bfe",
+ "queries": [
+  {
+   "fix": "406ff8932e8775e1a82cea9f7f85c4b4b651eec7",
+   "subject": "fix: do not cache partial repositories (#11242)",
+   "revision": "31c50cbdd48978bfacbeb25ba802817b3283b1c2",
+   "targets": [
+    "tests/utils/test_authenticator.py"
+   ],
+   "sources": [
+    "src/poetry/utils/authenticator.py"
+   ],
+   "culprits": [
+    "86093b2cb42389125430918eba79303155190c7f"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 14.8
+  },
+  {
+   "fix": "20da0fc94475d62d5ef9f382431639001234553d",
+   "subject": "fix(config): report the setting name for invalid integer values from environment variables (#11149)",
+   "revision": "d5991b1bc1e5e6a1b23c8bb09745079c45652c52",
+   "targets": [
+    "tests/config/test_config.py"
+   ],
+   "sources": [
+    "src/poetry/config/config.py"
+   ],
+   "culprits": [
+    "2de9b88285075eb8252da30e186d34c64b508a3f"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 12.9
+  },
+  {
+   "fix": "f8408cab10a99ad81e4e16a0f2fda9593f5f089f",
+   "subject": "fix TypeError when using `installer.builtin-uninstall` (#11077)",
+   "revision": "165fb4b42e0138249abf58e3228d1f2d14cee826",
+   "targets": [
+    "tests/conftest.py",
+    "tests/installation/test_uninstaller.py",
+    "tests/repositories/test_installed_repository.py",
+    "tests/utils/env/test_env.py"
+   ],
+   "sources": [
+    "src/poetry/installation/uninstaller.py",
+    "src/poetry/utils/env/base_env.py",
+    "src/poetry/utils/env/null_env.py",
+    "src/poetry/utils/env/system_env.py",
+    "src/poetry/utils/env/virtual_env.py"
+   ],
+   "culprits": [
+    "6e5b59f58021867e6ffa856c404846fda8d0c5e0",
+    "f323c547437f4d602dc20dac942b04ffe8d62045"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 15,
+    "direct_then_recency": 3,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 8.7
+  },
+  {
+   "fix": "98df56f83d9948b4d4367977ad8a9329e2c865d9",
+   "subject": "Fix sdist extraction on older Python versions (#11037)",
+   "revision": "2fbd57688e5b22cb28bbb32f7316c7f6292ffd26",
+   "targets": [
+    "tests/utils/test_helpers.py"
+   ],
+   "sources": [
+    "src/poetry/utils/helpers.py"
+   ],
+   "culprits": [
+    "812a81670bdb2e67f4e4ce3665f333cea2546556"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 8.0
+  },
+  {
+   "fix": "92443a905e4d963584170eff90da410a6389ed48",
+   "subject": "fix(solver): resolve conflicts between mutually exclusive markers (#10944)",
+   "revision": "967c46d20da005aced2e5471b98a89be8226af64",
+   "targets": [
+    "tests/puzzle/test_solver.py"
+   ],
+   "sources": [
+    "src/poetry/mixology/version_solver.py",
+    "src/poetry/puzzle/provider.py"
+   ],
+   "culprits": [
+    "967c46d20da005aced2e5471b98a89be8226af64"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 8.7
+  },
+  {
+   "fix": "6a81e6069f8a01edb58b12c9890113ffb13c0116",
+   "subject": "fix: ignore different URL in cache staleness check (#10699)",
+   "revision": "697c1709468cf74858b6c041d66bc785b4b10c3e",
+   "targets": [
+    "tests/puzzle/test_provider.py"
+   ],
+   "sources": [
+    "src/poetry/puzzle/provider.py"
+   ],
+   "culprits": [
+    "8a1b01157a38c3efd837576bbd28c2e60400c980"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 16,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 11.1
+  },
+  {
+   "fix": "6f31f56c3ecb3357d75cd58496e215a6a67e79bc",
+   "subject": "fix error of removing packages if nested groups (include-group) are used in pep735 style (#10587)",
+   "revision": "b77929683296547d68266cdbab2f1a2d4c9eaa91",
+   "targets": [
+    "tests/console/commands/test_remove.py"
+   ],
+   "sources": [
+    "src/poetry/console/commands/remove.py"
+   ],
+   "culprits": [
+    "41a7d220b8d2a31ae03072c0395464c4937e936c"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.4
+  },
+  {
+   "fix": "41a7d220b8d2a31ae03072c0395464c4937e936c",
+   "subject": "fix remove if standard and poetry section is used (#10130)",
+   "revision": "bd060f6c1565c82035c9af6d8d001ad6f7eb9501",
+   "targets": [
+    "tests/console/commands/test_remove.py"
+   ],
+   "sources": [
+    "src/poetry/console/commands/remove.py"
+   ],
+   "culprits": [
+    "0953bab08b840b2a1b0b5cc924303c1bcee8924e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 7.4
+  },
+  {
+   "fix": "1791aa4129757188ac2dba1ee1d3a374149ac019",
+   "subject": "fix \"env use python\" to use Python in PATH (#10187)",
+   "revision": "36e1c639f8cb850dabcb9fdbe7dce465ce97a0ca",
+   "targets": [
+    "tests/utils/env/python/test_manager.py",
+    "tests/utils/env/python/test_python_providers.py"
+   ],
+   "sources": [
+    "src/poetry/utils/env/python/manager.py",
+    "src/poetry/utils/env/python/providers.py"
+   ],
+   "culprits": [
+    "205835a4f73e518d431d904c8907cd09014a3978",
+    "73f41951fdcd6a920ed40219376d55f842a41096"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 17,
+    "direct_then_recency": 17,
+    "prescore": 2,
+    "model": 4
+   },
+   "model_runs": 8,
+   "seconds": 9.2
+  },
+  {
+   "fix": "9d6622209aad56fb5e7b7d1b91118faa4da51313",
+   "subject": "fix considered python constraint for overrides (#10157)",
+   "revision": "57c201c53a8f716ecc152100719f3124d343fe4a",
+   "targets": [
+    "tests/puzzle/test_solver.py"
+   ],
+   "sources": [
+    "src/poetry/puzzle/provider.py"
+   ],
+   "culprits": [
+    "c4f0fd5f9c5333c661d7cd89443d31798a5663c8"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 11,
+    "prescore": 5,
+    "model": 8
+   },
+   "model_runs": 8,
+   "seconds": 7.7
+  },
+  {
+   "fix": "0bb0e91974820b8ee2f97ab8ac21f132e47303e6",
+   "subject": "fix(ux): improve command not found error",
+   "revision": "4dca63d40c73cff6e6f680976ba8f6cb71b2bb89",
+   "targets": [
+    "tests/console/test_application.py",
+    "tests/console/test_application_command_not_found.py",
+    "tests/console/test_application_removed_commands.py"
+   ],
+   "sources": [
+    "src/poetry/console/application.py"
+   ],
+   "culprits": [
+    "4dca63d40c73cff6e6f680976ba8f6cb71b2bb89"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 7.7
+  },
+  {
+   "fix": "a194eacf71f35bb27aa1113b594b223d4508960d",
+   "subject": "fix(cli): sort global opts prior to io config",
+   "revision": "78f39aecfe081c60c5be4146030e6431e6e1e419",
+   "targets": [
+    "tests/console/test_application_global_options.py"
+   ],
+   "sources": [
+    "src/poetry/console/application.py"
+   ],
+   "culprits": [
+    "ca3bc82a443fbb2b0232ea0e94bee69492c8e306"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 14,
+    "direct_then_recency": 15,
+    "prescore": 3,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 6.9
+  },
+  {
+   "fix": "d670a7a016e6541d08e31f10ef0b696251bd0958",
+   "subject": "[pre-commit.ci] auto fixes from pre-commit.com hooks",
+   "revision": "47dec1e9fab29c7d439753f409a74d92e1fb69d8",
+   "targets": [
+    "tests/console/commands/env/test_info.py",
+    "tests/console/commands/test_about.py",
+    "tests/console/commands/test_add.py",
+    "tests/console/commands/test_config.py",
+    "tests/console/commands/test_init.py",
+    "tests/console/test_exections_poetry_runtime_error.py",
+    "tests/packages/test_locker.py"
+   ],
+   "sources": [
+    "src/poetry/console/commands/about.py",
+    "src/poetry/console/exceptions.py",
+    "src/poetry/puzzle/provider.py",
+    "src/poetry/utils/dependency_specification.py",
+    "src/poetry/utils/env/__init__.py"
+   ],
+   "culprits": [
+    "500f68c52d0cf82b798b6b2a70b915e5d4d081d3"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 4,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 7.6
+  },
+  {
+   "fix": "ca3bc82a443fbb2b0232ea0e94bee69492c8e306",
+   "subject": "fix(app): improve global opt and run cmd parsing (#10067)",
+   "revision": "8f9539959d9e5d7c9e69d316ffb973e8f83c4801",
+   "targets": [
+    "tests/console/commands/test_run.py",
+    "tests/console/test_application.py"
+   ],
+   "sources": [
+    "src/poetry/console/application.py"
+   ],
+   "culprits": [
+    "8553309167e36907b0e958dc01766074ec65acbd",
+    "ff3f8bd6337ade555d4a24c76e2e68116f30f310"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 16,
+    "direct_then_recency": 16,
+    "prescore": 8,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 6.5
+  },
+  {
+   "fix": "ff3f8bd6337ade555d4a24c76e2e68116f30f310",
+   "subject": "fix(application): check context options preflight",
+   "revision": "67bb5d41e8ba4c685ec7a990a1e61f1d5ccfa769",
+   "targets": [
+    "tests/console/test_application_global_options.py",
+    "tests/utils/test_helpers.py"
+   ],
+   "sources": [
+    "src/poetry/console/application.py",
+    "src/poetry/utils/helpers.py"
+   ],
+   "culprits": [
+    "8553309167e36907b0e958dc01766074ec65acbd"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 7.2
+  },
+  {
+   "fix": "0ac2c1aed9d169220de46ece364bc4764d5c3ba3",
+   "subject": "fix: `update`, `add` and `remove` shall not uninstall extra dependencies",
+   "revision": "32ec5cbbf17709340b6db7625bc6039e4484ec6b",
+   "targets": [
+    "tests/installation/test_installer.py",
+    "tests/puzzle/test_transaction.py"
+   ],
+   "sources": [
+    "src/poetry/puzzle/transaction.py"
+   ],
+   "culprits": [
+    "b8a5fb6e226b25aaa81d43be1679bee13ef9046c"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 29,
+    "direct_then_recency": 4,
+    "prescore": 4,
+    "model": 4
+   },
+   "model_runs": 8,
+   "seconds": 7.9
+  },
+  {
+   "fix": "30fe6c7fc9d2e481a892891824ee6b4046cb302e",
+   "subject": "fix: `update`, `add` and `remove` with `--only` shall not uninstall dependencies from all other groups",
+   "revision": "d6dbe8c0e180dfaf1e036ac1baa0216e1ddef87f",
+   "targets": [
+    "tests/installation/test_installer.py",
+    "tests/puzzle/test_transaction.py"
+   ],
+   "sources": [
+    "src/poetry/installation/installer.py",
+    "src/poetry/puzzle/transaction.py"
+   ],
+   "culprits": [
+    "cdfd955144204c25b277309007c332aaee8be28c"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 25,
+    "direct_then_recency": 27,
+    "prescore": 5,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 7.7
+  },
+  {
+   "fix": "4df8d63b548dd5d973c09123e50d8469db62fa83",
+   "subject": "fix: sync command should really add `--sync` option to installer (#9946)",
+   "revision": "5d8f8800b2cbb53da8057965663844bd1e04e455",
+   "targets": [
+    "tests/console/commands/self/test_install.py",
+    "tests/console/commands/self/test_sync.py",
+    "tests/console/commands/test_sync.py"
+   ],
+   "sources": [
+    "src/poetry/console/commands/install.py",
+    "src/poetry/console/commands/self/sync.py",
+    "src/poetry/console/commands/sync.py"
+   ],
+   "culprits": [
+    "756e1a377dba2282a7a29d768131e1498556393f"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 7.8
+  },
+  {
+   "fix": "a9793c9231fa0e21ae56eff2852649b2cd75bdbf",
+   "subject": "executor: fix race condition with forked git repos",
+   "revision": "e275994718664dad4b2e8c01a895fa988a69af4b",
+   "targets": [
+    "tests/installation/test_executor.py"
+   ],
+   "sources": [
+    "src/poetry/installation/executor.py"
+   ],
+   "culprits": [
+    "cb432176872a14cd4c095427893f9e89165c61a9"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 21,
+    "direct_then_recency": 5,
+    "prescore": 5,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 13.3
+  },
+  {
+   "fix": "3d7b75cc13adc99f759d2b58920702972251f22b",
+   "subject": "fix requests auto decode file (#8701)",
+   "revision": "5ddc81ca8cd296380e8b9985bb5c1006f977241f",
+   "targets": [
+    "tests/utils/test_helpers.py"
+   ],
+   "sources": [
+    "src/poetry/utils/helpers.py"
+   ],
+   "culprits": [
+    "333bb78b15f5fa28fb9368c6330094a5a8f55454"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 25,
+    "direct_then_recency": 26,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 11.8
+  },
+  {
+   "fix": "3900d81933dfba2cf4e2d072ef7fd95c8b6190a0",
+   "subject": "fix `poetry init` (#8655)",
+   "revision": "b25ebfd1ec7cc116bf87cf796002f07a4f3e6e1c",
+   "targets": [
+    "tests/console/commands/test_init.py"
+   ],
+   "sources": [
+    "src/poetry/console/commands/init.py"
+   ],
+   "culprits": [
+    "2234d714b14530e1cc02478afb25543b187c4040"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 11,
+    "direct_then_recency": 11,
+    "prescore": 2,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.1
+  },
+  {
+   "fix": "092402dbc1a83f5c0d7eecb175e90d6739c4a52a",
+   "subject": "fix race condition to avoid downloading the same artifact in multiple threads and trying to store it in the same location of the artifact cache",
+   "revision": "63490057650320412fbd8b113f25ac51647421ef",
+   "targets": [
+    "tests/installation/test_executor.py",
+    "tests/utils/test_cache.py"
+   ],
+   "sources": [
+    "src/poetry/utils/cache.py"
+   ],
+   "culprits": [
+    "63490057650320412fbd8b113f25ac51647421ef"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 6.6
+  },
+  {
+   "fix": "c014608d633ea60a223fcc0985418b1eb0c01141",
+   "subject": "fix urljoin for arbitrary URL protocols (#8020)",
+   "revision": "9e1dd3c60818e78448abc9c35e5d62bff0df0297",
+   "targets": [
+    "tests/integration/test_utils_vcs_git.py"
+   ],
+   "sources": [
+    "src/poetry/vcs/git/backend.py"
+   ],
+   "culprits": [
+    "1a0610f108ab5a0d834e4c7d082b803b9b313a01"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.9
+  },
+  {
+   "fix": "f3f71ea260b8f989a3827999aabca38dc582d707",
+   "subject": "fix: revert #7916 to fix caching issue resulting in missing dependencies (#7995)",
+   "revision": "92179755f8c16aa93d65ad708a4e6d3dbd15957c",
+   "targets": [
+    "tests/utils/test_authenticator.py"
+   ],
+   "sources": [
+    "src/poetry/repositories/http_repository.py",
+    "src/poetry/utils/authenticator.py"
+   ],
+   "culprits": [
+    "9d03170f6963a1d603011e728f405d2b89021e50"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 20,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 7.8
+  },
+  {
+   "fix": "6b3a6161103ff35908608eb324cfa015bb4a785a",
+   "subject": "fix: respect retry-after header with 429 responses",
+   "revision": "fba14ba5edabd98fd57737e2d583896db54c3fee",
+   "targets": [
+    "tests/utils/test_authenticator.py"
+   ],
+   "sources": [
+    "src/poetry/publishing/uploader.py",
+    "src/poetry/utils/authenticator.py",
+    "src/poetry/utils/constants.py"
+   ],
+   "culprits": [
+    "fba14ba5edabd98fd57737e2d583896db54c3fee"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 13.8
+  }
+ ]
+}

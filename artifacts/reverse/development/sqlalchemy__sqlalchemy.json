@@ -1,0 +1,650 @@
+{
+ "repo": "sqlalchemy/sqlalchemy",
+ "head": "c6494316e0b42b724433cd0d14491f3c229ba14f",
+ "queries": [
+  {
+   "fix": "0598d553b7f39a3db433c693cd7117ad5c57ef14",
+   "subject": "fix catastrophic backtracking in sqlite foreign key reflection regex",
+   "revision": "38f2d0c3882e932d9eb46701c2c9f704c7f057e2",
+   "targets": [
+    "test/dialect/sqlite/test_reflection.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/dialects/sqlite/base.py"
+   ],
+   "culprits": [
+    "37c484667d03aea7ba9216a64f48dcf6ff7877b2"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 9,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 31.6
+  },
+  {
+   "fix": "004bab376fd769cb33efa128071459a0dd480eec",
+   "subject": "doc fixes",
+   "revision": "1c80d10e47e4c37937dbffaee2bfde11dc0f441d",
+   "targets": [
+    "lib/sqlalchemy/testing/profiles_file.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/dialects/sqlite/base.py"
+   ],
+   "culprits": [
+    "c3efa7b70c10f79cbbd0acdc743b5b94f6996d60"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 22,
+    "direct_then_recency": 22,
+    "prescore": 25,
+    "model": 25
+   },
+   "model_runs": 8,
+   "seconds": 25.6
+  },
+  {
+   "fix": "0dcfa5e9ea49e481a7a35130f654cbdd3a8c1405",
+   "subject": "Fixes: 13363 Process ORM result rows as plain tuples without Row construction",
+   "revision": "bfe559a7e4d69e5699c390ac9cafd2a5a2d38078",
+   "targets": [
+    "lib/sqlalchemy/testing/fixtures/base.py",
+    "test/engine/test_logging.py",
+    "test/orm/test_loading.py",
+    "test/perf/compiled_extensions/result.py",
+    "test/sql/test_resultset.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/engine/_result_cy.py",
+    "lib/sqlalchemy/orm/loading.py",
+    "lib/sqlalchemy/orm/strategies.py"
+   ],
+   "culprits": [
+    "efa87e25009f815f47a2a3a2a0e639bddf33a459"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 15,
+    "direct_then_recency": 16,
+    "prescore": 4,
+    "model": 4
+   },
+   "model_runs": 8,
+   "seconds": 18.1
+  },
+  {
+   "fix": "40c2400af7d44a528358ea1d73c275a85bb75616",
+   "subject": "[typing] Fix type error when passing Mapped columns to values()",
+   "revision": "b9e3cacb0e7025a31458f09d0cb0c72da0c5f660",
+   "targets": [
+    "test/typing/plain_files/sql/dml.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/sql/_elements_constructors.py",
+    "lib/sqlalchemy/sql/_selectable_constructors.py",
+    "lib/sqlalchemy/sql/_typing.py",
+    "lib/sqlalchemy/sql/coercions.py",
+    "lib/sqlalchemy/sql/elements.py",
+    "lib/sqlalchemy/sql/selectable.py"
+   ],
+   "culprits": [
+    "b9e3cacb0e7025a31458f09d0cb0c72da0c5f660"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 46.3
+  },
+  {
+   "fix": "2169a2950479873cd42d62c3f81a6bd7caa8aaeb",
+   "subject": "additional fixes re: mariadb innodb etc.",
+   "revision": "3d6a109c839638d19790c20f301a6a9c69ad54e8",
+   "targets": [
+    "lib/sqlalchemy/testing/fixtures/sql.py",
+    "lib/sqlalchemy/testing/provision.py",
+    "test/orm/inheritance/test_abc_inheritance.py",
+    "test/orm/test_unitofwork.py",
+    "test/requirements.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/dialects/mysql/provision.py"
+   ],
+   "culprits": [
+    "88028954576a8d7e772160d74b14da62c0b4fd43"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 4,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 22.4
+  },
+  {
+   "fix": "fd3d17a30b15cc45ba18efaeb24ecc29b0ea1087",
+   "subject": "further fixes for _cleanup_mapped_str_annotation",
+   "revision": "a4e38d119913ca18462f2e9c6448c6e24d369df3",
+   "targets": [
+    "test/orm/declarative/test_tm_future_annotations.py",
+    "test/orm/declarative/test_tm_future_annotations_sync.py",
+    "test/orm/declarative/test_typed_mapping.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/decl_base.py",
+    "lib/sqlalchemy/orm/properties.py",
+    "lib/sqlalchemy/orm/util.py",
+    "lib/sqlalchemy/util/typing.py"
+   ],
+   "culprits": [
+    "e6b0b421d60ecf660cf3872f3f32dd2b7a739b59"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 36.4
+  },
+  {
+   "fix": "44be2ef4484345298825f547e21d2881cc4921a9",
+   "subject": "Fix regular expression for `SQLiteDialect.get_check_constraints`",
+   "revision": "e51ff826b9374cadb8eded370a808bc4dcbe56ba",
+   "targets": [
+    "test/dialect/test_sqlite.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/dialects/sqlite/base.py"
+   ],
+   "culprits": [
+    "4c8469947d79766813bc9326ef16c25ff6882f53"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 13,
+    "direct_then_recency": 3,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 16.3
+  },
+  {
+   "fix": "8a3bcd9af491b8a4737ce33e6dd96500342967d3",
+   "subject": "Fix typing to ensure that InstrumentedAttribute is hashable",
+   "revision": "f662dfc9d93f89ec16f87348ccf34af3b3d684da",
+   "targets": [
+    "test/typing/plain_files/orm/typed_queries.py",
+    "test/typing/plain_files/sql/common_sql_element.py",
+    "test/typing/plain_files/sql/dml.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/sql/elements.py",
+    "lib/sqlalchemy/sql/operators.py"
+   ],
+   "culprits": [
+    "b0be00601c0f7174c58bb6b34df0d90376a5051d"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 6,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 37.7
+  },
+  {
+   "fix": "017a43cb01b5bf93cd262e930627fb07410ef387",
+   "subject": "Fixed regression with callables as daclasses defaults",
+   "revision": "c781a27eecb730d688382e33e49e65b3fcaa2aaa",
+   "targets": [
+    "test/orm/declarative/test_dc_transforms.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/interfaces.py"
+   ],
+   "culprits": [
+    "8f720e1529af2b4810b0ae5379e13b343155eded"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 13,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 23.5
+  },
+  {
+   "fix": "f217a5c337ff8bf76edf96b3b38c91dceeebf67f",
+   "subject": "Fix equality comparison between a PG Range and a different class instance",
+   "revision": "0f5b3040a419fad404d3e2ea8abfb781be228066",
+   "targets": [
+    "test/dialect/postgresql/test_types.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/dialects/postgresql/ranges.py"
+   ],
+   "culprits": [
+    "3da784be647125f8727a92d1e386155e1f53c671"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 15,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 41.6
+  },
+  {
+   "fix": "8a152ec391118a05ac54974d0f013cf0e99c7832",
+   "subject": "fix construct_params() for render_postcompile; add new API",
+   "revision": "caccf151f2e1b357fa2a5d37135580ce9931eec2",
+   "targets": [
+    "lib/sqlalchemy/testing/assertions.py",
+    "test/sql/test_compiler.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/sql/compiler.py"
+   ],
+   "culprits": [
+    "06c234d037bdab48e716d6c5f5dc200095269474"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 20.6
+  },
+  {
+   "fix": "509ffeedefca1ad0ad8e29c6c3410d270fb3d2b9",
+   "subject": "fix optionalized forms for dict[]",
+   "revision": "46e6693cb3db445f18aa25d5e4ca613504bd12b3",
+   "targets": [
+    "test/orm/declarative/test_tm_future_annotations.py",
+    "test/orm/declarative/test_typed_mapping.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/properties.py",
+    "lib/sqlalchemy/orm/util.py",
+    "lib/sqlalchemy/util/typing.py"
+   ],
+   "culprits": [
+    "66f3533de86506327c753c1ea80b121692535745"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 27,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 102.3
+  },
+  {
+   "fix": "293b0e3dd8205185b84cd3baf2f078348437d245",
+   "subject": "suppport with_loader_criteria pickling w/ fixed callable",
+   "revision": "258d07e478eab9ee385f36a5c5fd56c56bf7dfea",
+   "targets": [
+    "test/orm/test_pickled.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/_orm_constructors.py",
+    "lib/sqlalchemy/orm/util.py"
+   ],
+   "culprits": [
+    "258d07e478eab9ee385f36a5c5fd56c56bf7dfea"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 5,
+    "model": 8
+   },
+   "model_runs": 8,
+   "seconds": 41.7
+  },
+  {
+   "fix": "47eff8b9e35dec9305d22484c17dd6c0649a876a",
+   "subject": "some typing fixes",
+   "revision": "ad86d32f7fbd1c6deda8ff3bebe0595c0f2986cc",
+   "targets": [
+    "test/orm/declarative/test_dc_transforms.py",
+    "test/orm/declarative/test_typed_mapping.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/decl_api.py",
+    "lib/sqlalchemy/orm/decl_base.py",
+    "lib/sqlalchemy/orm/util.py"
+   ],
+   "culprits": [
+    "18a73fb1d1c267842ead5dacd05a49f4344d8b22",
+    "a463b1109abb60fc85f8356f30c0351a4e2ed71e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 20,
+    "direct_then_recency": 3,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 16.5
+  },
+  {
+   "fix": "fe2045fb1c767436ed1e32359fe005dabead504a",
+   "subject": "fix result.columns() method",
+   "revision": "6aefaaa110fc239571c043fad1c8a6a4e1de4368",
+   "targets": [
+    "test/base/test_result.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/engine/result.py"
+   ],
+   "culprits": [
+    "15ef11e0ede82e44fb07f31b63d3db0712d8bf48"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 18,
+    "direct_then_recency": 18,
+    "prescore": 6,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 73.3
+  },
+  {
+   "fix": "3fd1a52794c5463854fe36cbe97595d8489bbf62",
+   "subject": "prevent Mapped[] auto-column logic w/ fixed table",
+   "revision": "afb9634fb28b00c7b0979660e3e0bfed6caafde5",
+   "targets": [
+    "test/orm/declarative/test_typed_mapping.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/decl_base.py"
+   ],
+   "culprits": [
+    "e545298e35ea9f126054b337e4b5ba01988b29f7"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 24,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 82.1
+  },
+  {
+   "fix": "1c73759353cdf009c21aa1a56caed574c7d5cf50",
+   "subject": "Fix missing class attributes when using __class_getitem__",
+   "revision": "aded8b11d9eccbd1f2b645a94338e34a3d234bc9",
+   "targets": [
+    "test/orm/declarative/test_typing_py3k.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/decl_api.py"
+   ],
+   "culprits": [
+    "20fe2a3dc2597b04338e8907883c6f4ea72518c8"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 25,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 27.6
+  },
+  {
+   "fix": "a9d85047cd73f206314afc8e25954b6fb0920afb",
+   "subject": "fix with_loader_criteria for select(A).join(B)",
+   "revision": "73b69903d2fb9fd20c7b5cdd3fbde2df26f96c2a",
+   "targets": [
+    "test/orm/test_relationship_criteria.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/util.py"
+   ],
+   "culprits": [
+    "fec2b6560c14bb28ee7fc9d21028844acf700b04"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 4,
+    "prescore": 6,
+    "model": 7
+   },
+   "model_runs": 8,
+   "seconds": 18.8
+  },
+  {
+   "fix": "e56534995de2a97210d9c3d58183e8d245cdae94",
+   "subject": "Fix a couple of bugs in the asyncio implementation",
+   "revision": "851a3a362ee5e05b8438f92e2e1df63c68f79d68",
+   "targets": [
+    "test/base/test_concurrency_py3k.py",
+    "test/engine/test_pool.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/ext/asyncio/engine.py",
+    "lib/sqlalchemy/pool/base.py",
+    "lib/sqlalchemy/pool/impl.py",
+    "lib/sqlalchemy/util/queue.py"
+   ],
+   "culprits": [
+    "f1e96cb0874927a475d0c111393b7861796dd758"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 17,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 180.7
+  },
+  {
+   "fix": "78229dbe10931b4155f21308bd24fb3768a7b672",
+   "subject": "lambda refactor post-production fixes",
+   "revision": "77c9534dcaf3723f7b2baf42442eda3e1d8c3332",
+   "targets": [
+    "test/orm/test_selectin_relations.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/util.py"
+   ],
+   "culprits": [
+    "77c9534dcaf3723f7b2baf42442eda3e1d8c3332"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 37.3
+  },
+  {
+   "fix": "721b00e7531fe61376fb0e5eb258c5ee56c9266f",
+   "subject": "Fix typo in I0ad6d7a095e49d331618274c40ce75c76afdc7dd",
+   "revision": "0d56a62f721ee6c91d8a8b6a407b959c9215b3b6",
+   "targets": [
+    "test/dialect/postgresql/test_dialect.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/dialects/postgresql/pg8000.py"
+   ],
+   "culprits": [
+    "e3716012c535c0aeac2a8cc5a32609ed2d4197c1"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 33.9
+  },
+  {
+   "fix": "4550983e0ce2f35b3585e53894c941c23693e71d",
+   "subject": "Performance fixes for new result set",
+   "revision": "3d55263c92ee29a0257d823124c353a35246cf31",
+   "targets": [
+    "lib/sqlalchemy/testing/assertions.py",
+    "test/aaa_profiling/test_resultset.py",
+    "test/base/test_result.py",
+    "test/perf/orm2010.py",
+    "test/sql/test_deprecations.py",
+    "test/sql/test_resultset.py"
+   ],
+   "sources": [
+    "examples/performance/__init__.py",
+    "lib/sqlalchemy/engine/base.py",
+    "lib/sqlalchemy/engine/cursor.py",
+    "lib/sqlalchemy/engine/default.py",
+    "lib/sqlalchemy/engine/result.py",
+    "lib/sqlalchemy/engine/row.py",
+    "lib/sqlalchemy/orm/loading.py",
+    "lib/sqlalchemy/orm/query.py",
+    "lib/sqlalchemy/sql/compiler.py",
+    "lib/sqlalchemy/sql/selectable.py",
+    "lib/sqlalchemy/util/__init__.py",
+    "lib/sqlalchemy/util/_collections.py"
+   ],
+   "culprits": [
+    "aded39f68c29e44a50c85be1ddb370d3d1affe9d",
+    "bbf644862ab05734d153d74abf59aa3492278563"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 26,
+    "direct_then_recency": 3,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 15.6
+  },
+  {
+   "fix": "ceba13d4be5e73fed4522d6f66ab4c54f60fd983",
+   "subject": "Repair broken call to sys.exc_info()",
+   "revision": "7d8c64f9087bcde14dc641fe75f93a04823b86d6",
+   "targets": [
+    "test/orm/test_session.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/orm/session.py"
+   ],
+   "culprits": [
+    "57dc36a01b2b334a996f73f6a78b3bfbe4d9f2ec"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 15,
+    "direct_then_recency": 15,
+    "prescore": 3,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 45.0
+  },
+  {
+   "fix": "0d316e42f0645283c222f050c403c9c8d20463ec",
+   "subject": "Fix DATETIMEOFFSET formatting to preserve fractional seconds.",
+   "revision": "65428cf95023a462ec452d7c6a1a6aff7c4c20a4",
+   "targets": [
+    "test/dialect/mssql/test_types.py"
+   ],
+   "sources": [
+    "lib/sqlalchemy/dialects/mssql/pyodbc.py"
+   ],
+   "culprits": [
+    "f521577f6e1ebc8029b4395a3bff6783522ae8b8"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 27,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 26.5
+  },
+  {
+   "fix": "7e588aadaab27a53b226a4637be9b4022ab46956",
+   "subject": "Fix typos",
+   "revision": "463c488d8e52725d1bf48229a9110b850a70418b",
+   "targets": [
+    "test/aaa_profiling/test_memusage.py",
+    "test/dialect/mssql/test_types.py",
+    "test/orm/test_froms.py",
+    "test/orm/test_relationships.py",
+    "test/orm/test_unitofwork.py",
+    "test/sql/test_insert_exec.py",
+    "test/sql/test_selectable.py"
+   ],
+   "sources": [
+    "examples/space_invaders/space_invaders.py",
+    "examples/versioned_history/history_meta.py",
+    "lib/sqlalchemy/orm/collections.py",
+    "lib/sqlalchemy/orm/persistence.py",
+    "lib/sqlalchemy/orm/relationships.py",
+    "lib/sqlalchemy/orm/strategies.py",
+    "lib/sqlalchemy/orm/strategy_options.py",
+    "lib/sqlalchemy/sql/compiler.py",
+    "lib/sqlalchemy/sql/schema.py",
+    "lib/sqlalchemy/sql/selectable.py",
+    "lib/sqlalchemy/sql/sqltypes.py"
+   ],
+   "culprits": [
+    "ef7ff058eb67d73ebeac7b125ab2a7806e14629c"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 17,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 14.4
+  }
+ ]
+}

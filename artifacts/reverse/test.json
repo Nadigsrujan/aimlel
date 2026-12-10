@@ -1,0 +1,374 @@
+{
+ "queries_per_repository": {
+  "encode/starlette": 13,
+  "python-poetry/poetry": 25,
+  "pylint-dev/pylint": 25,
+  "networkx/networkx": 25,
+  "httpie/cli": 25,
+  "PyCQA/flake8": 24,
+  "Delgan/loguru": 25,
+  "mitmproxy/mitmproxy": 25
+ },
+ "repositories_used": [
+  "Delgan/loguru",
+  "PyCQA/flake8",
+  "encode/starlette",
+  "httpie/cli",
+  "mitmproxy/mitmproxy",
+  "networkx/networkx",
+  "pylint-dev/pylint",
+  "python-poetry/poetry"
+ ],
+ "macro": {
+  "recency": {
+   "hit_at_1": 0.15544871794871795,
+   "hit_at_3": 0.36977564102564103,
+   "hit_at_5": 0.454599358974359,
+   "mrr": 0.3126144523529643
+  },
+  "direct_then_recency": {
+   "hit_at_1": 0.44453525641025643,
+   "hit_at_3": 0.660224358974359,
+   "hit_at_5": 0.7146634615384615,
+   "mrr": 0.5822264686842907
+  },
+  "prescore": {
+   "hit_at_1": 0.46474358974358976,
+   "hit_at_3": 0.7354647435897437,
+   "hit_at_5": 0.8207371794871795,
+   "mrr": 0.6217135352674146
+  },
+  "model": {
+   "hit_at_1": 0.4693589743589744,
+   "hit_at_3": 0.7703205128205128,
+   "hit_at_5": 0.8447596153846154,
+   "mrr": 0.6342530333850377
+  }
+ },
+ "pooled": {
+  "recency": {
+   "queries": 187,
+   "hit_at_1": 0.16042780748663102,
+   "hit_at_3": 0.36363636363636365,
+   "hit_at_5": 0.44919786096256686,
+   "mrr": 0.3121284338425675
+  },
+  "direct_then_recency": {
+   "queries": 187,
+   "hit_at_1": 0.44919786096256686,
+   "hit_at_3": 0.6684491978609626,
+   "hit_at_5": 0.7165775401069518,
+   "mrr": 0.5869497575263052
+  },
+  "prescore": {
+   "queries": 187,
+   "hit_at_1": 0.47058823529411764,
+   "hit_at_3": 0.7433155080213903,
+   "hit_at_5": 0.8235294117647058,
+   "mrr": 0.628151829065069
+  },
+  "model": {
+   "queries": 187,
+   "hit_at_1": 0.47058823529411764,
+   "hit_at_3": 0.7700534759358288,
+   "hit_at_5": 0.839572192513369,
+   "mrr": 0.6357806381644663
+  }
+ },
+ "culprit_did_not_touch_failing_test": {
+  "recency": {
+   "queries": 60,
+   "hit_at_1": 0.08333333333333333,
+   "hit_at_3": 0.21666666666666667,
+   "hit_at_5": 0.3333333333333333,
+   "mrr": 0.22865370956400075
+  },
+  "direct_then_recency": {
+   "queries": 60,
+   "hit_at_1": 0.03333333333333333,
+   "hit_at_3": 0.13333333333333333,
+   "hit_at_5": 0.21666666666666667,
+   "mrr": 0.15998150619507953
+  },
+  "prescore": {
+   "queries": 60,
+   "hit_at_1": 0.1,
+   "hit_at_3": 0.35,
+   "hit_at_5": 0.5333333333333333,
+   "mrr": 0.28065653391946493
+  },
+  "model": {
+   "queries": 60,
+   "hit_at_1": 0.1,
+   "hit_at_3": 0.45,
+   "hit_at_5": 0.6,
+   "mrr": 0.30998854450147556
+  }
+ },
+ "per_repository": {
+  "recency": {
+   "encode/starlette": {
+    "queries": 13,
+    "hit_at_1": 0.07692307692307693,
+    "hit_at_3": 0.46153846153846156,
+    "hit_at_5": 0.5384615384615384,
+    "mrr": 0.31747739440047135
+   },
+   "python-poetry/poetry": {
+    "queries": 25,
+    "hit_at_1": 0.16,
+    "hit_at_3": 0.24,
+    "hit_at_5": 0.36,
+    "mrr": 0.2653305199195666
+   },
+   "pylint-dev/pylint": {
+    "queries": 25,
+    "hit_at_1": 0.04,
+    "hit_at_3": 0.28,
+    "hit_at_5": 0.32,
+    "mrr": 0.21934250716603657
+   },
+   "networkx/networkx": {
+    "queries": 25,
+    "hit_at_1": 0.2,
+    "hit_at_3": 0.4,
+    "hit_at_5": 0.4,
+    "mrr": 0.33052804735683994
+   },
+   "httpie/cli": {
+    "queries": 25,
+    "hit_at_1": 0.16,
+    "hit_at_3": 0.44,
+    "hit_at_5": 0.6,
+    "mrr": 0.3418085248085248
+   },
+   "PyCQA/flake8": {
+    "queries": 24,
+    "hit_at_1": 0.16666666666666666,
+    "hit_at_3": 0.4166666666666667,
+    "hit_at_5": 0.4583333333333333,
+    "mrr": 0.34514460922709006
+   },
+   "Delgan/loguru": {
+    "queries": 25,
+    "hit_at_1": 0.32,
+    "hit_at_3": 0.36,
+    "hit_at_5": 0.48,
+    "mrr": 0.39487425903542844
+   },
+   "mitmproxy/mitmproxy": {
+    "queries": 25,
+    "hit_at_1": 0.12,
+    "hit_at_3": 0.36,
+    "hit_at_5": 0.48,
+    "mrr": 0.2864097569097569
+   }
+  },
+  "direct_then_recency": {
+   "encode/starlette": {
+    "queries": 13,
+    "hit_at_1": 0.38461538461538464,
+    "hit_at_3": 0.5384615384615384,
+    "hit_at_5": 0.6923076923076923,
+    "mrr": 0.517049617049617
+   },
+   "python-poetry/poetry": {
+    "queries": 25,
+    "hit_at_1": 0.52,
+    "hit_at_3": 0.64,
+    "hit_at_5": 0.72,
+    "mrr": 0.6091456114691409
+   },
+   "pylint-dev/pylint": {
+    "queries": 25,
+    "hit_at_1": 0.4,
+    "hit_at_3": 0.64,
+    "hit_at_5": 0.68,
+    "mrr": 0.5515093795093795
+   },
+   "networkx/networkx": {
+    "queries": 25,
+    "hit_at_1": 0.56,
+    "hit_at_3": 0.92,
+    "hit_at_5": 0.92,
+    "mrr": 0.7235047619047619
+   },
+   "httpie/cli": {
+    "queries": 25,
+    "hit_at_1": 0.48,
+    "hit_at_3": 0.6,
+    "hit_at_5": 0.6,
+    "mrr": 0.5724947993183287
+   },
+   "PyCQA/flake8": {
+    "queries": 24,
+    "hit_at_1": 0.2916666666666667,
+    "hit_at_3": 0.5833333333333334,
+    "hit_at_5": 0.625,
+    "mrr": 0.4810936748436749
+   },
+   "Delgan/loguru": {
+    "queries": 25,
+    "hit_at_1": 0.4,
+    "hit_at_3": 0.68,
+    "hit_at_5": 0.76,
+    "mrr": 0.5636512680167853
+   },
+   "mitmproxy/mitmproxy": {
+    "queries": 25,
+    "hit_at_1": 0.52,
+    "hit_at_3": 0.68,
+    "hit_at_5": 0.72,
+    "mrr": 0.6393626373626373
+   }
+  },
+  "prescore": {
+   "encode/starlette": {
+    "queries": 13,
+    "hit_at_1": 0.38461538461538464,
+    "hit_at_3": 0.6153846153846154,
+    "hit_at_5": 0.7692307692307693,
+    "mrr": 0.5263675213675214
+   },
+   "python-poetry/poetry": {
+    "queries": 25,
+    "hit_at_1": 0.52,
+    "hit_at_3": 0.8,
+    "hit_at_5": 0.96,
+    "mrr": 0.679
+   },
+   "pylint-dev/pylint": {
+    "queries": 25,
+    "hit_at_1": 0.44,
+    "hit_at_3": 0.68,
+    "hit_at_5": 0.68,
+    "mrr": 0.5810927960927961
+   },
+   "networkx/networkx": {
+    "queries": 25,
+    "hit_at_1": 0.64,
+    "hit_at_3": 1.0,
+    "hit_at_5": 1.0,
+    "mrr": 0.8
+   },
+   "httpie/cli": {
+    "queries": 25,
+    "hit_at_1": 0.52,
+    "hit_at_3": 0.68,
+    "hit_at_5": 0.76,
+    "mrr": 0.6285464994775339
+   },
+   "PyCQA/flake8": {
+    "queries": 24,
+    "hit_at_1": 0.3333333333333333,
+    "hit_at_3": 0.7083333333333334,
+    "hit_at_5": 0.9166666666666666,
+    "mrr": 0.5619047619047619
+   },
+   "Delgan/loguru": {
+    "queries": 25,
+    "hit_at_1": 0.36,
+    "hit_at_3": 0.68,
+    "hit_at_5": 0.72,
+    "mrr": 0.5474761904761904
+   },
+   "mitmproxy/mitmproxy": {
+    "queries": 25,
+    "hit_at_1": 0.52,
+    "hit_at_3": 0.72,
+    "hit_at_5": 0.76,
+    "mrr": 0.6493205128205127
+   }
+  },
+  "model": {
+   "encode/starlette": {
+    "queries": 13,
+    "hit_at_1": 0.46153846153846156,
+    "hit_at_3": 0.7692307692307693,
+    "hit_at_5": 0.9230769230769231,
+    "mrr": 0.6146153846153847
+   },
+   "python-poetry/poetry": {
+    "queries": 25,
+    "hit_at_1": 0.56,
+    "hit_at_3": 0.8,
+    "hit_at_5": 0.96,
+    "mrr": 0.701
+   },
+   "pylint-dev/pylint": {
+    "queries": 25,
+    "hit_at_1": 0.4,
+    "hit_at_3": 0.64,
+    "hit_at_5": 0.68,
+    "mrr": 0.5557594627594628
+   },
+   "networkx/networkx": {
+    "queries": 25,
+    "hit_at_1": 0.64,
+    "hit_at_3": 1.0,
+    "hit_at_5": 1.0,
+    "mrr": 0.8
+   },
+   "httpie/cli": {
+    "queries": 25,
+    "hit_at_1": 0.48,
+    "hit_at_3": 0.64,
+    "hit_at_5": 0.68,
+    "mrr": 0.5953718963029307
+   },
+   "PyCQA/flake8": {
+    "queries": 24,
+    "hit_at_1": 0.3333333333333333,
+    "hit_at_3": 0.8333333333333334,
+    "hit_at_5": 0.875,
+    "mrr": 0.5842427248677249
+   },
+   "Delgan/loguru": {
+    "queries": 25,
+    "hit_at_1": 0.36,
+    "hit_at_3": 0.76,
+    "hit_at_5": 0.88,
+    "mrr": 0.5757142857142857
+   },
+   "mitmproxy/mitmproxy": {
+    "queries": 25,
+    "hit_at_1": 0.52,
+    "hit_at_3": 0.72,
+    "hit_at_5": 0.76,
+    "mrr": 0.6473205128205128
+   }
+  }
+ },
+ "random_expectation": {
+  "hit_at_5": 0.16666666666666666,
+  "note": "one culprit among the window, uniform order"
+ },
+ "strongest_baseline": "prescore",
+ "primary": {
+  "metric": "macro hit@5",
+  "model_minus_baseline": {
+   "estimate": 0.024022435897435912,
+   "lower": -0.029999999999999985,
+   "upper": 0.08171474358974361
+  },
+  "gate_met": false
+ },
+ "secondary_mrr": {
+  "estimate": 0.01253949811762313,
+  "lower": -0.01037442129629626,
+  "upper": 0.03842743945868948
+ },
+ "freeze": {
+  "configs/experiments/reverse.json": "fe2479abdb08b4599e6eb5d5ab91dfd24b64694f5b6b9db7d5d8b80b604099ed",
+  "backend/src/neural_cartographer/insight/__init__.py": "1cd77fce6ab2452399587e19965fe8f71699d6d22397748e0560f52cfa72e435",
+  "backend/src/neural_cartographer/insight/api.py": "c6db7c8b940ccd461961f5d98df62e1a0df775de0a3a173a8fb9264150781ef5",
+  "backend/src/neural_cartographer/insight/hotspots.py": "eb1777cae3d3d181cb457233048782c95690d827e06535b362965b8577f72df5",
+  "backend/src/neural_cartographer/insight/precedents.py": "f2ad90b091631e5a721b2809d35657ff60463eb2b8ed768bf3e3459cba879116",
+  "backend/src/neural_cartographer/insight/reverse.py": "3beea644ad2ec2e5e37f380a8126240c64169bdf1f1d2cd47c5d4e283abd8b3d",
+  "backend/src/neural_cartographer/insight/szz.py": "c753abf9ce39aa7b0702a5ec201ec4b5e10982c0fbe6ce972daf40c7afdc09d0",
+  "backend/src/neural_cartographer/v5/service.py": "0a6412e1c35f31c483e8eb0d0da0a86b9a059c3fa4574e9dfec7d95380defc32",
+  "scripts/reverse_study.py": "77151848b144e1a7ed21cae768609cad6b26253143ab0860c33b11c1336b68e2",
+  "artifacts/models/v5/metadata.json": "1193cfca53e986b1c9efce23bd4aa9407ef134e76bf573e87bfbad708642146f"
+ },
+ "protocol": "reverse-mode-szz-1"
+}

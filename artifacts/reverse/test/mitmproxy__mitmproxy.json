@@ -1,0 +1,648 @@
+{
+ "repo": "mitmproxy/mitmproxy",
+ "head": "ea511942c7c154cc50ea567546bc503ecac8684c",
+ "queries": [
+  {
+   "fix": "88462f4ab376f1c09e5b467411b2b8751b5d12d0",
+   "subject": "fix: replace deprecated pyparsing API aliases with snake_case equivalents (#8344)",
+   "revision": "d3df6b956732888eb0c6081c31bc194846e9edae",
+   "targets": [
+    "test/mitmproxy/test_command_lexer.py"
+   ],
+   "sources": [
+    "mitmproxy/command.py",
+    "mitmproxy/command_lexer.py",
+    "mitmproxy/flowfilter.py"
+   ],
+   "culprits": [
+    "c8e855310865aca74e634aab840fe5e1b026a938"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 7,
+    "direct_then_recency": 7,
+    "prescore": 16,
+    "model": 16
+   },
+   "model_runs": 8,
+   "seconds": 8.9
+  },
+  {
+   "fix": "f6d27fadc8ca6cbcc0107603f3302453183d65ca",
+   "subject": "Fix auth cookie always using the default `web_port` option. (#7827)",
+   "revision": "c635d4396cd33020148154fa14bd4de375310b26",
+   "targets": [
+    "test/mitmproxy/tools/web/test_app.py"
+   ],
+   "sources": [
+    "mitmproxy/tools/web/app.py",
+    "mitmproxy/tools/web/webaddons.py"
+   ],
+   "culprits": [
+    "790f000e1fe820479393487308716ed4e69dae4d"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 14,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 10.1
+  },
+  {
+   "fix": "343ad7aa72d0181af058e1ae9d10ed5302300530",
+   "subject": "DNS resolver: add getaddrinfo fallback, fix test duration (#7122)",
+   "revision": "92faf3959f6641b535452aa20cb0c8601c685e78",
+   "targets": [
+    "test/mitmproxy/addons/test_dns_resolver.py",
+    "test/mitmproxy/proxy/layers/test_dns.py",
+    "test/mitmproxy/test_dns.py"
+   ],
+   "sources": [
+    "mitmproxy/addons/dns_resolver.py",
+    "mitmproxy/dns.py",
+    "mitmproxy/proxy/layers/dns.py"
+   ],
+   "culprits": [
+    "b069347a26bf89af34d8c0297dcea10bef57eadb"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 22,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.4
+  },
+  {
+   "fix": "bbf5df326a92da46150c9f7574f75c30cf0bd84e",
+   "subject": "Fix decompressing fake pointers in DNS messages (#7022)",
+   "revision": "30ecc2dfbc0d0195933cb67005ca6e99027436f6",
+   "targets": [
+    "test/mitmproxy/net/dns/test_domain_names.py"
+   ],
+   "sources": [
+    "mitmproxy/net/dns/domain_names.py"
+   ],
+   "culprits": [
+    "8d3906e5310b7f49ea2bab0863bc949ada18ca52"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 8.7
+  },
+  {
+   "fix": "865e1138da1d6983d9f184ef2a0a68a16840c498",
+   "subject": "fix IPv6 matches against the full host:port string (#6614)",
+   "revision": "b89de7346ffe014f6cf7a27f349064c3abcbbfdc",
+   "targets": [
+    "test/mitmproxy/addons/test_next_layer.py"
+   ],
+   "sources": [
+    "mitmproxy/addons/next_layer.py"
+   ],
+   "culprits": [
+    "09f47197114fd1a94a45c388c12c5437e1d4c0ec"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 12.3
+  },
+  {
+   "fix": "8290c428ca7e6859237b3d000268c6dde1a6e942",
+   "subject": "fix ignore hosts to not drop connections, improve http header handling (#6559)",
+   "revision": "c0f81a8542c210765484e379fe7058b66ee24c16",
+   "targets": [
+    "test/mitmproxy/addons/test_next_layer.py"
+   ],
+   "sources": [
+    "mitmproxy/addons/next_layer.py"
+   ],
+   "culprits": [
+    "558b0b664277769310ce99c7d8136eca1ba74658"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 14,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.4
+  },
+  {
+   "fix": "5f24e70130854a9b8538cf48b21aa05320038f8b",
+   "subject": "fix HAR version comparison in tests (#6298)",
+   "revision": "1a368e8dd271c5a2e35fcc1e5d9ad4124ea2004e",
+   "targets": [
+    "test/mitmproxy/addons/test_exporthar.py"
+   ],
+   "sources": [
+    "mitmproxy/addons/exporthar.py"
+   ],
+   "culprits": [
+    "cb1c8242551f61679ac827e1dc3551886d39c56a"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 7,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 8.4
+  },
+  {
+   "fix": "ed740e72bf4f305ca6fc0753538cb1378635beb4",
+   "subject": "fix Python 3.10 compat",
+   "revision": "aa61f70b5388063b20011ad518fd12977101dfae",
+   "targets": [
+    "test/mitmproxy/addons/test_next_layer.py",
+    "test/mitmproxy/addons/test_proxyserver.py"
+   ],
+   "sources": [
+    "mitmproxy/addons/next_layer.py",
+    "mitmproxy/connection.py",
+    "mitmproxy/proxy/layers/modes.py",
+    "setup.py"
+   ],
+   "culprits": [
+    "51670861e6f8c11e8309804cfe15d2599a05aee7",
+    "edb85d4af1c4ac71caf578d6ce016644434c062d"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.9
+  },
+  {
+   "fix": "5ec4bbf496075c66c818dce644493ad936de95c2",
+   "subject": "don't persist connection state, fix #5524",
+   "revision": "30135ea36a40d78cecde621630b403814e6a744c",
+   "targets": [
+    "test/mitmproxy/proxy/conftest.py",
+    "test/mitmproxy/proxy/layers/test_modes.py",
+    "test/mitmproxy/test_connection.py"
+   ],
+   "sources": [
+    "mitmproxy/connection.py",
+    "mitmproxy/coretypes/serializable.py",
+    "mitmproxy/io/compat.py",
+    "mitmproxy/proxy/layers/quic.py",
+    "mitmproxy/proxy/server.py",
+    "mitmproxy/version.py"
+   ],
+   "culprits": [
+    "97ca30ce6fd566931ceff92602813c39196a37aa"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 16,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 9.0
+  },
+  {
+   "fix": "f23a1887bb76501f6dbb57573847767e7c1538f1",
+   "subject": "[quic] fix h3 double-close issue",
+   "revision": "d4e8b05619a76cd65634d294ded363b9895679b7",
+   "targets": [
+    "test/mitmproxy/proxy/layers/http/test_http3.py"
+   ],
+   "sources": [
+    "mitmproxy/proxy/layers/http/_http3.py",
+    "mitmproxy/proxy/layers/http/_http_h3.py"
+   ],
+   "culprits": [
+    "206e2f50eb9b6f9154f07316285d8964a4c9018d"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 12,
+    "prescore": 6,
+    "model": 6
+   },
+   "model_runs": 8,
+   "seconds": 9.3
+  },
+  {
+   "fix": "7285c250ff1b7e4c39ee6e1bab4dc1c11540331f",
+   "subject": "[quic] more h3 tests and http1 stream_id fix",
+   "revision": "f7bf1c44b6531b251a4b8ebd54cd08bad0d63fcb",
+   "targets": [
+    "test/mitmproxy/proxy/layers/http/test_http3.py"
+   ],
+   "sources": [
+    "mitmproxy/proxy/layers/http/_http1.py",
+    "mitmproxy/proxy/layers/quic.py"
+   ],
+   "culprits": [
+    "ec04569027d0b208659b97d1b22e186896174485"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 21,
+    "direct_then_recency": 21,
+    "prescore": 13,
+    "model": 13
+   },
+   "model_runs": 8,
+   "seconds": 8.3
+  },
+  {
+   "fix": "97ca30ce6fd566931ceff92602813c39196a37aa",
+   "subject": "[quic] fix next layer handling",
+   "revision": "201f03082af882e6895b0a116d39e5137495344d",
+   "targets": [
+    "test/mitmproxy/addons/test_next_layer.py",
+    "test/mitmproxy/proxy/layers/test_modes.py"
+   ],
+   "sources": [
+    "mitmproxy/addons/next_layer.py",
+    "mitmproxy/addons/tlsconfig.py",
+    "mitmproxy/proxy/layers/modes.py",
+    "mitmproxy/proxy/layers/quic.py"
+   ],
+   "culprits": [
+    "54350292d94b91c5d3a462f7ebd9b2fd2ae5b33b",
+    "f8dc5a66832183bd7f0acc99a96359bf32b69ed8"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 9.9
+  },
+  {
+   "fix": "1ac59fe369c04ad2ff7e10a36c696f3e0034a811",
+   "subject": "[quic] fix ignore_connection issue",
+   "revision": "07fe8b4f20bbe7f152a6c226634a5d05a019551b",
+   "targets": [
+    "test/mitmproxy/proxy/layers/test_quic.py"
+   ],
+   "sources": [
+    "mitmproxy/proxy/layers/quic.py"
+   ],
+   "culprits": [
+    "42ccc85b6f1881d92b55e411ba9719f26459b720"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 28,
+    "direct_then_recency": 6,
+    "prescore": 6,
+    "model": 6
+   },
+   "model_runs": 8,
+   "seconds": 7.9
+  },
+  {
+   "fix": "cb2eade466ab8ea09ce7a408c899a1819067eb8c",
+   "subject": "fix Python 3.9 compatibility",
+   "revision": "c1d0385782f0c4b53d67054030b0f4d68b66bbc3",
+   "targets": [
+    "test/mitmproxy/coretypes/test_serializable.py",
+    "test/mitmproxy/test_connection.py"
+   ],
+   "sources": [
+    "mitmproxy/connection.py",
+    "mitmproxy/coretypes/serializable.py"
+   ],
+   "culprits": [
+    "6b7106614187a22f0b61cde024e9c559191ed0ad"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 15.7
+  },
+  {
+   "fix": "f170840e2da1327054987a8634b0672fddb64f4b",
+   "subject": "console: fix some bugs",
+   "revision": "f36a0b137a058b0507755a4e44ee6d81e26305e7",
+   "targets": [
+    "test/mitmproxy/tools/console/test_statusbar.py"
+   ],
+   "sources": [
+    "mitmproxy/tools/console/flowlist.py",
+    "mitmproxy/tools/console/master.py",
+    "mitmproxy/tools/console/options.py",
+    "mitmproxy/tools/console/signals.py",
+    "mitmproxy/tools/console/statusbar.py"
+   ],
+   "culprits": [
+    "db7074a37dd9d696b6ca085df90a9c84d434f97a"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 10.7
+  },
+  {
+   "fix": "db9b3c21be9fc3b6fe56b4eed20b5771f72d864b",
+   "subject": "Revert \"Revert \"Don't write to closing streams, fix #5363 (#5589)\"\"",
+   "revision": "ec5a74cd0ecbf81315a440e1f3786ddc324d6871",
+   "targets": [
+    "test/mitmproxy/net/test_udp.py"
+   ],
+   "sources": [
+    "mitmproxy/net/udp.py",
+    "mitmproxy/proxy/server.py"
+   ],
+   "culprits": [
+    "ec5a74cd0ecbf81315a440e1f3786ddc324d6871"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 10.3
+  },
+  {
+   "fix": "ec5a74cd0ecbf81315a440e1f3786ddc324d6871",
+   "subject": "Revert \"Don't write to closing streams, fix #5363 (#5589)\"",
+   "revision": "a1ddbcad53da380d94a9b13ecc3ae0e8980813f5",
+   "targets": [
+    "test/mitmproxy/net/test_udp.py"
+   ],
+   "sources": [
+    "mitmproxy/net/udp.py",
+    "mitmproxy/proxy/server.py"
+   ],
+   "culprits": [
+    "a1ddbcad53da380d94a9b13ecc3ae0e8980813f5"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.2
+  },
+  {
+   "fix": "0860cb1dda44a46fcfbec3ba69f84bdc0520d75d",
+   "subject": "remove conflicts and fix lint errors",
+   "revision": "9cb16c8f6dd0e1e6aeaa33692f367f9fde0307d1",
+   "targets": [
+    "mitmproxy/test/tflow.py",
+    "test/mitmproxy/addons/test_save.py",
+    "test/mitmproxy/test_flowfilter.py"
+   ],
+   "sources": [
+    "mitmproxy/addons/save.py",
+    "mitmproxy/addons/view.py",
+    "mitmproxy/eventsequence.py",
+    "mitmproxy/proxy/layers/__init__.py",
+    "mitmproxy/tools/console/common.py",
+    "mitmproxy/tools/console/consoleaddons.py",
+    "mitmproxy/tools/console/flowview.py"
+   ],
+   "culprits": [
+    "7101bac356aa1d62c1ee6e9bdf1ac611243aebc4",
+    "a51c6f7e86d6b6b17c9cdf1417902e1a43144ab6",
+    "afaf6fc939ef06b798de7e418714b531dec8bb63",
+    "e23875072cbbfe164a19cb992c89e12ad36df552"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 4,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 8.6
+  },
+  {
+   "fix": "afaf6fc939ef06b798de7e418714b531dec8bb63",
+   "subject": "fix coverage failures",
+   "revision": "a51c6f7e86d6b6b17c9cdf1417902e1a43144ab6",
+   "targets": [
+    "mitmproxy/test/tflow.py",
+    "test/mitmproxy/addons/test_proxyserver.py",
+    "test/mitmproxy/addons/test_save.py",
+    "test/mitmproxy/test_flowfilter.py",
+    "test/mitmproxy/test_tls.py"
+   ],
+   "sources": [
+    "mitmproxy/tls.py",
+    "mitmproxy/tools/console/common.py"
+   ],
+   "culprits": [
+    "de20be8f6290d556b929c2611404c2c427a7878d",
+    "e23875072cbbfe164a19cb992c89e12ad36df552"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 4,
+    "direct_then_recency": 6,
+    "prescore": 4,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 7.7
+  },
+  {
+   "fix": "82f18f6afb40e23d2d4aff526de6a9d718811de1",
+   "subject": "fix huge (>65kb) http2 responses corrupted (#5430)",
+   "revision": "0737c68289c2dc7974ee0696367393b6544af386",
+   "targets": [
+    "test/mitmproxy/proxy/layers/http/test_http2.py"
+   ],
+   "sources": [
+    "mitmproxy/proxy/layers/http/_http2.py",
+    "mitmproxy/proxy/layers/http/_http_h2.py"
+   ],
+   "culprits": [
+    "b3587b52b25077f68116b9852b041d33e7fc6601"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 26,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 19.6
+  },
+  {
+   "fix": "46f01ad9585f920f484c5bac35f695034e55d209",
+   "subject": "fix compatibility with OpenSSL 3 (#5311)",
+   "revision": "9d1821e920d6225578a0b65881d203a537186298",
+   "targets": [
+    "test/mitmproxy/proxy/layers/test_tls.py",
+    "test/mitmproxy/proxy/tutils.py"
+   ],
+   "sources": [
+    "mitmproxy/proxy/layers/tls.py",
+    "setup.py"
+   ],
+   "culprits": [
+    "b3587b52b25077f68116b9852b041d33e7fc6601"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 18.2
+  },
+  {
+   "fix": "f6554924eeb7446b407b33027c5bb06ba9ee039a",
+   "subject": "fix nits",
+   "revision": "6881332a215eec1bbef9a574593adb8100e48b72",
+   "targets": [
+    "test/mitmproxy/tools/console/conftest.py"
+   ],
+   "sources": [
+    "mitmproxy/net/udp.py",
+    "mitmproxy/tools/console/common.py",
+    "mitmproxy/tools/console/flowview.py"
+   ],
+   "culprits": [
+    "f253a65a461aaf74a7d3d3f05029ea6243633213",
+    "fab7016b318d7c37fc30cef9c0567b9b620b883e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 8.2
+  },
+  {
+   "fix": "f253a65a461aaf74a7d3d3f05029ea6243633213",
+   "subject": "console: test that flow detail views don't crash",
+   "revision": "16cb6058646036a42ecc186d29cf748066583c49",
+   "targets": [
+    "mitmproxy/test/tflow.py",
+    "test/mitmproxy/tools/console/test_common.py",
+    "test/mitmproxy/tools/console/test_integration.py"
+   ],
+   "sources": [
+    "mitmproxy/tools/console/common.py",
+    "mitmproxy/tools/console/flowview.py"
+   ],
+   "culprits": [
+    "fab7016b318d7c37fc30cef9c0567b9b620b883e"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 13,
+    "direct_then_recency": 13,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 8.9
+  },
+  {
+   "fix": "c821d02e096386611c4d0640398eef2f4a231e4e",
+   "subject": "[dns] update layer tests and bugfix",
+   "revision": "c1761033d9b10203d3caab72e4187c6b51a86422",
+   "targets": [
+    "test/mitmproxy/proxy/layers/test_dns.py"
+   ],
+   "sources": [
+    "mitmproxy/proxy/layers/dns.py"
+   ],
+   "culprits": [
+    "c1761033d9b10203d3caab72e4187c6b51a86422"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 5,
+    "prescore": 13,
+    "model": 13
+   },
+   "model_runs": 8,
+   "seconds": 8.0
+  },
+  {
+   "fix": "51b640b600da782b40d61dbc382b62d49bee43e7",
+   "subject": "skip internet tests, fix nits",
+   "revision": "af1974b3016537997813cf1afabdc7e4d062605d",
+   "targets": [
+    "test/mitmproxy/addons/test_proxyserver.py",
+    "test/mitmproxy/test_dns.py"
+   ],
+   "sources": [
+    "mitmproxy/addons/dumper.py",
+    "mitmproxy/addons/proxyserver.py",
+    "mitmproxy/connection.py",
+    "mitmproxy/dns.py",
+    "mitmproxy/proxy/layers/dns.py"
+   ],
+   "culprits": [
+    "74f0965a0b6527b0d25c546f1c746cff0c238036",
+    "ef3f9e492e8f1d197ddab24bf5f80a76d2fe566d",
+    "f535045e69207402f224f8f28c355caec84040e6"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 6,
+    "direct_then_recency": 10,
+    "prescore": 10,
+    "model": 10
+   },
+   "model_runs": 8,
+   "seconds": 6.4
+  }
+ ]
+}

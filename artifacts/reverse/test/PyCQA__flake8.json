@@ -1,0 +1,606 @@
+{
+ "repo": "PyCQA/flake8",
+ "head": "1a50f8923b5aec2bef0f3e5ee84cf78ffc821fd5",
+ "queries": [
+  {
+   "fix": "b67ce03a4a9c9902fea163021a844f34287ee6bc",
+   "subject": "Fix bugbear lints",
+   "revision": "c8801c129ab3138c4f3db4841d76bb30ed8e3f8c",
+   "targets": [
+    "tests/unit/plugins/reporter_test.py"
+   ],
+   "sources": [
+    "src/flake8/checker.py"
+   ],
+   "culprits": [
+    "0d667a73299971f1cf8ff549c519fffb282b1faf"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 21,
+    "direct_then_recency": 22,
+    "prescore": 5,
+    "model": 8
+   },
+   "model_runs": 8,
+   "seconds": 6.7
+  },
+  {
+   "fix": "b62edd334a4386e45aff52ad53a17c701dd89382",
+   "subject": "fix extended_default_select from plugin loading",
+   "revision": "73155616d18782f313b9d3aaaaf23ac0142ebd81",
+   "targets": [
+    "tests/integration/test_plugins.py",
+    "tests/unit/plugins/finder_test.py"
+   ],
+   "sources": [
+    "src/flake8/options/manager.py",
+    "src/flake8/plugins/finder.py"
+   ],
+   "culprits": [
+    "50d69150c1073ca5e5144a9ef05bfab25ffb3c00"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 7.0
+  },
+  {
+   "fix": "a7be5e798b06ef24d4c61f57a4ba65437576911e",
+   "subject": "fix AttributeError when catatstrophic failure is triggered",
+   "revision": "f7a86ca04b57b8a3bb71549d41ffc560ad5ce482",
+   "targets": [
+    "tests/integration/test_main.py"
+   ],
+   "sources": [
+    "src/flake8/main/application.py"
+   ],
+   "culprits": [
+    "81a4110338496714c0bf2bb0e8dd929461d9d492"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 15,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 5.0
+  },
+  {
+   "fix": "52fb51810467b6c4818b47fdd5a2ab14b53d84bb",
+   "subject": "eliminate --bug-report double-parse quirk with store_true",
+   "revision": "03b33b95738b6667778b70006ef61548269589d2",
+   "targets": [
+    "tests/unit/test_debug.py"
+   ],
+   "sources": [
+    "src/flake8/main/application.py",
+    "src/flake8/main/debug.py",
+    "src/flake8/main/options.py"
+   ],
+   "culprits": [
+    "3b7dbd66973238e5bb0f3bbd5d257ae91ea27489"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 7,
+    "direct_then_recency": 7,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.6
+  },
+  {
+   "fix": "3f10c04fd029cf520b9769e574ada7df87083db6",
+   "subject": "fix mypy errors",
+   "revision": "fcf56ac93eafc4d4c3da718423d323ce67fd3fd6",
+   "targets": [
+    "tests/integration/test_plugins.py",
+    "tests/unit/test_exceptions.py",
+    "tests/unit/test_plugin_manager.py"
+   ],
+   "sources": [
+    "src/flake8/checker.py",
+    "src/flake8/main/application.py",
+    "src/flake8/plugins/manager.py",
+    "src/flake8/style_guide.py",
+    "src/flake8/utils.py"
+   ],
+   "culprits": [
+    "cb36e206a5ed5610a2f94f9893bbfd75036dc0ad"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 9,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 6.1
+  },
+  {
+   "fix": "705c16a2686ef561112854f180b7c79377049922",
+   "subject": "Fix codes",
+   "revision": "d23f77d06e8d12f961b23b7a5be0c24c62f1417e",
+   "targets": [
+    "tests/unit/test_file_processor.py"
+   ],
+   "sources": [
+    "src/flake8/processor.py"
+   ],
+   "culprits": [
+    "9a45593aae18b2bd8ae9e02e0ce4ee7147b570dd",
+    "d23f77d06e8d12f961b23b7a5be0c24c62f1417e"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 6.0
+  },
+  {
+   "fix": "d4b0073167284c2ebb8c360afa376c4ff598f70c",
+   "subject": "Fix / improve recently merged patches + CI",
+   "revision": "f00d483ea5940ab3cb5da2ea329054aa7e6e7447",
+   "targets": [
+    "tests/integration/test_main.py",
+    "tests/unit/test_utils.py"
+   ],
+   "sources": [
+    "src/flake8/checker.py",
+    "src/flake8/main/options.py",
+    "src/flake8/utils.py"
+   ],
+   "culprits": [
+    "9ba6677c4ae4248b0f31d861a608db2efcc2679a",
+    "fb7e9338cd06760a2f9096f976f0e246fc36a09e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.1
+  },
+  {
+   "fix": "8e99b531cf9002228c4da31dd691a9d229c66362",
+   "subject": "FIX 507: allow multiple letters in codes",
+   "revision": "e7b8493b5d7af36f6c348566a7c3316b30e5b5ee",
+   "targets": [
+    "tests/unit/test_utils.py"
+   ],
+   "sources": [
+    "src/flake8/utils.py"
+   ],
+   "culprits": [
+    "0c470a65d77dc04e0fc3d97af9c76a4512399d2a"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 22,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 7,
+   "seconds": 4.5
+  },
+  {
+   "fix": "b0ecf3d28f200721968c8013d72c7e3215c2de70",
+   "subject": "Fix flake8 --statistics",
+   "revision": "3d1a4265a76831d2821b5d56036db2bbcc44b1c6",
+   "targets": [
+    "tests/integration/test_main.py",
+    "tests/unit/test_style_guide.py"
+   ],
+   "sources": [
+    "src/flake8/style_guide.py"
+   ],
+   "culprits": [
+    "be88d2639694da77d07a9075231a0bea2b8df3f5"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 28,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 4.1
+  },
+  {
+   "fix": "3127d213f6dcc23e6f638d3e5c8cb9c10cac763a",
+   "subject": "Some lint / mypy fixes",
+   "revision": "03ea38df168036a38aff7af916c07c05fe1f2eb2",
+   "targets": [
+    "tests/unit/test_base_formatter.py",
+    "tests/unit/test_file_processor.py"
+   ],
+   "sources": [
+    "setup.py",
+    "src/flake8/checker.py",
+    "src/flake8/main/application.py",
+    "src/flake8/main/cli.py",
+    "src/flake8/main/setuptools_command.py",
+    "src/flake8/plugins/manager.py",
+    "src/flake8/processor.py",
+    "src/flake8/style_guide.py",
+    "src/flake8/utils.py"
+   ],
+   "culprits": [
+    "f2776107db605eb67362db00bc5e9ef2afa9f39e"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 23,
+    "direct_then_recency": 28,
+    "prescore": 12,
+    "model": 9
+   },
+   "model_runs": 8,
+   "seconds": 5.0
+  },
+  {
+   "fix": "be88d2639694da77d07a9075231a0bea2b8df3f5",
+   "subject": "Remove unused and broken flake8.listen plugin type",
+   "revision": "6ad56f73daa1a23081ed40a409d53ef28bf53c3f",
+   "targets": [
+    "tests/unit/test_plugin_type_manager.py",
+    "tests/unit/test_style_guide.py"
+   ],
+   "sources": [
+    "src/flake8/main/application.py",
+    "src/flake8/plugins/manager.py",
+    "src/flake8/style_guide.py"
+   ],
+   "culprits": [
+    "c58a4662d8920cf70ea688edd9eaf9d783a856a7",
+    "f2776107db605eb67362db00bc5e9ef2afa9f39e",
+    "ff15ba0865c396688ac3254b6401beed501496f4"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 10,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 4.8
+  },
+  {
+   "fix": "a42bfdf6d2a9479648831dda619e179516827a93",
+   "subject": "Fix inconsistent newlines read from a file in python3",
+   "revision": "7801a17adc566af818e4da2ea75c7a28974b745c",
+   "targets": [
+    "tests/unit/test_file_processor.py"
+   ],
+   "sources": [
+    "src/flake8/processor.py"
+   ],
+   "culprits": [
+    "c58a4662d8920cf70ea688edd9eaf9d783a856a7"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 4,
+    "prescore": 4,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 4.9
+  },
+  {
+   "fix": "5188a146c2d8ea0c0a80fd5dbdbaef6f43741083",
+   "subject": "Fix collections ABCs deprecation warning.",
+   "revision": "7801a17adc566af818e4da2ea75c7a28974b745c",
+   "targets": [
+    "tests/unit/test_plugin_type_manager.py"
+   ],
+   "sources": [
+    "src/flake8/plugins/manager.py"
+   ],
+   "culprits": [
+    "c58a4662d8920cf70ea688edd9eaf9d783a856a7"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 3,
+    "prescore": 4,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 4.7
+  },
+  {
+   "fix": "54a8a551b318abac06bc489c227f0625c6dd18ae",
+   "subject": "Fix finding of local config files.",
+   "revision": "cead98598ac5503837d491da2adc380f19bc33da",
+   "targets": [
+    "tests/unit/test_application.py"
+   ],
+   "sources": [
+    "src/flake8/main/application.py"
+   ],
+   "culprits": [
+    "4e58068657ece52e3f1636cb028e42c15b86fec3"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 6,
+    "direct_then_recency": 6,
+    "prescore": 4,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 4.7
+  },
+  {
+   "fix": "c50b747a1a8b470574b5fc1016ee8cb598ab951e",
+   "subject": "Fix subtle reporting bug for default on plugins",
+   "revision": "8e4905279cef9ac85725b56b4fab8e09cc981d5c",
+   "targets": [
+    "tests/unit/test_style_guide.py"
+   ],
+   "sources": [
+    "src/flake8/defaults.py",
+    "src/flake8/main/options.py",
+    "src/flake8/style_guide.py"
+   ],
+   "culprits": [
+    "4f04ca549b325e3b88756040e5baadb535b35e3f"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 17,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.6
+  },
+  {
+   "fix": "a1fdb5a2b5934ef5629df2335b2d495ba5252812",
+   "subject": "Fix up merge request 78",
+   "revision": "7934f8dce2fc1c5d8da374a3c7435d36f9526b0b",
+   "targets": [
+    "tests/unit/test_file_processor.py"
+   ],
+   "sources": [
+    "src/flake8/checker.py",
+    "src/flake8/main/options.py",
+    "src/flake8/processor.py",
+    "src/flake8/utils.py"
+   ],
+   "culprits": [
+    "7934f8dce2fc1c5d8da374a3c7435d36f9526b0b",
+    "b2b4cae8e3ef27b8545a8d98a35dc7b07b1b132f"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.1
+  },
+  {
+   "fix": "a4e984dbd258faf125a115bae1561db3fbd8e934",
+   "subject": "Add and fix documentation",
+   "revision": "cd18b9f175a3a73b03f58d4db7fd789c48c671bb",
+   "targets": [
+    "tests/unit/test_utils.py"
+   ],
+   "sources": [
+    "flake8/utils.py"
+   ],
+   "culprits": [
+    "8792c30872e7e49c2cf2076c5765238b2e92c729"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 5.0
+  },
+  {
+   "fix": "59035767329af1a6e29b9b16f172064102d4bdee",
+   "subject": "Ignore only D203 and fix Flake8 errors",
+   "revision": "a8576aff1239c3eb3e4d3e3ab28e82d045665e8e",
+   "targets": [
+    "tests/unit/test_merged_config_parser.py"
+   ],
+   "sources": [
+    "flake8/__init__.py",
+    "flake8/_trie.py",
+    "flake8/notifier.py",
+    "flake8/options/__init__.py",
+    "flake8/options/manager.py",
+    "flake8/style_guide.py"
+   ],
+   "culprits": [
+    "a8576aff1239c3eb3e4d3e3ab28e82d045665e8e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.5
+  },
+  {
+   "fix": "7d40f525f0fde4c85b1ab76672a2f04b89c5b3ec",
+   "subject": "Definitely fix bug reading options from config files",
+   "revision": "388db0d8116d9a69ffb34ebc0766ac6468a02b42",
+   "targets": [
+    "flake8/tests/test_engine.py"
+   ],
+   "sources": [
+    "flake8/engine.py"
+   ],
+   "culprits": [
+    "3bbb3378100b5da157779e304fd449b845709c90",
+    "96cb23e2e786ca1afa171c3e20692dedefbf2944"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.8
+  },
+  {
+   "fix": "b89fc0dae842ed9f0f379a99913f6a5428599b4c",
+   "subject": "Fix the errors reported by flake8",
+   "revision": "2255afcb77902ef90595a582709e4c15afdb6f13",
+   "targets": [
+    "flake8/tests/test_engine.py"
+   ],
+   "sources": [
+    "flake8/_pyflakes.py"
+   ],
+   "culprits": [
+    "5770b171d5e22455f230e983577307124655e2a7"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 8,
+    "prescore": 28,
+    "model": 28
+   },
+   "model_runs": 8,
+   "seconds": 4.6
+  },
+  {
+   "fix": "48749a67fe0a8eae1493633682dcabdab6ab2953",
+   "subject": "Fixed the W402 (imported but unused) bug in flake8's fork of pyflakes.",
+   "revision": "5758abe37d8c96eea0003db1294022338e74bd34",
+   "targets": [
+    "flake8/tests/test_flakes.py"
+   ],
+   "sources": [
+    "flake8/pyflakes.py"
+   ],
+   "culprits": [
+    "ef4b069970d0afed2690276ce82d7908d8ed16fb"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 7,
+    "direct_then_recency": 9,
+    "prescore": 4,
+    "model": 4
+   },
+   "model_runs": 8,
+   "seconds": 4.7
+  },
+  {
+   "fix": "ef4b069970d0afed2690276ce82d7908d8ed16fb",
+   "subject": "Fixed the exception scope behavior",
+   "revision": "d8f6e431f195f4eb3497496e5b6883762773613d",
+   "targets": [
+    "flake8/tests/test_mccabe.py"
+   ],
+   "sources": [
+    "flake8/mccabe.py",
+    "flake8/messages.py",
+    "flake8/pyflakes.py",
+    "flake8/util.py"
+   ],
+   "culprits": [
+    "aa4a855c384c4846db6b176496fca4d385a7622d",
+    "b29f197d69d0719e8bb114862a408d312d47d75e",
+    "d8f6e431f195f4eb3497496e5b6883762773613d",
+    "fde77e21684b127383128fa11b957ed9a7a047bf"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.0
+  },
+  {
+   "fix": "fde77e21684b127383128fa11b957ed9a7a047bf",
+   "subject": "fixed the way exception definitions are bind",
+   "revision": "1307356ba78f2fe110843a083fb02b0579594d9c",
+   "targets": [
+    "flake8/tests/test_flakes.py"
+   ],
+   "sources": [
+    "flake8/pyflakes.py"
+   ],
+   "culprits": [
+    "1003eeabe881882ee1da163fa53a85a28296329b"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 3.5
+  },
+  {
+   "fix": "b29f197d69d0719e8bb114862a408d312d47d75e",
+   "subject": "fixed the mccabe complexity for py3 and py2 as well",
+   "revision": "1003eeabe881882ee1da163fa53a85a28296329b",
+   "targets": [
+    "flake8/tests/test_mccabe.py"
+   ],
+   "sources": [
+    "flake8/mccabe.py"
+   ],
+   "culprits": [
+    "aa4a855c384c4846db6b176496fca4d385a7622d"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 8,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 3.6
+  }
+ ]
+}

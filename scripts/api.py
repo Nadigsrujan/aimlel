@@ -55,4 +55,7 @@ else:
     from neural_cartographer.v5.api import install as install_v5
 
     install_v5(module)
+    from neural_cartographer.insight.api import install as install_insight
+
+    install_insight(module)
     sys.modules[__name__] = module

@@ -1,0 +1,603 @@
+{
+ "repo": "pylint-dev/pylint",
+ "head": "c959e3f29576ed3a3e20bb67ff257b191b891d54",
+ "queries": [
+  {
+   "fix": "a05e2f340808daab0fa775cbc39c3ce00e89f576",
+   "subject": "[Backport maintenance/4.1.x] Fix `used-before-assignment` false positive for names bound by an earlier target (#11627)",
+   "revision": "ea7996b00280e3b8e5fcd9dc4e8e122466abff6a",
+   "targets": [
+    "tests/functional/u/used/used_before_assignment_with_items.py"
+   ],
+   "sources": [
+    "pylint/checkers/utils.py"
+   ],
+   "culprits": [
+    "ce46152a4a0ae34b274f81e4b752048882c8c8cc"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 10.6
+  },
+  {
+   "fix": "8d86e624eeff1e775b3066bac2d5013ff14c6352",
+   "subject": "Fix `used-before-assignment` false positive for names bound by an earlier target (#11594)",
+   "revision": "cbe0779a2229a65f6fb5dd180ed643e11a01cdfd",
+   "targets": [
+    "tests/functional/u/used/used_before_assignment_with_items.py"
+   ],
+   "sources": [
+    "pylint/checkers/utils.py"
+   ],
+   "culprits": [
+    "1a7845c3dd12ab1abe7fc4b530aa1f54feb11c55"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 11,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 7.9
+  },
+  {
+   "fix": "05ccf090d7180d3620eb6cb3ecf2df5aa1a3ec95",
+   "subject": "Fix ``unused-import`` for names used in a metaclass (#11569)",
+   "revision": "cb8d2b59dc359d42508319232988d4d8a7fbc059",
+   "targets": [
+    "tests/functional/m/metaclass_lineno_none.py"
+   ],
+   "sources": [
+    "pylint/checkers/variables.py"
+   ],
+   "culprits": [
+    "ce931fafc45a0370ee6da5bbc0d47d01b340eca4"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 28,
+    "direct_then_recency": 28,
+    "prescore": 2,
+    "model": 6
+   },
+   "model_runs": 7,
+   "seconds": 8.3
+  },
+  {
+   "fix": "209ec5500375195be004cdbdc3d45822a5afafb1",
+   "subject": "Fix false positive for missing-kwoa when **kwargs dict keys are inferable (#11215)",
+   "revision": "6b0ea66833a9fa98bfcb98988d8bc930ad406374",
+   "targets": [
+    "tests/functional/m/missing/missing_kwoa.py"
+   ],
+   "sources": [
+    "pylint/checkers/typecheck.py"
+   ],
+   "culprits": [
+    "0e3af28cc1f4e503cd86479e0f1006dbf3b8f2b3"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 2,
+    "prescore": 1,
+    "model": 2
+   },
+   "model_runs": 7,
+   "seconds": 10.5
+  },
+  {
+   "fix": "eadefe3d92e0e08b6e36bb491ec2f475c715d817",
+   "subject": "Fix false positive bad-string-format-type for subclasses of builtin types",
+   "revision": "db00e3b31cc1a96be14caa4ed382a1ccd3fcbd38",
+   "targets": [
+    "tests/functional/b/bad_string_format_type.py"
+   ],
+   "sources": [
+    "pylint/checkers/strings.py"
+   ],
+   "culprits": [
+    "3e1ee4724c097a594c1f62559e29e8b1306090b9"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 12,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.7
+  },
+  {
+   "fix": "657b386c0a83202faa95c9a525b8feb80a4c11ab",
+   "subject": "[Backport maintenance/4.0.x] [invalid-name] Fix FP for exclusive assignment of objects (#10754)",
+   "revision": "03f8a922a2eabe5b517457807cc992e122dcc9c0",
+   "targets": [
+    "tests/functional/i/invalid/invalid_name/invalid_name_module_level.py"
+   ],
+   "sources": [
+    "pylint/checkers/base/name_checker/checker.py"
+   ],
+   "culprits": [
+    "92a13dff01715c782a8321ac3dd9c5fe91dda19a",
+    "caf95d5985e0b3ad164de6b787e309cf748fb876"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 13,
+    "direct_then_recency": 3,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 17.3
+  },
+  {
+   "fix": "d308554ad37a6880283b41d66ee2715a1690c516",
+   "subject": "[invalid-name] Fix FP for exclusive assignment of objects (#10746)",
+   "revision": "e55e830d6b1c18cf4249a9572476f2620aeca314",
+   "targets": [
+    "tests/functional/i/invalid/invalid_name/invalid_name_module_level.py"
+   ],
+   "sources": [
+    "pylint/checkers/base/name_checker/checker.py"
+   ],
+   "culprits": [
+    "6678c90dc56c8c624317cdb1b53a6e1e78b0c4d3",
+    "7ecfd9f2428384c1363d02428eb54497d79e97a1"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 26,
+    "direct_then_recency": 6,
+    "prescore": 6,
+    "model": 6
+   },
+   "model_runs": 8,
+   "seconds": 8.0
+  },
+  {
+   "fix": "0ed81725382db48ac0061c96c1948f42fe75f85d",
+   "subject": "[Backport maintenance/4.0.x] Fix crash when a `slice` object is called (#10728)",
+   "revision": "b128b7d909bf541b2978d84bfe5ed4f4d67210e5",
+   "targets": [
+    "tests/functional/ext/code_style/cs_prefer_typing_namedtuple.py"
+   ],
+   "sources": [
+    "pylint/extensions/code_style.py"
+   ],
+   "culprits": [
+    "a0bfd3ff09eaf8343787f1470b4b6f347e429ef5"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 24,
+    "direct_then_recency": 24,
+    "prescore": 24,
+    "model": 24
+   },
+   "model_runs": 8,
+   "seconds": 9.1
+  },
+  {
+   "fix": "aeffe5229de78ab88d2daf20f8e3937822737d7e",
+   "subject": "[Backport maintenance/4.0.x] Fix FP for `invalid-name` with `typing.Annotated` (#10701)",
+   "revision": "0eb92d25fd38ba5bad2f8d2ea7df63ad23e18ae3",
+   "targets": [
+    "tests/functional/i/invalid/invalid_name/invalid_name_module_level.py"
+   ],
+   "sources": [
+    "pylint/checkers/base/name_checker/checker.py"
+   ],
+   "culprits": [
+    "0ad9d26112a21033ec36d94c6fec814938861f78",
+    "4c913c06cf654f1d4e4cc0a973a1d9159f60922a"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 5,
+    "prescore": 3,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 12.3
+  },
+  {
+   "fix": "bb9df1639192eb9de2a9ce72eaa70bfb9c19f3b5",
+   "subject": "Fix FP for `invalid-name` with `typing.Annotated` (#10699)",
+   "revision": "25000a289c8373d6452b17d5fb1cbc53a34c22e1",
+   "targets": [
+    "tests/functional/i/invalid/invalid_name/invalid_name_module_level.py"
+   ],
+   "sources": [
+    "pylint/checkers/base/name_checker/checker.py"
+   ],
+   "culprits": [
+    "1cc3be26169590bb549311f86d6727776445a87e",
+    "4eabe269672110f83150e04a03a8f53499618237"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 10,
+    "prescore": 6,
+    "model": 8
+   },
+   "model_runs": 8,
+   "seconds": 17.7
+  },
+  {
+   "fix": "4c913c06cf654f1d4e4cc0a973a1d9159f60922a",
+   "subject": "[Backport maintenance/4.0.x] Fix FP for invalid-name for TypedDicts (#10674)",
+   "revision": "9a3035053154ba0c3ca3b300d6bc9fa72b95d552",
+   "targets": [
+    "tests/functional/i/invalid/invalid_name.py"
+   ],
+   "sources": [
+    "pylint/checkers/base/name_checker/checker.py"
+   ],
+   "culprits": [
+    "0ad9d26112a21033ec36d94c6fec814938861f78"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 15.9
+  },
+  {
+   "fix": "4eabe269672110f83150e04a03a8f53499618237",
+   "subject": "Fix FP for invalid-name for TypedDicts (#10673)",
+   "revision": "ffb3320f93dca747c5f5c0acad8c3eb1fb2bb1e5",
+   "targets": [
+    "tests/functional/i/invalid/invalid_name.py"
+   ],
+   "sources": [
+    "pylint/checkers/base/name_checker/checker.py"
+   ],
+   "culprits": [
+    "1cc3be26169590bb549311f86d6727776445a87e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 6,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 17.9
+  },
+  {
+   "fix": "78444bb70696fbeee3df56f2fb9f36fed89b4971",
+   "subject": "Fix used-before-assignment for PEP 695 type aliases + parameters (#10488) (#10497)",
+   "revision": "98942ba4126a6fe1657bad77027bcc11016d16da",
+   "targets": [
+    "pylint/testutils/functional/find_functional_tests.py",
+    "tests/functional/u/used/used_before_assignment_py312.py"
+   ],
+   "sources": [
+    "pylint/checkers/utils.py",
+    "pylint/checkers/variables.py"
+   ],
+   "culprits": [
+    "cef60cc3a557e22e70a25de121ac2810869a0256"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 2,
+    "prescore": 8,
+    "model": 8
+   },
+   "model_runs": 8,
+   "seconds": 10.6
+  },
+  {
+   "fix": "bbfcb381342c10693bfb8cb38b28e1f91998ea00",
+   "subject": "Fix used-before-assignment for PEP 695 type aliases + parameters (#10488)",
+   "revision": "877d7775fc9c5ebb507ead2db196fcfdc271d30d",
+   "targets": [
+    "pylint/testutils/functional/find_functional_tests.py",
+    "tests/functional/u/used/used_before_assignment_py312.py"
+   ],
+   "sources": [
+    "pylint/checkers/utils.py",
+    "pylint/checkers/variables.py"
+   ],
+   "culprits": [
+    "d363fca110725ac58a009a01a2c505b867bed1d3"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 11,
+    "direct_then_recency": 11,
+    "prescore": 21,
+    "model": 21
+   },
+   "model_runs": 8,
+   "seconds": 12.4
+  },
+  {
+   "fix": "553fd50d7c9bb3f29521d590f376535d9cb3fd22",
+   "subject": "Fix FN for `invalid-name` for type-annotated module constants",
+   "revision": "2bb1a4494899647518ec180f3ec5cc44850c081c",
+   "targets": [
+    "tests/functional/ext/private_import/private_import.py",
+    "tests/functional/g/generic_alias/generic_alias_collections.py",
+    "tests/functional/g/generic_alias/generic_alias_mixed_py39.py",
+    "tests/functional/i/invalid/invalid_name.py",
+    "tests/functional/r/regression_02/regression_3979.py",
+    "tests/functional/t/type/typealias_naming_style_default.py",
+    "tests/functional/u/unused/unused_import.py",
+    "tests/functional/u/unused/unused_name_in_string_literal_type_annotation_py38.py"
+   ],
+   "sources": [
+    "pylint/checkers/base/name_checker/checker.py"
+   ],
+   "culprits": [
+    "c66868215665ec107b16a7a6a0b4bd52eaaaec16"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 16.8
+  },
+  {
+   "fix": "abb81878fd114f309297b35e1d392bee0d196fbf",
+   "subject": "fix incorrect basenames caused by a lack of __init__.py",
+   "revision": "44bb14ef8c846a61a333e2a86224add0b5ecfe3f",
+   "targets": [
+    "tests/lint/unittest_expand_modules.py"
+   ],
+   "sources": [
+    "pylint/lint/expand_modules.py"
+   ],
+   "culprits": [
+    "d94194bef40aa634e422c81a1c01f9e9ef325237"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 17,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 21.8
+  },
+  {
+   "fix": "a18a27f8ca83545c548fb8e6eba2ab9f99401fe3",
+   "subject": "Fix `used-before-assignment` false negative for nonlocals (#10075)",
+   "revision": "0687c851e14cf187bb213128c4f23feecd0105ac",
+   "targets": [
+    "tests/functional/u/used/used_before_assignment_nonlocal.py"
+   ],
+   "sources": [
+    "pylint/checkers/variables.py"
+   ],
+   "culprits": [
+    "517eac3e6d7f3dc86f1066bf7752704f164e455f",
+    "5c59b48acb5e0c8ec92e656f820b53cd41915f8d"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 15.0
+  },
+  {
+   "fix": "7d1626cf869dab1365150265bad45da7e4221bc1",
+   "subject": "Fix a false positive `unreachable` for `NoReturn` coroutine functions (#9844) (#9845)",
+   "revision": "da1956664d6be3d008a90ad3f72bdd9d8a7ecfaa",
+   "targets": [
+    "tests/functional/u/unreachable.py"
+   ],
+   "sources": [
+    "pylint/checkers/utils.py"
+   ],
+   "culprits": [
+    "c41c35a8e0dd71ba96944613e6a2ced830407670"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 12,
+    "direct_then_recency": 12,
+    "prescore": 13,
+    "model": 13
+   },
+   "model_runs": 8,
+   "seconds": 9.7
+  },
+  {
+   "fix": "be7b5cc8cb3bf910866b66eb43becabf5299ab2f",
+   "subject": "[unreachable-code] Fix the false positive in python 3.8 (#9753) (#9755)",
+   "revision": "6c3ab77c23cb3c6fe4a626148bf3aab9de8f3dd6",
+   "targets": [
+    "tests/functional/u/used/used_before_assignment.py"
+   ],
+   "sources": [
+    "pylint/checkers/utils.py"
+   ],
+   "culprits": [
+    "c41c35a8e0dd71ba96944613e6a2ced830407670"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.6
+  },
+  {
+   "fix": "d281f2fbf9672706ac07ee45d7cff3c4e2ff83bb",
+   "subject": "[unreachable-code] Fix the false positive in python 3.8 (#9753)",
+   "revision": "d8f84b0b81d569f011999533c4199df31bc65d85",
+   "targets": [
+    "tests/functional/u/used/used_before_assignment.py"
+   ],
+   "sources": [
+    "pylint/checkers/utils.py"
+   ],
+   "culprits": [
+    "a5a77f6e891f6e143439d19b5e7f0a29eb5ea1cd"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 8.7
+  },
+  {
+   "fix": "98c5af9bdf31a4b5291c65d3b0d5cdbb19a7f082",
+   "subject": "Fix false-positive with contextmanager missing cleanup (#9654) (#9657)",
+   "revision": "9a9db8fa78d9523cff0f6ff0769ed4f7a4a85701",
+   "targets": [
+    "tests/functional/c/contextmanager_generator_missing_cleanup.py"
+   ],
+   "sources": [
+    "doc/data/messages/c/contextmanager-generator-missing-cleanup/bad.py",
+    "doc/data/messages/c/contextmanager-generator-missing-cleanup/good.py",
+    "pylint/checkers/base/function_checker.py"
+   ],
+   "culprits": [
+    "d5ad55dcb9f1c84a0abb98b2246dec978841e302"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 13,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 7,
+   "seconds": 9.6
+  },
+  {
+   "fix": "5a01bc1b1d20ac93e6eadef71902d09e0a310acd",
+   "subject": "Fix false-positive with contextmanager missing cleanup (#9654)",
+   "revision": "adf0535a392100093ced71d096905d861c03ee23",
+   "targets": [
+    "tests/functional/c/contextmanager_generator_missing_cleanup.py"
+   ],
+   "sources": [
+    "doc/data/messages/c/contextmanager-generator-missing-cleanup/bad.py",
+    "doc/data/messages/c/contextmanager-generator-missing-cleanup/good.py",
+    "pylint/checkers/base/function_checker.py"
+   ],
+   "culprits": [
+    "d5ad55dcb9f1c84a0abb98b2246dec978841e302"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 22,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 7,
+   "seconds": 9.5
+  },
+  {
+   "fix": "926547bbbfcedd77886ec1f73ae1463daac2fa7f",
+   "subject": "[trailing-comma-tuple] Fix enabling with message control locally when disabled for the file (#9609) (#9649)",
+   "revision": "14986757c97862e59a43f787b72a1205d7f1dbf0",
+   "targets": [
+    "tests/functional/t/trailing_comma_tuple.py"
+   ],
+   "sources": [
+    "pylint/checkers/refactoring/refactoring_checker.py",
+    "pylint/lint/message_state_handler.py"
+   ],
+   "culprits": [
+    "743a04de97e566968510bcd398ac93490beb252a"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 8,
+    "prescore": 8,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.0
+  },
+  {
+   "fix": "96fad051496645a0632f8fdd97e744bf5309946b",
+   "subject": "[trailing-comma-tuple] Fix enabling with message control locally when disabled for the file (#9609)",
+   "revision": "d7526e34db5ae7878d90e306a4a126cf0027a32c",
+   "targets": [
+    "tests/functional/t/trailing_comma_tuple.py"
+   ],
+   "sources": [
+    "pylint/checkers/refactoring/refactoring_checker.py",
+    "pylint/lint/message_state_handler.py"
+   ],
+   "culprits": [
+    "743a04de97e566968510bcd398ac93490beb252a"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 9,
+    "direct_then_recency": 9,
+    "prescore": 9,
+    "model": 9
+   },
+   "model_runs": 8,
+   "seconds": 10.2
+  },
+  {
+   "fix": "4d162c3b5886b17870de6236b9537c4648ee9c39",
+   "subject": "[used-before-assignment] Fix FP under finally block (#9452) (#9453)",
+   "revision": "ce9b7cbdaf19acd5ce72c09660caea51bff022ad",
+   "targets": [
+    "tests/functional/u/used/used_before_assignment_issue85.py"
+   ],
+   "sources": [
+    "pylint/checkers/variables.py"
+   ],
+   "culprits": [
+    "ce9b7cbdaf19acd5ce72c09660caea51bff022ad"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 11.9
+  }
+ ]
+}

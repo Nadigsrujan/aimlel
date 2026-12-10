@@ -88,6 +88,12 @@ The **Explainable impact** tab has these parts:
 - calibrated chances and a conformal inspection set
 - TreeSHAP channel explanations, counterfactuals and GNN evidence
 - a hidden-coupling finder
+- the expected blast radius of a change (sum of calibrated chances) and a 3D city view of it
+- similar past commits ("how was this done before?") with completeness hints for docs, changelogs and tests
+- a repository-wide blast-radius map
+- **What broke this?**: rank recent commits by how likely they are to have affected a failing file or test
+
+The last four are described, with their evaluation, in [docs/insight.md](docs/insight.md).
 
 It works on every connected repository, needing only its Git clone. Check a local branch from the command line:
 

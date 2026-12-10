@@ -1,0 +1,318 @@
+{
+ "repo": "encode/starlette",
+ "head": "3b1f01ec1e1900837158b08651377a41d25e9817",
+ "queries": [
+  {
+   "fix": "f13d354e18141cea9041ffad603d98197d880a73",
+   "subject": "fix(gzip): Make sure Vary header is always added if a response can be compressed (#2865)",
+   "revision": "abe3554720bc747e905f6e9da13d7d46ec320795",
+   "targets": [
+    "tests/middleware/test_gzip.py"
+   ],
+   "sources": [
+    "starlette/middleware/gzip.py"
+   ],
+   "culprits": [
+    "d6ace924c4b8732a54c97c198ee48a2b582f84f5"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 22,
+    "direct_then_recency": 22,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 11.3
+  },
+  {
+   "fix": "427a8dcf357597df27b2509b1ac436caf7708300",
+   "subject": "Fix issue with middleware args passing (#2752)",
+   "revision": "c2e3a39b09a613553ee03586589ed9cd0fbf07f3",
+   "targets": [
+    "tests/middleware/test_base.py",
+    "tests/test_applications.py"
+   ],
+   "sources": [
+    "starlette/applications.py",
+    "starlette/middleware/__init__.py",
+    "starlette/routing.py"
+   ],
+   "culprits": [
+    "b9db010d49cfa33d453facde56e53a621325c720"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 26,
+    "direct_then_recency": 5,
+    "prescore": 5,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 5.4
+  },
+  {
+   "fix": "7349c60a813972b902a7be6daa7b9916668201ab",
+   "subject": "Fixed import error when exceptiongroup isn't available (#2231)",
+   "revision": "a8b8856ce393a82ab4a714131085dbc4d658e34d",
+   "targets": [
+    "tests/middleware/test_wsgi.py"
+   ],
+   "sources": [
+    "starlette/_utils.py",
+    "starlette/middleware/base.py"
+   ],
+   "culprits": [
+    "1a71441ed0240f0aea17b3807a1c26bef756e0c1"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 7.3
+  },
+  {
+   "fix": "f640241b878491c8047c1704098093f36b474c9c",
+   "subject": "Fix typing of Lifespan to allow subclasses of Starlette (#2077)",
+   "revision": "ada845cc8ad0b531b16749b9bf3a57114c60c679",
+   "targets": [
+    "tests/test_applications.py"
+   ],
+   "sources": [
+    "starlette/applications.py",
+    "starlette/routing.py",
+    "starlette/types.py"
+   ],
+   "culprits": [
+    "92ab71ecb03dd1513b4560008328a7ea8e1a62db",
+    "da6461b239cde16ee9709b7d266c2529c26239d7"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 4,
+    "direct_then_recency": 6,
+    "prescore": 5,
+    "model": 4
+   },
+   "model_runs": 8,
+   "seconds": 6.3
+  },
+  {
+   "fix": "24887d681593795b5c0025d54fce744227313464",
+   "subject": "Fix TestClient for extra unquote in query parameters (#1952) (#1953)",
+   "revision": "bf5d7357b544b48b96844d3274ea558df079571d",
+   "targets": [
+    "tests/test_testclient.py"
+   ],
+   "sources": [
+    "starlette/testclient.py"
+   ],
+   "culprits": [
+    "6765502c1e5a418c16bb379c54b8ea706b0444cf"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 12,
+    "direct_then_recency": 12,
+    "prescore": 8,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.9
+  },
+  {
+   "fix": "6182d0a0bc7e5817197d2919b18d67f70e3a71d1",
+   "subject": "fix handling of scope's client in Request (#1462)",
+   "revision": "565898b3fdce24f85ec279fe998832da1a0ee664",
+   "targets": [
+    "tests/test_requests.py",
+    "tests/test_testclient.py"
+   ],
+   "sources": [
+    "starlette/datastructures.py",
+    "starlette/requests.py"
+   ],
+   "culprits": [
+    "53454577717d3af15c6314849010757f7143a6db"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 7,
+    "direct_then_recency": 7,
+    "prescore": 25,
+    "model": 25
+   },
+   "model_runs": 8,
+   "seconds": 5.8
+  },
+  {
+   "fix": "26b5be48bbdba2703d1d09037aba6e68260270c6",
+   "subject": "Fix Staticfiles `404.html` in HTML mode (#1314)",
+   "revision": "8160899ec91b77962d627f2955a5f5b5f65659f6",
+   "targets": [
+    "tests/test_staticfiles.py"
+   ],
+   "sources": [
+    "starlette/staticfiles.py"
+   ],
+   "culprits": [
+    "1db8b5b4e8c31da1d0836074625981f54a54c0d2"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.8
+  },
+  {
+   "fix": "fe908b1c29f2f890110a1e64813083ae314a2d9f",
+   "subject": "Fix functools.partial async handlers for classmethods (#1106)",
+   "revision": "62e95b89fca3a4c60d6638776bddbe1b59fcd2f9",
+   "targets": [
+    "tests/test_routing.py"
+   ],
+   "sources": [
+    "starlette/routing.py"
+   ],
+   "culprits": [
+    "fe961dd22ca69741831d1beb5eac5de0da7d8878"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 7,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.2
+  },
+  {
+   "fix": "5b1348a7cafc3f7ab259c4b0490924e57f43e40a",
+   "subject": "Fix safelisted CORS headers implementation",
+   "revision": "c294ba6c0641b8a79204ac58919ab07d676b2920",
+   "targets": [
+    "tests/middleware/test_cors.py"
+   ],
+   "sources": [
+    "starlette/middleware/cors.py"
+   ],
+   "culprits": [
+    "8ad85fc70f7db4dc6b2c1f85890fe016992ba76b"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 3,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 5.6
+  },
+  {
+   "fix": "508ab752b4f9fb4f5c414eec56f204459297825d",
+   "subject": "Fix slash redirects (#812)",
+   "revision": "6a65461c6e13d0a55243c19ce5580b1b5a65a770",
+   "targets": [
+    "tests/test_routing.py"
+   ],
+   "sources": [
+    "starlette/graphql.py",
+    "starlette/routing.py"
+   ],
+   "culprits": [
+    "7bcb07786a538596441c563af7ea935c810c5336",
+    "7f8cd041734be3b290cdb178e99c37e1d5a19b41"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.4
+  },
+  {
+   "fix": "dd9a2c485463ba8a95bf0cf04409f0f82140dcb0",
+   "subject": "fix formatting errors",
+   "revision": "997bb591e6f15a53ba23ca70423944234b2af4ac",
+   "targets": [
+    "tests/test_testclient.py"
+   ],
+   "sources": [
+    "starlette/testclient.py"
+   ],
+   "culprits": [
+    "e1e8404bc24c4df0ae6da4d0cad5d2f740dadb37"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 4,
+    "prescore": 9,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 5.3
+  },
+  {
+   "fix": "abf7f1ccf9c0e23845f1af392eb3d2bf4f5c74e2",
+   "subject": "fix: jinja annotations when jinja not installed (#399)",
+   "revision": "e3543aa08e3143b404135f69d99720d5acd4e882",
+   "targets": [
+    "tests/test_database.py"
+   ],
+   "sources": [
+    "starlette/database/mysql.py",
+    "starlette/templating.py"
+   ],
+   "culprits": [
+    "b3ad311bbcb750f8136d68cec4770d56e88831f0"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 11,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 5.6
+  },
+  {
+   "fix": "5abdc2e4fb62efe740c8ab00e9c9ec0f70d936eb",
+   "subject": "Fix imports",
+   "revision": "37ee43efc27ae320f43279c843a75bc0df34eae1",
+   "targets": [
+    "tests/test_responses.py",
+    "tests/test_templates.py"
+   ],
+   "sources": [
+    "starlette/responses.py"
+   ],
+   "culprits": [
+    "37ee43efc27ae320f43279c843a75bc0df34eae1"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 6.1
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "files": {
+  "configs/experiments/reverse.json": "fe2479abdb08b4599e6eb5d5ab91dfd24b64694f5b6b9db7d5d8b80b604099ed",
+  "backend/src/neural_cartographer/insight/__init__.py": "1cd77fce6ab2452399587e19965fe8f71699d6d22397748e0560f52cfa72e435",
+  "backend/src/neural_cartographer/insight/api.py": "c6db7c8b940ccd461961f5d98df62e1a0df775de0a3a173a8fb9264150781ef5",
+  "backend/src/neural_cartographer/insight/hotspots.py": "eb1777cae3d3d181cb457233048782c95690d827e06535b362965b8577f72df5",
+  "backend/src/neural_cartographer/insight/precedents.py": "f2ad90b091631e5a721b2809d35657ff60463eb2b8ed768bf3e3459cba879116",
+  "backend/src/neural_cartographer/insight/reverse.py": "3beea644ad2ec2e5e37f380a8126240c64169bdf1f1d2cd47c5d4e283abd8b3d",
+  "backend/src/neural_cartographer/insight/szz.py": "c753abf9ce39aa7b0702a5ec201ec4b5e10982c0fbe6ce972daf40c7afdc09d0",
+  "backend/src/neural_cartographer/v5/service.py": "0a6412e1c35f31c483e8eb0d0da0a86b9a059c3fa4574e9dfec7d95380defc32",
+  "scripts/reverse_study.py": "77151848b144e1a7ed21cae768609cad6b26253143ab0860c33b11c1336b68e2",
+  "artifacts/models/v5/metadata.json": "1193cfca53e986b1c9efce23bd4aa9407ef134e76bf573e87bfbad708642146f"
+ },
+ "strongest_baseline": "prescore",
+ "frozen_at": "2026-12-10T20:13:09"
+}

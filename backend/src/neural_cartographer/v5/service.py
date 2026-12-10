@@ -133,8 +133,13 @@ def _embedder(vectors, missing):
     return lambda query: (vectors[0], vectors[1:], missing)
 
 
-def forecast(repo, seeds, revision=None, top_k=10, explain_top=5, use_encoder=True, exclude=(), allow_local=False, alpha=None):
-    """Ranked, calibrated and explained impact forecast for one or more seeds."""
+def forecast(repo, seeds, revision=None, top_k=10, explain_top=5, use_encoder=True, exclude=(), allow_local=False, alpha=None,
+             history=None):
+    """Ranked, calibrated and explained impact forecast for one or more seeds.
+
+    ``history`` may be a History of a descendant revision (for example HEAD when
+    forecasting at an older commit); features still use only ancestors of ``revision``.
+    """
     from . import gnn, uncertainty
     from .explain import explain_candidate
     from .ranking import ltr_scores, order
@@ -143,7 +148,8 @@ def forecast(repo, seeds, revision=None, top_k=10, explain_top=5, use_encoder=Tr
     bundle = models()
     clone, repo = locate(repo, allow_local)
     revision = resolve(clone, revision or "HEAD")
-    history = history_for(clone, revision)
+    if history is None or revision not in history.index:
+        history = history_for(clone, revision)
     snapshot = Snapshot(clone, revision, repo_key(repo))
     seeds = [s for s in dict.fromkeys(seeds) if s]
     unknown = [s for s in seeds if s not in snapshot.files]
@@ -239,6 +245,15 @@ def forecast(repo, seeds, revision=None, top_k=10, explain_top=5, use_encoder=Tr
         "notes": notes,
         "files_considered": len(snapshot.paths),
         "unresolved_imports": snapshot.unresolved,
+        # Calibrated chances add up: their sum is the expected number of other files the change needs.
+        "blast_radius": {
+            "expected_files": round(sum(combined.values()), 2),
+            "likely_files": sum(1 for p in combined.values() if p >= 0.5),
+            "possible_files": sum(1 for p in combined.values() if p >= 0.2),
+            "inspection_files": len(inspection),
+            "candidates": len(combined),
+        },
+        "scores": [[path, round(combined[path], 4)] for path in paths[:400]],
     }
 
 

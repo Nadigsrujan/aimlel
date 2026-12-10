@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { modelName } from "../labels.js";
 import { api } from "../api/client.js";
+import { SeedPicker, BlastRadius, CityOverlay, Precedents, Hotspots, Suspects } from "./Insight.jsx";
 
 const CHANNEL_LABEL = {
   history: "History",
@@ -130,7 +131,7 @@ function Explanation({ item, verdicts }) {
   );
 }
 
-function Results({ result }) {
+function Results({ result, repo, changed }) {
   const [open, setOpen] = useState(0);
   if (!result) return null;
   return (
@@ -154,6 +155,14 @@ function Results({ result }) {
       {result.notes.map((n) => (
         <p key={n} className="v5-note">{n}</p>
       ))}
+      <BlastRadius result={result} />
+      <CityOverlay
+        repo={repo}
+        scores={result.scores || result.results.map((r) => [r.path, r.probability])}
+        highlight={result.seeds.map((s) => s.seed)}
+        title="Forecast blast radius"
+        caption="Height = calibrated chance of needing a change; seeds shown at full height."
+      />
       <div className="v5-set">
         <strong>Inspection set ({result.inspection_set.files.length} files)</strong>
         <p>{result.inspection_set.statement}</p>
@@ -177,43 +186,7 @@ function Results({ result }) {
           </li>
         ))}
       </ol>
-    </div>
-  );
-}
-
-function SeedPicker({ repo, seeds, setSeeds }) {
-  const [query, setQuery] = useState("");
-  const [files, setFiles] = useState([]);
-  useEffect(() => {
-    if (!repo) return;
-    const timer = setTimeout(() => {
-      api(`/api/v5/files?repo=${encodeURIComponent(repo)}&query=${encodeURIComponent(query)}&limit=12`)
-        .then((v) => setFiles(v.files))
-        .catch(() => setFiles([]));
-    }, 200);
-    return () => clearTimeout(timer);
-  }, [repo, query]);
-  return (
-    <div className="v5-picker">
-      <input
-        aria-label="Search Python files"
-        placeholder="Search Python files to add as changed seeds…"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <div className="v5-options">
-        {query && files.length === 0 && <span className="v5-muted">No Python file path contains “{query}”.</span>}
-        {files.filter((f) => !seeds.includes(f)).slice(0, 8).map((f) => (
-          <button key={f} onClick={() => setSeeds([...seeds, f])}>＋ {f}</button>
-        ))}
-      </div>
-      <div className="v5-chips">
-        {seeds.map((s) => (
-          <button key={s} onClick={() => setSeeds(seeds.filter((x) => x !== s))} aria-label={`Remove ${s}`}>
-            {s} ×
-          </button>
-        ))}
-      </div>
+      <Precedents repo={repo} result={result} changed={changed} />
     </div>
   );
 }
@@ -308,6 +281,10 @@ export default function V5Lab({ repo: initialRepo, catalog }) {
   const [research, setResearch] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const patchFiles = useMemo(
+    () => [...new Set([...patch.matchAll(/^(?:\+\+\+ b\/|--- a\/)(.+?)\s*$/gm)].map((m) => m[1]).filter((p) => p !== "/dev/null"))],
+    [patch],
+  );
   const repos = useMemo(() => (catalog || []).filter((r) => r.available !== false).map((r) => r.repo), [catalog]);
 
   useEffect(() => { if (initialRepo) setRepo(initialRepo); }, [initialRepo]);
@@ -381,7 +358,7 @@ export default function V5Lab({ repo: initialRepo, catalog }) {
         </label>
       </div>
       <div className="v5-tabs" role="tablist">
-        {[["forecast", "Forecast"], ["check", "Change check (diff)"], ["coupling", "Hidden coupling"], ["trust", "Why trust it"]].map(([key, label]) => (
+        {[["forecast", "Forecast"], ["check", "Change check (diff)"], ["broke", "What broke this?"], ["hotspots", "Blast-radius map"], ["coupling", "Hidden coupling"], ["trust", "Why trust it"]].map(([key, label]) => (
           <button key={key} role="tab" aria-selected={mode === key} className={mode === key ? "active" : ""} onClick={() => setMode(key)}>
             {label}
           </button>
@@ -394,7 +371,7 @@ export default function V5Lab({ repo: initialRepo, catalog }) {
           <button className="primary" disabled={busy || !seeds.length || !status?.available} onClick={() => run({ seeds })}>
             {busy ? "Forecasting… (first run indexes history and embeds files)" : `Forecast impact of ${seeds.length || "…"} file${seeds.length === 1 ? "" : "s"}`}
           </button>
-          <Results result={result} />
+          <Results result={result} repo={repo} />
         </>
       )}
       {mode === "check" && (
@@ -407,9 +384,11 @@ export default function V5Lab({ repo: initialRepo, catalog }) {
           <button className="primary" disabled={busy || !patch.trim() || !status?.available} onClick={() => run({ patch })}>
             {busy ? "Checking…" : "Did this change forget something?"}
           </button>
-          <Results result={result} />
+          <Results result={result} repo={repo} changed={patchFiles} />
         </>
       )}
+      {mode === "broke" && <Suspects repo={repo} />}
+      {mode === "hotspots" && <Hotspots repo={repo} />}
       {mode === "coupling" && (
         <>
           <p className="v5-muted">

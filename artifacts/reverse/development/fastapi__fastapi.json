@@ -1,0 +1,615 @@
+{
+ "repo": "fastapi/fastapi",
+ "head": "45cb2252c737906f37544f5ba6bee0295fb81468",
+ "queries": [
+  {
+   "fix": "f90d0369380a539c673b1bbbbd86535b8cdee746",
+   "subject": "\ud83d\udc1b Fix OpenAPI schemas for standalone nullable form unions (#16598)",
+   "revision": "80c8742d141e67beaf747343405c8facf999bc0c",
+   "targets": [
+    "tests/test_forms_optional_unions.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/utils.py"
+   ],
+   "culprits": [
+    "410270fa3bac8b9f8b46bf1f5a1a3f06f3ede327"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 10,
+    "prescore": 18,
+    "model": 18
+   },
+   "model_runs": 8,
+   "seconds": 11.3
+  },
+  {
+   "fix": "1282e9a9f1ac0647cb2031c6dd9c1d5631ade4d4",
+   "subject": "\ud83d\udc1b Fix validation error locations for form and file `AliasChoices` (#16564)",
+   "revision": "3b39c91cd1f221042313634db901c64615bb4fb5",
+   "targets": [
+    "tests/test_request_params/test_file/test_nullable_and_defaults.py",
+    "tests/test_request_params/test_form/test_nullable_and_defaults.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/utils.py"
+   ],
+   "culprits": [
+    "2d1851f35da7025273b51fc3aa3deb88839a6a33",
+    "b3e04195abc78b506d5a861425111f36271651a1",
+    "fef9257394e2d3037a38045d4f8f86f0259e6ffd"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 6,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 7.9
+  },
+  {
+   "fix": "2d1851f35da7025273b51fc3aa3deb88839a6a33",
+   "subject": "\ud83d\udc1b Fix `AliasChoices` for named JSON body parameters (#16559)",
+   "revision": "37f916101f36c4ed4faee1004d07a818c1330d63",
+   "targets": [
+    "tests/test_request_params/test_file/test_nullable_and_defaults.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/utils.py"
+   ],
+   "culprits": [
+    "b3e04195abc78b506d5a861425111f36271651a1"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 19,
+    "direct_then_recency": 21,
+    "prescore": 13,
+    "model": 13
+   },
+   "model_runs": 8,
+   "seconds": 9.0
+  },
+  {
+   "fix": "75f3a149359bfd39665aaf81dc223fb6fc28da23",
+   "subject": "\ud83d\udc1b Fix `AliasChoices` extraction for form models (#16557)",
+   "revision": "e08d28df250b4e810862723166c83d2919944ed1",
+   "targets": [
+    "tests/test_request_params/test_file/test_nullable_and_defaults.py",
+    "tests/test_request_params/test_form/test_nullable_and_defaults.py",
+    "tests/test_union_form_normalization.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/utils.py"
+   ],
+   "culprits": [
+    "b3e04195abc78b506d5a861425111f36271651a1",
+    "f214cd34627aa7cff092cb1b7b8f40589e97252a"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 18,
+    "direct_then_recency": 5,
+    "prescore": 5,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 7.3
+  },
+  {
+   "fix": "eb75fd078e83aed935016bcdf0705cd58bbf0d0e",
+   "subject": "\ud83d\udc1b Fix frontend fallback support for doted paths like `/users/john.doe` (#16011)",
+   "revision": "9b8410bdc9fa1fd679ea7e65b926535c7045ab87",
+   "targets": [
+    "tests/test_frontend.py"
+   ],
+   "sources": [
+    "fastapi/routing.py"
+   ],
+   "culprits": [
+    "4d3dc78b262c609daf8a23baa00f31221b386d52"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 10,
+    "direct_then_recency": 3,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 6.6
+  },
+  {
+   "fix": "d8aad201eba558b20419a832e51a026b0e6ede0e",
+   "subject": "\ud83d\udc1b Fix bug, allow empty path in path operation in prefixless router (#15763)",
+   "revision": "9a9c4ad5d06f5fe8ee6775a5aeaa2f83c854f263",
+   "targets": [
+    "tests/test_router_include_context.py"
+   ],
+   "sources": [
+    "fastapi/routing.py"
+   ],
+   "culprits": [
+    "8e1d774cef03ab9e2552c26e850cbfc0c63974c3"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 8.0
+  },
+  {
+   "fix": "c7fb7851b3389f24c51701d705458989be53ccbb",
+   "subject": "\u267b\ufe0f Validate Server Sent Event fields to avoid applications from sending broken data (#15588)",
+   "revision": "cb83b83dcf78eab4ea17d504db5abcda705fbdc4",
+   "targets": [
+    "tests/test_sse.py"
+   ],
+   "sources": [
+    "fastapi/sse.py"
+   ],
+   "culprits": [
+    "22381558446c5d1ac376680a6581dd63b3a04119"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 30,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 9.4
+  },
+  {
+   "fix": "ed2512a5ec33d9d70f7a9ef2e5f9fe52d3b77ab2",
+   "subject": "\ud83d\udc1b Fix `on_startup` and `on_shutdown` parameters of `APIRouter` (#14873)",
+   "revision": "0c0f6332e29f62001c94bf5c2d77ff1d79b73bf9",
+   "targets": [
+    "tests/test_router_events.py"
+   ],
+   "sources": [
+    "fastapi/routing.py"
+   ],
+   "culprits": [
+    "f9f79926047d7f5d8e0127dd585e7683ee57e9f7"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 11,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 10.2
+  },
+  {
+   "fix": "da0ffab0b260475499294d3dc767409d7bca5c34",
+   "subject": "\ud83d\udc1b Fix using class (not instance) dependency that has `__call__` method (#14458)",
+   "revision": "516169428d2fa189d34318ebc469a082c49c1189",
+   "targets": [
+    "tests/test_dependency_class.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/models.py"
+   ],
+   "culprits": [
+    "bba4d4c95e0de8fc9c99f88c269909d37d64d494"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 9,
+    "direct_then_recency": 9,
+    "prescore": 12,
+    "model": 12
+   },
+   "model_runs": 8,
+   "seconds": 6.9
+  },
+  {
+   "fix": "812a1926f06391b22b081fdb11fe7528e3b91293",
+   "subject": "\ud83d\udc1b Fix `separate_input_output_schemas=False` with `computed_field` (#14453)",
+   "revision": "f0dd1046a688935ffd23666b3d4164b838a4d8fe",
+   "targets": [
+    "tests/test_openapi_separate_input_output_schemas.py"
+   ],
+   "sources": [
+    "fastapi/_compat/v2.py"
+   ],
+   "culprits": [
+    "f95a174288c07182905b6742b973e6e174dac598"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 17,
+    "direct_then_recency": 17,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.7
+  },
+  {
+   "fix": "0b5fa563cdfb887e4145d8419ae91b6a40905349",
+   "subject": "\ud83d\udc1b Fix OAuth2 scopes in OpenAPI in extra corner cases, parent dependency with scopes, sub-dependency security scheme without scopes (#14459)",
+   "revision": "eb1d50479ba0ac873e4ffa08a824b1d822ca3a17",
+   "targets": [
+    "tests/test_security_oauth2_authorization_code_bearer_scopes_openapi.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/models.py",
+    "fastapi/dependencies/utils.py",
+    "fastapi/openapi/utils.py"
+   ],
+   "culprits": [
+    "0ec4bafca204c92dca903437e78514246fe14eac",
+    "7fbd30460f480e90faf321b9158bffb5116000d5"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.7
+  },
+  {
+   "fix": "bba4d4c95e0de8fc9c99f88c269909d37d64d494",
+   "subject": "\ud83d\udc1b Fix support for functools wraps and partial combined, for async and regular functions and classes in path operations and dependencies (#14448)",
+   "revision": "c57ac7bdf3613798c94caceff562a41fa16d4a2d",
+   "targets": [
+    "tests/test_dependency_wrapped.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/models.py",
+    "fastapi/dependencies/utils.py"
+   ],
+   "culprits": [
+    "73c411e1b92a1659fef76655562e6d2f28be064e",
+    "982448661630e2f412f18a192eed29d0da4a8fb1"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 6.1
+  },
+  {
+   "fix": "80d69ae0bb393c728c61c41086b770237b7b676c",
+   "subject": "\ud83d\udc1b Fix optional sequence handling with new union syntax from Python 3.10 (#14430)",
+   "revision": "cff2236dacb7aedcaf2d2de0873cfbc9bb2b897a",
+   "targets": [
+    "tests/test_compat.py"
+   ],
+   "sources": [
+    "fastapi/_compat/v2.py"
+   ],
+   "culprits": [
+    "0f613d9051ce8a84b19c3786647a6d0cfc7973f6"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 9,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 6.4
+  },
+  {
+   "fix": "282f372eda661c865fa1208bd0371bf47d190b2a",
+   "subject": "\ud83d\udc1b Fix `Depends(func, scope='function')` for top level (parameterless) dependencies (#14301)",
+   "revision": "972a967d5d3fa24d450637c36c6b7ad1f1d8c1b6",
+   "targets": [
+    "tests/test_dependency_yield_scope.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/utils.py"
+   ],
+   "culprits": [
+    "dcfb8b9dda7b8117141b89e84527b48f978e0b31"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 6,
+    "direct_then_recency": 6,
+    "prescore": 16,
+    "model": 16
+   },
+   "model_runs": 8,
+   "seconds": 8.3
+  },
+  {
+   "fix": "6a657f360db5a666c75ba143e0d923ad05789b1d",
+   "subject": "\ud83d\udc1b Fix separation of schemas with nested models introduced in 0.119.0 (#14246)",
+   "revision": "7132a690461c2367f22556eb87c2b5eb7d9cfb45",
+   "targets": [
+    "tests/test_pydantic_v1_v2_multifile/test_multifile.py"
+   ],
+   "sources": [
+    "fastapi/_compat/v2.py"
+   ],
+   "culprits": [
+    "d34918abf00c93ac592c5d1d1c55650d8c1b92ec"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 7.3
+  },
+  {
+   "fix": "d8c691f7f09989fa51b331b8a7a1ecfe93815a2f",
+   "subject": "\ud83d\udc1b Fix internal Pydantic v1 compatibility (warnings) for Python 3.14 and Pydantic 2.12.1 (#14186)",
+   "revision": "6e49dc029541aaa896fa63c47647ccd3f066df67",
+   "targets": [
+    "tests/test_compat.py",
+    "tests/test_get_model_definitions_formfeed_escape.py",
+    "tests/test_response_model_as_return_annotation.py"
+   ],
+   "sources": [
+    "fastapi/_compat/__init__.py",
+    "fastapi/_compat/main.py",
+    "fastapi/_compat/shared.py",
+    "fastapi/_compat/v1.py",
+    "fastapi/_compat/v2.py",
+    "fastapi/dependencies/utils.py",
+    "fastapi/encoders.py",
+    "fastapi/temp_pydantic_v1_params.py",
+    "fastapi/utils.py"
+   ],
+   "culprits": [
+    "d34918abf00c93ac592c5d1d1c55650d8c1b92ec"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 6.6
+  },
+  {
+   "fix": "e049fc4ea15a7b844326efa545a7e370713f6612",
+   "subject": "\ud83d\udc1b Fix openapi generation with responses kwarg (#10895)",
+   "revision": "b29cf1621a9b9046ff68cf21c67f96953bc8feeb",
+   "targets": [
+    "tests/test_computed_fields.py",
+    "tests/test_openapi_separate_input_output_schemas.py"
+   ],
+   "sources": [
+    "fastapi/routing.py"
+   ],
+   "culprits": [
+    "d08b95ea57fa5740c8c04da554f2b6e259f4dea4"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 26,
+    "direct_then_recency": 26,
+    "prescore": 19,
+    "model": 19
+   },
+   "model_runs": 8,
+   "seconds": 9.0
+  },
+  {
+   "fix": "88d4f2cb1814392f54011b2bbd3fe55c5f2a3278",
+   "subject": "\ud83d\udc1b Fix form field regression (#12194)",
+   "revision": "0fc6e34135b2436a8749f5aa3b8f8ad92da106d5",
+   "targets": [
+    "tests/test_forms_single_model.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/utils.py"
+   ],
+   "culprits": [
+    "aa21814a89853c17c139054a5c51f0bb1ea68a0a"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 13,
+    "direct_then_recency": 13,
+    "prescore": 13,
+    "model": 13
+   },
+   "model_runs": 8,
+   "seconds": 7.2
+  },
+  {
+   "fix": "bf771bd7817f8e8348f85836a21d1e96c0b4f7a2",
+   "subject": "\ud83d\udc1b Fix unhandled growing memory for internal server errors, refactor dependencies with `yield` and `except` to require raising again as in regular Python (#11191)",
+   "revision": "6336604906d50e0aca978d15ef82236bac23fb15",
+   "targets": [
+    "tests/test_dependency_contextmanager.py",
+    "tests/test_dependency_normal_exceptions.py",
+    "tests/test_tutorial/test_dependencies/test_tutorial008b_an_py39.py"
+   ],
+   "sources": [
+    "fastapi/routing.py"
+   ],
+   "culprits": [
+    "a4aa79e0b4cacc6b428d415d04d234a8c77af9d5"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 28,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 7.4
+  },
+  {
+   "fix": "dd790c34ff6f92dba68bef0f46a4a18ba7015f94",
+   "subject": "\u270f\ufe0f Fix typo in dependencies with yield source examples (#10847)",
+   "revision": "fe0249a23ebb294be183b3e2cab82addbd68c42c",
+   "targets": [
+    "tests/test_tutorial/test_dependencies/test_tutorial008b.py",
+    "tests/test_tutorial/test_dependencies/test_tutorial008b_an.py",
+    "tests/test_tutorial/test_dependencies/test_tutorial008b_an_py39.py"
+   ],
+   "sources": [
+    "docs_src/dependencies/tutorial008b.py",
+    "docs_src/dependencies/tutorial008b_an.py",
+    "docs_src/dependencies/tutorial008b_an_py39.py"
+   ],
+   "culprits": [
+    "a4aa79e0b4cacc6b428d415d04d234a8c77af9d5"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 10.7
+  },
+  {
+   "fix": "758a8f29e1c5b11a44499d23f003d61febb6e617",
+   "subject": "\ud83d\udccc Pin Swagger UI version to 5.9.0 temporarily to handle a bug crashing it in 5.9.1 (#10529)",
+   "revision": "e4b21c6eab7cd58caf3c6c492ea1ce7945425dd1",
+   "targets": [
+    "tests/test_tutorial/test_custom_docs_ui/test_tutorial001.py"
+   ],
+   "sources": [
+    "docs_src/custom_docs_ui/tutorial001.py",
+    "fastapi/openapi/docs.py"
+   ],
+   "culprits": [
+    "05ca41cfd1c56157cf5bd2b3c1958263bdd71611",
+    "8cd7cfc2b622fad03455c324e2ae87014a3fd166"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 7,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 17.1
+  },
+  {
+   "fix": "fdf66c825ed70da423724180e91b02345aa36326",
+   "subject": "\ud83d\udc1b Fix using `Annotated` in routers or path operations decorated multiple times (#9315)",
+   "revision": "6ce6c8954cf0bf526cc605e8f5eb1e3f2b95c675",
+   "targets": [
+    "tests/test_annotated.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/utils.py"
+   ],
+   "culprits": [
+    "375513f11494bc3499050ad2a0d378fb6e37ca98"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.6
+  },
+  {
+   "fix": "c425509d57a47a6d31ca8b0357ea6a68d830065b",
+   "subject": ":bug: Fix body parsing (#918)",
+   "revision": "d8451f75a4f06f9c6bbbaa69c9bd734528685b1f",
+   "targets": [
+    "tests/test_tutorial/test_body_multiple_params/test_tutorial003.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/utils.py"
+   ],
+   "culprits": [
+    "ab2b86fe2ce8fe15e91aaec179438e24ff7b7ed0"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 30,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 6.1
+  },
+  {
+   "fix": "8609beb9ab439b0b5a3c741d1d39b4dde336e1c3",
+   "subject": "\ud83d\udea8 Fix black linting (#682)",
+   "revision": "65536cbf63318d111bf608960378d651b6c1596a",
+   "targets": [
+    "tests/test_security_http_base_optional.py",
+    "tests/test_security_http_bearer_optional.py",
+    "tests/test_security_http_digest_optional.py"
+   ],
+   "sources": [
+    "fastapi/dependencies/utils.py",
+    "fastapi/openapi/utils.py"
+   ],
+   "culprits": [
+    "d8fe307d61a55148a4d95c550f0ef33148ba8681"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 16,
+    "direct_then_recency": 16,
+    "prescore": 17,
+    "model": 17
+   },
+   "model_runs": 8,
+   "seconds": 6.1
+  },
+  {
+   "fix": "55c4b5fb0bd260765b6eedbf8c200caa3cdc670e",
+   "subject": ":bug: Fix \"default\" extra response with extra status codes (#489)",
+   "revision": "c32e800c236d0f0d7f290fdc8ceaeb5fc3151a7a",
+   "targets": [
+    "tests/test_additional_responses_router.py"
+   ],
+   "sources": [
+    "fastapi/openapi/models.py",
+    "fastapi/openapi/utils.py"
+   ],
+   "culprits": [
+    "73dbbeab554b8d94fffd934d951009f026491015"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.8
+  }
+ ]
+}

@@ -524,6 +524,7 @@ export default function CodeMetropolis({
   coveragePaths,
   marks,
   title,
+  heightLabel = "uncalibrated model score × 12 + 1",
 }) {
   const rows = useMemo(
     () => cityLayout(graph.nodes, graph.repo),
@@ -620,7 +621,7 @@ export default function CodeMetropolis({
         {graph.repo} · {graph.revision.slice(0, 12)} · {rows.length} files ·
         Height:{" "}
         {mode === "terrain"
-          ? "uncalibrated model score × 12 + 1"
+          ? heightLabel
           : "log₂ source extent"}{" "}
         · Cyan selection / green tests / amber predictions
         {coverage.size > 0 && " / violet observed coverage"}

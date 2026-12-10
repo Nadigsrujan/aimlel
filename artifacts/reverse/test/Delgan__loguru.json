@@ -1,0 +1,616 @@
+{
+ "repo": "Delgan/loguru",
+ "head": "5a371fa0ee42d884aaa761906bd4b842f6037c61",
+ "queries": [
+  {
+   "fix": "5672e7d0ad610d70c5e549939b049303edefda19",
+   "subject": "Fix incorrect formatting of negative timestamps (#1508)",
+   "revision": "8052eff4c1ba86793a6f38ee890a898e902bc1ea",
+   "targets": [
+    "tests/test_datetime.py"
+   ],
+   "sources": [
+    "loguru/_datetime.py"
+   ],
+   "culprits": [
+    "e49d1539042e18ca17b96fd28727234a0705d22a"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 23,
+    "direct_then_recency": 3,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 5.7
+  },
+  {
+   "fix": "92952b912c6e32866f2ec3dd6bee2aa5403d418b",
+   "subject": "Fix \"NO_COLOR\" and \"FORCE_COLOR\" affecting non-standard streams",
+   "revision": "78f86ffcfeef1f194cb3ab2a59beed1e83af8312",
+   "targets": [
+    "tests/test_colorama.py"
+   ],
+   "sources": [
+    "loguru/_colorama.py"
+   ],
+   "culprits": [
+    "7b6f6e3741eea7b56273e072a008dc2564592496",
+    "bc2ec9abe9285ba016b904b6dd82ccb8ce0fb2c1"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 16,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 5.1
+  },
+  {
+   "fix": "a486a6c00459ff9ece2cc3141646763f8e4c362a",
+   "subject": "Fix repeated line not detected during exception formatting (#1239)",
+   "revision": "65fe4a8db9a8f297ae3648f51b5e3050b30945a9",
+   "targets": [
+    "tests/test_exceptions_formatting.py"
+   ],
+   "sources": [
+    "loguru/_better_exceptions.py"
+   ],
+   "culprits": [
+    "9311c763bb3528f87c3c5a13a25ec7387f2cc545"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 29,
+    "direct_then_recency": 29,
+    "prescore": 7,
+    "model": 5
+   },
+   "model_runs": 8,
+   "seconds": 4.7
+  },
+  {
+   "fix": "565a6f63bbbc39da8cca365fcf7ddf757f79b5e4",
+   "subject": "Fix errors due to non-unpicklable Exception when \"enqueue=True\" (#329)",
+   "revision": "2718257fe1a393184e0e6e9222d93efa2193a95e",
+   "targets": [
+    "tests/test_add_option_enqueue.py"
+   ],
+   "sources": [
+    "loguru/_recattrs.py"
+   ],
+   "culprits": [
+    "2718257fe1a393184e0e6e9222d93efa2193a95e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.7
+  },
+  {
+   "fix": "2718257fe1a393184e0e6e9222d93efa2193a95e",
+   "subject": "Revert \"Fix errors due to non-unpicklable Exception when \"enqueue=True\"\"",
+   "revision": "4c8ebe267b82c4e97e2a2e7821b571199218e44d",
+   "targets": [
+    "tests/test_add_option_enqueue.py"
+   ],
+   "sources": [
+    "loguru/_recattrs.py"
+   ],
+   "culprits": [
+    "4c8ebe267b82c4e97e2a2e7821b571199218e44d"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 3.9
+  },
+  {
+   "fix": "4c8ebe267b82c4e97e2a2e7821b571199218e44d",
+   "subject": "Fix errors due to non-unpicklable Exception when \"enqueue=True\"",
+   "revision": "de646c6ba64b1be484b6a77acb2e3a3dffaba35d",
+   "targets": [
+    "tests/test_add_option_enqueue.py"
+   ],
+   "sources": [
+    "loguru/_recattrs.py"
+   ],
+   "culprits": [
+    "c102e0a22b52d6c7be5e619f4d7025f0861f51df"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 9,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 3.7
+  },
+  {
+   "fix": "9a13a38cf084ff97f6ef5b43ec2e82f42b7b8f54",
+   "subject": "Fix usage of \"pathlib\" in implementation breaking unit tests",
+   "revision": "e040edee7c3c645fdf6f3f775d4ff0e8b4fd721b",
+   "targets": [
+    "tests/test_add_option_colorize.py",
+    "tests/test_filesink_rotation.py"
+   ],
+   "sources": [
+    "loguru/_ctime_functions.py"
+   ],
+   "culprits": [
+    "7779678610a283c4fad47c4f9844b6e5eef97c55"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 28,
+    "direct_then_recency": 6,
+    "prescore": 6,
+    "model": 6
+   },
+   "model_runs": 8,
+   "seconds": 4.7
+  },
+  {
+   "fix": "0f0b698f91cfd9aadff10aa750bfc8abb4b6a18a",
+   "subject": "Fix colors in Github Actions and others CI platforms (#604)",
+   "revision": "2e36263c91921e3a0b6309d1f26a5fbc019f4502",
+   "targets": [
+    "tests/test_add_option_colorize.py"
+   ],
+   "sources": [
+    "loguru/_colorama.py"
+   ],
+   "culprits": [
+    "0e54edffdff09b5fb87edbca301ec6407bf868c0"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.4
+  },
+  {
+   "fix": "296635c33cbc735c3367728f24f07545dbfe19c5",
+   "subject": "Fix possible exception while formatting non-string message (#331)",
+   "revision": "b77f4fd23ac380fa2521dd2039c961af1218d1d1",
+   "targets": [
+    "tests/test_formatting.py"
+   ],
+   "sources": [
+    "loguru/_logger.py"
+   ],
+   "culprits": [
+    "e2a337a40d1fb627d88cbe05d61b733b0ff1c92e"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 27,
+    "direct_then_recency": 27,
+    "prescore": 7,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 6.1
+  },
+  {
+   "fix": "4c0e715ffadaff3550a967fe1dad58164764b4b6",
+   "subject": "Fix error of \"serialize\" with \"catch()\" / \"opt(record=True)\" (#286)",
+   "revision": "b8e95752a43e3686b840e46923fbb53563e1a914",
+   "targets": [
+    "tests/test_add_option_serialize.py",
+    "tests/test_opt.py"
+   ],
+   "sources": [
+    "loguru/_logger.py"
+   ],
+   "culprits": [
+    "7a2340452ff1affad00e507343da82e72146c9f0"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.7
+  },
+  {
+   "fix": "981edf0a1c6ae9782a89aff825265c3732fbd058",
+   "subject": "Fix compression not parallelizable due to file renaming (#243)",
+   "revision": "8c425111390f7c2e8cec3185d18ac9ab111dc0b0",
+   "targets": [
+    "tests/test_filesink_compression.py",
+    "tests/test_multiprocessing.py"
+   ],
+   "sources": [
+    "loguru/_file_sink.py",
+    "loguru/_logger.py"
+   ],
+   "culprits": [
+    "3b66fb5b2ff38909dbeb817cb50e24f27677db8e",
+    "6a8256a20e5a2029747085e6b65594d6a5da86bb",
+    "c15cbc502319e46d513f1e4022bde16233696d16"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 13,
+    "direct_then_recency": 4,
+    "prescore": 4,
+    "model": 4
+   },
+   "model_runs": 8,
+   "seconds": 4.9
+  },
+  {
+   "fix": "8c425111390f7c2e8cec3185d18ac9ab111dc0b0",
+   "subject": "Fix deadlock if enqueued sink in use during fork (#231)",
+   "revision": "be597bdc4cc9c38d5ada0a93561eefb6d1f6a7fa",
+   "targets": [
+    "tests/test_multiprocessing.py"
+   ],
+   "sources": [
+    "loguru/_handler.py"
+   ],
+   "culprits": [
+    "1d11396329215ecb8c71d5e8d9b54171badf201c"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 5,
+    "prescore": 3,
+    "model": 4
+   },
+   "model_runs": 8,
+   "seconds": 4.2
+  },
+  {
+   "fix": "e2a337a40d1fb627d88cbe05d61b733b0ff1c92e",
+   "subject": "Fix ignored record[\"message\"] changes if \"opt(colors=True)\" (#221)",
+   "revision": "7a24b89c5b2dbbff63b7415ed9103f62c1486fcf",
+   "targets": [
+    "tests/conftest.py",
+    "tests/test_opt.py"
+   ],
+   "sources": [
+    "loguru/_handler.py",
+    "loguru/_logger.py"
+   ],
+   "culprits": [
+    "097299ddfc1fec464ed7ac41d2f544f6a5cd3abb",
+    "26169425bd896a172f99ca7ad594a7251ab9e068"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 11,
+    "direct_then_recency": 3,
+    "prescore": 3,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 4.0
+  },
+  {
+   "fix": "6a8256a20e5a2029747085e6b65594d6a5da86bb",
+   "subject": "Fix bugged file sink if error during retention/compression (#238)",
+   "revision": "285f7b7464134b963adea4e24a77324fcac41bbf",
+   "targets": [
+    "tests/test_filesink_compression.py",
+    "tests/test_filesink_retention.py",
+    "tests/test_filesink_rotation.py"
+   ],
+   "sources": [
+    "loguru/_file_sink.py"
+   ],
+   "culprits": [
+    "fc6d2d39cb24466a4f26005872cb0be0c27fb8fe"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 24,
+    "direct_then_recency": 25,
+    "prescore": 8,
+    "model": 7
+   },
+   "model_runs": 8,
+   "seconds": 4.5
+  },
+  {
+   "fix": "c15cbc502319e46d513f1e4022bde16233696d16",
+   "subject": "Fix pattern matching files for retention too restrictive (#229)",
+   "revision": "00ee30fa7319feef5552723abee60b284f6944af",
+   "targets": [
+    "tests/test_filesink_retention.py"
+   ],
+   "sources": [
+    "loguru/_file_sink.py",
+    "loguru/_logger.py"
+   ],
+   "culprits": [
+    "09c26b36dbfb8540790c5af013b15293d8ed1a4c",
+    "3b66fb5b2ff38909dbeb817cb50e24f27677db8e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 4.3
+  },
+  {
+   "fix": "69c47e4373bf49ed87f94741a2680b75172d2bed",
+   "subject": "Fix context not reset on error (missing \"finally\")",
+   "revision": "f9f8b79e76f0714f1a87055667ab46151ebdf984",
+   "targets": [
+    "tests/test_contextualize.py"
+   ],
+   "sources": [
+    "loguru/_logger.py"
+   ],
+   "culprits": [
+    "480f96d31d27682b73a3e36b29181b89536a38e4"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 24,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 4.9
+  },
+  {
+   "fix": "2ab88e3b7a7a6028f2b361713bf016df57025f22",
+   "subject": "Fix 'exception' attribute of record dict not inheriting 'tuple'",
+   "revision": "2881bac651549836389fe269ddf60aa696f360f9",
+   "targets": [
+    "tests/test_catch_exceptions.py",
+    "tests/test_recattr.py"
+   ],
+   "sources": [
+    "loguru/_recattrs.py"
+   ],
+   "culprits": [
+    "1c40a8b4d4896b70d2e99b00ca48726cb9575c92",
+    "60ec6811017b484a7aba6974216fe2e337070e0e"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 9,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 4.5
+  },
+  {
+   "fix": "0fcc84268e0570a2ce13a2b1d6414042cdbe78e4",
+   "subject": "Fix pickling of logger with standard handlers",
+   "revision": "ff7f315b39b6d6d10d108a5b4d3520e7cf83a3d3",
+   "targets": [
+    "tests/test_pickling.py",
+    "tests/test_standard_handler.py"
+   ],
+   "sources": [
+    "loguru/_simple_sinks.py"
+   ],
+   "culprits": [
+    "ff7f315b39b6d6d10d108a5b4d3520e7cf83a3d3"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.4
+  },
+  {
+   "fix": "ff7f315b39b6d6d10d108a5b4d3520e7cf83a3d3",
+   "subject": "Fix \"extra\" dict breaking standard handlers",
+   "revision": "1f638fbf85484d2fc42d27e366997c809d72269a",
+   "targets": [
+    "tests/test_standard_handler.py"
+   ],
+   "sources": [
+    "loguru/_simple_sinks.py"
+   ],
+   "culprits": [
+    "ef05ae33502353db69ce5ce1549238a2e1078925"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 13,
+    "direct_then_recency": 14,
+    "prescore": 6,
+    "model": 3
+   },
+   "model_runs": 8,
+   "seconds": 3.9
+  },
+  {
+   "fix": "755235b2db9da862fb81179c304a00fde74b4449",
+   "subject": "Fix unknown module name causing error if a filter function was used",
+   "revision": "c00a7cb937dab9597b1b9ed11b5633db73a2a853",
+   "targets": [
+    "tests/test_add_option_filter.py"
+   ],
+   "sources": [
+    "loguru/_logger.py"
+   ],
+   "culprits": [
+    "c00a7cb937dab9597b1b9ed11b5633db73a2a853",
+    "ffac433685f09246c358400b5411688b48a9bb6f"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 7,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 5.3
+  },
+  {
+   "fix": "c00a7cb937dab9597b1b9ed11b5633db73a2a853",
+   "subject": "Fix delayed file handler not \"picklable\"",
+   "revision": "ffac433685f09246c358400b5411688b48a9bb6f",
+   "targets": [
+    "tests/test_filesink_compression.py",
+    "tests/test_filesink_rotation.py",
+    "tests/test_pickling.py"
+   ],
+   "sources": [
+    "loguru/_file_sink.py",
+    "loguru/_logger.py",
+    "loguru/_string_parsers.py"
+   ],
+   "culprits": [
+    "20307bd55dd52757bcf6cffca87588cf21d4bd97",
+    "282696766974573debe6feb6cf6daaf2e604bb7d",
+    "66f52ffb69f1383bebb253eab77fc0eab7598181",
+    "ccc4cfee1ab0c9ea10d5c8996b162571474aae7d",
+    "ffac433685f09246c358400b5411688b48a9bb6f"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.1
+  },
+  {
+   "fix": "282696766974573debe6feb6cf6daaf2e604bb7d",
+   "subject": "Fix Windows \"file tunneling\" breaking time-based file rotation",
+   "revision": "25358e75ce2eb6f9ea2a00ff1e60ae451d4cee01",
+   "targets": [
+    "tests/test_filesink_rotation.py"
+   ],
+   "sources": [
+    "loguru/_file_sink.py",
+    "setup.py"
+   ],
+   "culprits": [
+    "367c9841f956de50061a46c228d894be07721005",
+    "d08088b06a1a20d35fd4e6fc51bf7cdfb01f3100"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 4.2
+  },
+  {
+   "fix": "a8abca025e17e4f1c535b1ef4438c44bc8497d4e",
+   "subject": "Fix colors stripped on Windows mintty terminal (#104)",
+   "revision": "d98dbca9e468afcc3f761c23ce7c59eb89bd32d5",
+   "targets": [
+    "tests/test_add_option_colorize.py"
+   ],
+   "sources": [
+    "loguru/_colorama.py",
+    "loguru/_logger.py"
+   ],
+   "culprits": [
+    "d08088b06a1a20d35fd4e6fc51bf7cdfb01f3100"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 4,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.5
+  },
+  {
+   "fix": "9e430cf8dbaf737b894e63a69acad748ddfba866",
+   "subject": "Fix error when \"__name__\" of frame.f_globals was missing (#62)",
+   "revision": "6b173bad72413a126445c0f94e88bcc8a268b43d",
+   "targets": [
+    "tests/conftest.py",
+    "tests/test_activation.py",
+    "tests/test_add_option_filter.py",
+    "tests/test_formatting.py"
+   ],
+   "sources": [
+    "loguru/_logger.py"
+   ],
+   "culprits": [
+    "6b277f88bd13ff7a22a4afbb160ecc134d42c4e4"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 8,
+    "prescore": 20,
+    "model": 20
+   },
+   "model_runs": 8,
+   "seconds": 4.8
+  },
+  {
+   "fix": "e160f546a9a7a6300507dcb2b49c01538742dbf7",
+   "subject": "Fix edge cases of \"ansi\" opt with \"colorize\" and nested markups",
+   "revision": "07b5a4843e391c5b1efc6a0561e0f4089b2781ac",
+   "targets": [
+    "tests/test_ansimarkup.py",
+    "tests/test_opt.py"
+   ],
+   "sources": [
+    "loguru/_ansimarkup.py",
+    "loguru/_handler.py"
+   ],
+   "culprits": [
+    "07b5a4843e391c5b1efc6a0561e0f4089b2781ac",
+    "ed7cea140751f2485b7fca16a95d1356a837b4b7"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.7
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "queries_per_repository": {
+  "fastapi/fastapi": 25,
+  "sqlalchemy/sqlalchemy": 25,
+  "pydata/xarray": 25
+ },
+ "repositories_used": [
+  "fastapi/fastapi",
+  "pydata/xarray",
+  "sqlalchemy/sqlalchemy"
+ ],
+ "macro": {
+  "recency": {
+   "hit_at_1": 0.10666666666666667,
+   "hit_at_3": 0.22666666666666666,
+   "hit_at_5": 0.28,
+   "mrr": 0.22275551987285733
+  },
+  "direct_then_recency": {
+   "hit_at_1": 0.37333333333333335,
+   "hit_at_3": 0.56,
+   "hit_at_5": 0.6533333333333333,
+   "mrr": 0.5083781704860136
+  },
+  "prescore": {
+   "hit_at_1": 0.37333333333333335,
+   "hit_at_3": 0.6533333333333333,
+   "hit_at_5": 0.7466666666666667,
+   "mrr": 0.5422627469881339
+  },
+  "model": {
+   "hit_at_1": 0.4000000000000001,
+   "hit_at_3": 0.6533333333333333,
+   "hit_at_5": 0.7733333333333333,
+   "mrr": 0.5600563977817847
+  }
+ },
+ "pooled": {
+  "recency": {
+   "queries": 75,
+   "hit_at_1": 0.10666666666666667,
+   "hit_at_3": 0.22666666666666666,
+   "hit_at_5": 0.28,
+   "mrr": 0.22275551987285733
+  },
+  "direct_then_recency": {
+   "queries": 75,
+   "hit_at_1": 0.37333333333333335,
+   "hit_at_3": 0.56,
+   "hit_at_5": 0.6533333333333333,
+   "mrr": 0.5083781704860136
+  },
+  "prescore": {
+   "queries": 75,
+   "hit_at_1": 0.37333333333333335,
+   "hit_at_3": 0.6533333333333333,
+   "hit_at_5": 0.7466666666666667,
+   "mrr": 0.542262746988134
+  },
+  "model": {
+   "queries": 75,
+   "hit_at_1": 0.4,
+   "hit_at_3": 0.6533333333333333,
+   "hit_at_5": 0.7733333333333333,
+   "mrr": 0.5600563977817847
+  }
+ },
+ "culprit_did_not_touch_failing_test": {
+  "recency": {
+   "queries": 27,
+   "hit_at_1": 0.07407407407407407,
+   "hit_at_3": 0.18518518518518517,
+   "hit_at_5": 0.25925925925925924,
+   "mrr": 0.1870299072856119
+  },
+  "direct_then_recency": {
+   "queries": 27,
+   "hit_at_1": 0.07407407407407407,
+   "hit_at_3": 0.07407407407407407,
+   "hit_at_5": 0.14814814814814814,
+   "mrr": 0.1610445946774923
+  },
+  "prescore": {
+   "queries": 27,
+   "hit_at_1": 0.07407407407407407,
+   "hit_at_3": 0.3333333333333333,
+   "hit_at_5": 0.4074074074074074,
+   "mrr": 0.25516841829449327
+  },
+  "model": {
+   "queries": 27,
+   "hit_at_1": 0.14814814814814814,
+   "hit_at_3": 0.3333333333333333,
+   "hit_at_5": 0.48148148148148145,
+   "mrr": 0.30459522605463435
+  }
+ },
+ "per_repository": {
+  "recency": {
+   "fastapi/fastapi": {
+    "queries": 25,
+    "hit_at_1": 0.04,
+    "hit_at_3": 0.24,
+    "hit_at_5": 0.28,
+    "mrr": 0.1971305875067485
+   },
+   "sqlalchemy/sqlalchemy": {
+    "queries": 25,
+    "hit_at_1": 0.2,
+    "hit_at_3": 0.24,
+    "hit_at_5": 0.32,
+    "mrr": 0.2734460014930603
+   },
+   "pydata/xarray": {
+    "queries": 25,
+    "hit_at_1": 0.08,
+    "hit_at_3": 0.2,
+    "hit_at_5": 0.24,
+    "mrr": 0.1976899706187632
+   }
+  },
+  "direct_then_recency": {
+   "fastapi/fastapi": {
+    "queries": 25,
+    "hit_at_1": 0.52,
+    "hit_at_3": 0.64,
+    "hit_at_5": 0.68,
+    "mrr": 0.6078175321410615
+   },
+   "sqlalchemy/sqlalchemy": {
+    "queries": 25,
+    "hit_at_1": 0.44,
+    "hit_at_3": 0.76,
+    "hit_at_5": 0.8,
+    "mrr": 0.6058737373737374
+   },
+   "pydata/xarray": {
+    "queries": 25,
+    "hit_at_1": 0.16,
+    "hit_at_3": 0.28,
+    "hit_at_5": 0.48,
+    "mrr": 0.31144324194324197
+   }
+  },
+  "prescore": {
+   "fastapi/fastapi": {
+    "queries": 25,
+    "hit_at_1": 0.56,
+    "hit_at_3": 0.68,
+    "hit_at_5": 0.72,
+    "mrr": 0.6400009393771003
+   },
+   "sqlalchemy/sqlalchemy": {
+    "queries": 25,
+    "hit_at_1": 0.36,
+    "hit_at_3": 0.8,
+    "hit_at_5": 0.88,
+    "mrr": 0.5862666666666666
+   },
+   "pydata/xarray": {
+    "queries": 25,
+    "hit_at_1": 0.2,
+    "hit_at_3": 0.48,
+    "hit_at_5": 0.64,
+    "mrr": 0.4005206349206349
+   }
+  },
+  "model": {
+   "fastapi/fastapi": {
+    "queries": 25,
+    "hit_at_1": 0.56,
+    "hit_at_3": 0.68,
+    "hit_at_5": 0.72,
+    "mrr": 0.6400009393771003
+   },
+   "sqlalchemy/sqlalchemy": {
+    "queries": 25,
+    "hit_at_1": 0.4,
+    "hit_at_3": 0.8,
+    "hit_at_5": 0.88,
+    "mrr": 0.6103142857142857
+   },
+   "pydata/xarray": {
+    "queries": 25,
+    "hit_at_1": 0.24,
+    "hit_at_3": 0.48,
+    "hit_at_5": 0.72,
+    "mrr": 0.42985396825396827
+   }
+  }
+ },
+ "random_expectation": {
+  "hit_at_5": 0.16666666666666666,
+  "note": "one culprit among the window, uniform order"
+ },
+ "strongest_baseline": "prescore",
+ "protocol": "reverse-mode-szz-1"
+}

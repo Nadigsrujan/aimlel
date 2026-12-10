@@ -1,0 +1,37 @@
+{
+  "protocol": "reverse-mode-szz-1",
+  "status": "declared before any reverse-mode result was computed",
+  "question": "Given a failing test, does running the frozen forecast model backwards rank the commit that introduced the bug higher than simple orderings of recent commits?",
+  "relation_to_frozen_work": "Uses the frozen explainable-impact model unchanged. Nothing is trained or tuned here.",
+  "labels": {
+    "method": "B-SZZ: bug-fix commits (subject matches fix/bug/regression/broken/crash) that modify at least one existing test file and at least one existing non-test Python file, at most 20 Python files. Failing files = the modified test files. Culprits = commits blamed (git blame -w at the fix's parent) for the source lines the fix removed or changed, kept only if inside the candidate window.",
+    "known_limits": "SZZ labels are noisy: blamed lines are not always the cause, and causes that touched no fixed line are missed."
+  },
+  "window": 30,
+  "shortlist": 8,
+  "encoder": "off",
+  "encoder_reason": "Declared for evaluation cost before any result: the code-embedding channel was not demonstrated to add value in the final study, and the model has a trained missing-embedding path.",
+  "queries_per_repository": 25,
+  "max_fix_commits_scanned": 300,
+  "orderings": {
+    "recency": "most recent commit first",
+    "direct_then_recency": "commits that changed a failing file first, then most recent",
+    "prescore": "direct first, then co-change confidence plus import proximity",
+    "model": "direct first, then the frozen model's calibrated chance that the failing files needed a change alongside the commit (top 8 pre-scored commits), then pre-score"
+  },
+  "development": {
+    "repositories": ["fastapi/fastapi", "sqlalchemy/sqlalchemy", "pydata/xarray"],
+    "use": "Pipeline check and choice of the strongest baseline (highest macro hit@5). These were selection-only projects in the final study; the model was never trained on them."
+  },
+  "test": {
+    "repositories": ["encode/starlette", "python-poetry/poetry", "pylint-dev/pylint", "networkx/networkx", "httpie/cli", "PyCQA/flake8", "Delgan/loguru", "mitmproxy/mitmproxy"],
+    "use": "Run once after freezing this file and the reverse-mode code."
+  },
+  "primary": {
+    "metric": "repository-macro hit@5 (a culprit among the top 5 commits)",
+    "comparison": "model minus the strongest baseline chosen on development",
+    "gate": "Paired repository-resampled bootstrap (4000 draws) 95% interval lower bound above zero."
+  },
+  "secondary": ["MRR and hit@1", "queries whose culprit did not change the failing test (the case history-blind tools miss)"],
+  "minimum_queries_per_repository": 3
+}

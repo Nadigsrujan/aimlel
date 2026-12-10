@@ -1,0 +1,667 @@
+{
+ "repo": "httpie/cli",
+ "head": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+ "queries": [
+  {
+   "fix": "d262181bede5241a6b692c3245a77e2eb02bc262",
+   "subject": "Fix typos (user-facing and non-user-facing) (#1357)",
+   "revision": "732878f1b4253732d7892159a343bc487c3f1f28",
+   "targets": [
+    "tests/test_cli_utils.py",
+    "tests/test_plugins_cli.py",
+    "tests/utils/__init__.py"
+   ],
+   "sources": [
+    "extras/profiling/benchmarks.py",
+    "httpie/context.py",
+    "httpie/manager/tasks/plugins.py",
+    "httpie/plugins/manager.py"
+   ],
+   "culprits": [
+    "ff6f1887b0c316b43a8ab4f040f99d1ea862268b"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 6.3
+  },
+  {
+   "fix": "25bd817bb2ea3dddbb9682766948495bb0b4efe3",
+   "subject": "Fix displaying of status code without a status message. (#1301)",
+   "revision": "6f77e144e4e2ed73ace47cb7547c006861917c11",
+   "targets": [
+    "tests/test_output.py",
+    "tests/utils/__init__.py",
+    "tests/utils/http_server.py"
+   ],
+   "sources": [
+    "httpie/output/lexers/http.py"
+   ],
+   "culprits": [
+    "8dc6c0df7709890be3460c6179dc5bdc0809802e"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 30,
+    "direct_then_recency": 30,
+    "prescore": 4,
+    "model": 9
+   },
+   "model_runs": 8,
+   "seconds": 5.5
+  },
+  {
+   "fix": "f1ea4860254bebefb363d2fda2e5a75fc6226f3e",
+   "subject": "Fix escaping of integer indexes with multiple backslashes (#1288)",
+   "revision": "7abddfe3500a777240889529ce32f2ecbb55169c",
+   "targets": [
+    "tests/test_json.py"
+   ],
+   "sources": [
+    "httpie/cli/nested_json.py"
+   ],
+   "culprits": [
+    "2cda966384c36ac395c63d688f8ebae856984214",
+    "7bf373751d3e4874de35ca3b3ac0bc6097fcf051"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 12,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 5.5
+  },
+  {
+   "fix": "c815e21ef932e06eb0046136851c162f6bb0789e",
+   "subject": "Fix time elapsed (#1277)",
+   "revision": "8a03b7a824a5f1e2e600bc63f1e6cb4a5d358922",
+   "targets": [
+    "tests/test_meta.py",
+    "tests/test_output.py",
+    "tests/utils/matching/test_matching.py"
+   ],
+   "sources": [
+    "httpie/client.py",
+    "httpie/models.py",
+    "httpie/output/formatters/colors.py",
+    "httpie/output/lexers/metadata.py",
+    "httpie/output/ui/palette.py"
+   ],
+   "culprits": [
+    "8dc6c0df7709890be3460c6179dc5bdc0809802e",
+    "f3b500119c781c16ebb870bb8a2c1c09f6bfdaee"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 18,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.5
+  },
+  {
+   "fix": "4c56d894ba9e2bb1c097a3a6067006843ac2944d",
+   "subject": "Fix --raw with --chunked (#1254)",
+   "revision": "0e10e23dca078183ce34f3ee17809d94a46a973e",
+   "targets": [
+    "tests/test_uploads.py"
+   ],
+   "sources": [
+    "httpie/client.py",
+    "httpie/uploads.py"
+   ],
+   "culprits": [
+    "1bd8422fb5cee0fb21a00703b2f7272e3fc898d4",
+    "df58ec683e4f574507ea944d95ed1749941aee95",
+    "ef62fc11bfe8d0b2adab0c6db2a66eb3e1412c65"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 11,
+    "direct_then_recency": 11,
+    "prescore": 1,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 5.3
+  },
+  {
+   "fix": "62e43abc866ca164deed8bbf449b483fbdf66f52",
+   "subject": "Ignore crashes that happen on the 3rd party plugins (#1228)",
+   "revision": "ea8e22677a321c230157e0e901210401c2040dc9",
+   "targets": [
+    "tests/conftest.py",
+    "tests/test_plugins_cli.py",
+    "tests/utils/plugins_cli.py"
+   ],
+   "sources": [
+    "httpie/plugins/manager.py"
+   ],
+   "culprits": [
+    "245cede2c274bef7b172fe65814bfabc6f87b0b4"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 9,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.3
+  },
+  {
+   "fix": "d7ed45bbcda825af558c44b6b41eff4f99a092e3",
+   "subject": "Fix duplicate keys preservation of JSON data (#1163)",
+   "revision": "e6c5cd3e4b66642f1b0bf234c7e74759354355b2",
+   "targets": [
+    "tests/fixtures/__init__.py",
+    "tests/test_cli.py",
+    "tests/test_json.py"
+   ],
+   "sources": [
+    "httpie/cli/requestitems.py",
+    "httpie/output/utils.py",
+    "httpie/utils.py"
+   ],
+   "culprits": [
+    "147a066dbecaf0a51bc2b554d8163201daf441ca",
+    "e6c5cd3e4b66642f1b0bf234c7e74759354355b2"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.0
+  },
+  {
+   "fix": "fdd486415a24503426213478c46d00a306b99e89",
+   "subject": "Fix XML formatter tests",
+   "revision": "6c501d23c353940b823724061beaa4c5e53f64da",
+   "targets": [
+    "tests/test_output.py",
+    "tests/test_xml.py"
+   ],
+   "sources": [
+    "httpie/output/formatters/xml.py"
+   ],
+   "culprits": [
+    "d10e108b5f8fbcb96c1fce43057f37ababe9efde"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.7
+  },
+  {
+   "fix": "2d55c01c7ecae1fcf84b61ac502f947dd3d7e280",
+   "subject": "Fix printing redirected prepared request in verbose mode (#1088)",
+   "revision": "1470ca0c77052145397c5557eb4aa490ef1fcbeb",
+   "targets": [
+    "tests/test_redirects.py"
+   ],
+   "sources": [
+    "httpie/core.py"
+   ],
+   "culprits": [
+    "0f1e098cc496914e64cb55d620d9c0cd9415d28a"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 30,
+    "direct_then_recency": 30,
+    "prescore": 3,
+    "model": 7
+   },
+   "model_runs": 8,
+   "seconds": 6.2
+  },
+  {
+   "fix": "8d35a12d2714d93e541f28f51cd4cf94d47139b7",
+   "subject": "Fix several issues found with flake8 (#1081)",
+   "revision": "8374a9ed8392af0281ce818eca40af8e39e69a0b",
+   "targets": [
+    "tests/test_docs.py",
+    "tests/test_httpie.py",
+    "tests/test_output.py",
+    "tests/test_sessions.py",
+    "tests/test_windows.py",
+    "tests/utils/matching/test_matching.py"
+   ],
+   "sources": [
+    "httpie/cli/definition.py",
+    "httpie/config.py",
+    "setup.py"
+   ],
+   "culprits": [
+    "fc7a349d36cbbdb321c6342e1bb0f3b9a7d0682e"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 6,
+    "direct_then_recency": 17,
+    "prescore": 29,
+    "model": 29
+   },
+   "model_runs": 8,
+   "seconds": 4.5
+  },
+  {
+   "fix": "0f1e098cc496914e64cb55d620d9c0cd9415d28a",
+   "subject": "Fix incorrect separators and introduce `assert_output_matches()` (close #1027)",
+   "revision": "0401d7b31cb26fff06848fad70c0d3618625df43",
+   "targets": [
+    "tests/test_regressions.py"
+   ],
+   "sources": [
+    "httpie/core.py",
+    "httpie/output/writer.py"
+   ],
+   "culprits": [
+    "1573058811d7777253946aeaebe0e4ca606e7f6c",
+    "32d8b481e975a504f98d56bb4de44311b68d449b",
+    "6925d930dac343140cce52631e74862c5412f783",
+    "d12af4a569364f3ace6632b0719243c5a0cc7038"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 8,
+    "direct_then_recency": 8,
+    "prescore": 4,
+    "model": 4
+   },
+   "model_runs": 8,
+   "seconds": 6.0
+  },
+  {
+   "fix": "32d8b481e975a504f98d56bb4de44311b68d449b",
+   "subject": "Fix `--offline --multipart`, add more tests",
+   "revision": "75f1e02215029d72f4334bc347eab6bd79de9cc9",
+   "targets": [
+    "tests/test_httpie.py",
+    "tests/test_uploads.py",
+    "tests/utils.py"
+   ],
+   "sources": [
+    "httpie/client.py",
+    "httpie/core.py",
+    "httpie/uploads.py"
+   ],
+   "culprits": [
+    "6925d930dac343140cce52631e74862c5412f783"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.5
+  },
+  {
+   "fix": "e6bad645edc4605ca10cc708b296d145390b55db",
+   "subject": "Fixed `--form` file upload mixed with redirected `stdin` error handling.",
+   "revision": "6e9cd139a610a7163de1ba870ad9ef29601fb687",
+   "targets": [
+    "tests/test_httpie.py",
+    "tests/test_uploads.py"
+   ],
+   "sources": [
+    "httpie/__init__.py",
+    "httpie/cli/argparser.py"
+   ],
+   "culprits": [
+    "4b524e6a8c644283857787929947588e40a3b3ff"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 6,
+    "prescore": 22,
+    "model": 22
+   },
+   "model_runs": 8,
+   "seconds": 5.2
+  },
+  {
+   "fix": "7917f1b40c299145b005fcc8b99627a0dd5645f9",
+   "subject": "Build fixes and clean-up",
+   "revision": "a50660cc70701a2a09dda077ff0a87aa6c669c0e",
+   "targets": [
+    "tests/test_cli.py",
+    "tests/test_sessions.py",
+    "tests/utils.py"
+   ],
+   "sources": [
+    "extras/get-homebrew-formula-vars.py",
+    "httpie/core.py",
+    "httpie/downloads.py",
+    "httpie/input.py",
+    "httpie/output/formatters/json.py",
+    "httpie/sessions.py"
+   ],
+   "culprits": [
+    "2bf71af28665ded43c2bb394be373ddf4ec89cc1"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 28,
+    "direct_then_recency": 28,
+    "prescore": 11,
+    "model": 11
+   },
+   "model_runs": 8,
+   "seconds": 5.4
+  },
+  {
+   "fix": "04819577154fc1b11fc20ae7ac584d67614eca25",
+   "subject": "Fixed multiple uploads with the same  field name",
+   "revision": "c301305a59ddff7fc17c3fba1ce2b1418deddb28",
+   "targets": [
+    "tests/test_cli.py",
+    "tests/test_uploads.py"
+   ],
+   "sources": [
+    "httpie/config.py",
+    "httpie/context.py",
+    "httpie/input.py"
+   ],
+   "culprits": [
+    "10357109565fd5674fad1fe00defb7f31df51ca3",
+    "58b51a82777b4ce435f6d6e4aa7e3af7cc2645f6"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 4,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 5.9
+  },
+  {
+   "fix": "8e170b059cb229d9739f97a52913f95c231a09fa",
+   "subject": "Fixed tests.",
+   "revision": "b44bc0928fe8a9e3828954047d0fb495fdffb264",
+   "targets": [
+    "tests/test_sessions.py",
+    "tests/test_unicode.py"
+   ],
+   "sources": [
+    "httpie/core.py"
+   ],
+   "culprits": [
+    "15e62ad26d3eed587b2e2889421170eab5ab01ef",
+    "e4c68063b9946147509166b512a49294f3891b8c"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.6
+  },
+  {
+   "fix": "467d126b6c67dd2ce6da703858cbe0cdf81782b3",
+   "subject": "Python 3 unicode fixes.",
+   "revision": "8ec32fe7f3df7cf37ed72568c83a5855860e0abd",
+   "targets": [
+    "tests/test_defaults.py",
+    "tests/test_httpie.py",
+    "tests/test_unicode.py"
+   ],
+   "sources": [
+    "httpie/client.py",
+    "httpie/models.py",
+    "httpie/plugins/builtin.py",
+    "httpie/sessions.py"
+   ],
+   "culprits": [
+    "15e62ad26d3eed587b2e2889421170eab5ab01ef"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 3,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.2
+  },
+  {
+   "fix": "0bcd4d2fb0f3bd73dc20e55002114a880157bf48",
+   "subject": "Fixed a bytes/str issue for Python 3.",
+   "revision": "d5bc564e4ffbc8625f8d87ad01a6affde5fa4cdb",
+   "targets": [
+    "tests/tests.py"
+   ],
+   "sources": [
+    "httpie/input.py"
+   ],
+   "culprits": [
+    "d5bc564e4ffbc8625f8d87ad01a6affde5fa4cdb"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.2
+  },
+  {
+   "fix": "5a1177d57e58072d929a674a28e80661b81a393a",
+   "subject": "Fixed downloads with no Content-Length.",
+   "revision": "c63a92f9b7fe6159ab83d49921131d725b3c5cfd",
+   "targets": [
+    "tests/tests.py"
+   ],
+   "sources": [
+    "httpie/downloads.py"
+   ],
+   "culprits": [
+    "40bd8f65af247896f26456a8fc099633d23f5cf6",
+    "674acfe2c290e395c67ffa7bcf75646360b70de8",
+    "9b2a293e6efdda98aada896d0eac1cf10c331194",
+    "9d043eb7450a8917fb6fa111035de295391f30a1",
+    "d17e02792b5a2150f7be0ace1effcd361b0b5fd1",
+    "ebfce6fb93b077a039a5aef7f5deb0e5f23b5c28"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 2,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.1
+  },
+  {
+   "fix": "d17e02792b5a2150f7be0ace1effcd361b0b5fd1",
+   "subject": "Fixed length progress bar.",
+   "revision": "fc4f70a90068214762838cc5265dd93161202e53",
+   "targets": [
+    "tests/tests.py"
+   ],
+   "sources": [
+    "httpie/downloads.py",
+    "httpie/utils.py"
+   ],
+   "culprits": [
+    "347653b369298c66fc046597d20981380a2c9394",
+    "36bc64e02fa0940d16aad5ceb573f0bd894b3d00",
+    "8e6c765be22803f1705f9a6c053a0728adeaf820",
+    "ebfce6fb93b077a039a5aef7f5deb0e5f23b5c28"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 13,
+    "direct_then_recency": 8,
+    "prescore": 8,
+    "model": 8
+   },
+   "model_runs": 8,
+   "seconds": 3.7
+  },
+  {
+   "fix": "a93d57b58bf060dad8fa9f762c3e7a9be20869e0",
+   "subject": "Fixed request/response session cookies.",
+   "revision": "79c412064ac6fc8afd8f01e246bc703eae14e924",
+   "targets": [
+    "tests/tests.py"
+   ],
+   "sources": [
+    "httpie/sessions.py"
+   ],
+   "culprits": [
+    "d84d94dd5523de05929f5d560ca2daaabc4dc72e"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 4,
+    "direct_then_recency": 13,
+    "prescore": 29,
+    "model": 29
+   },
+   "model_runs": 8,
+   "seconds": 5.5
+  },
+  {
+   "fix": "4660da949fa5834540abde37fabfbb7fed210dbe",
+   "subject": "Fixed colorized output on Windows with Python 3.",
+   "revision": "86256af1df7e303e7c3b291740c26839273fc84a",
+   "targets": [
+    "tests/tests.py"
+   ],
+   "sources": [
+    "httpie/core.py",
+    "httpie/models.py",
+    "httpie/output.py"
+   ],
+   "culprits": [
+    "1fbe7a6121da47251ba54c9ae186e2cc144e9991",
+    "4e58a3849a120ab6cb3966d9656ce65cf7d0aefc",
+    "c01dd8d64aaeece2496eb27fe5c907f9e950dfac",
+    "c7657e3c4b51d86be9d62c2b9d05f5371a2b02fc"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 2,
+    "prescore": 2,
+    "model": 2
+   },
+   "model_runs": 8,
+   "seconds": 5.5
+  },
+  {
+   "fix": "098e1d3100a4d33df22e8308e5bccb9358942be6",
+   "subject": "Fixed multipart requests output; binary support.",
+   "revision": "a8ddb8301d3ed3f4896fa7c1f8f0c88c5d2c28bf",
+   "targets": [
+    "tests/tests.py"
+   ],
+   "sources": [
+    "httpie/cli.py",
+    "httpie/core.py",
+    "httpie/input.py",
+    "httpie/models.py",
+    "httpie/output.py"
+   ],
+   "culprits": [
+    "0a673613eff75a276981274ea7f60ba232d9a61c",
+    "26a76e8243812c9933422d0a0231971b6af21e3b",
+    "2dba176aa8d97dc4965b0e848c59c5f8baace520",
+    "851412c698e51136399d1c670fdd761046cfdc13",
+    "87042f65c9b0bc050a24acb1a41b6eed44b788e4",
+    "a8ddb8301d3ed3f4896fa7c1f8f0c88c5d2c28bf",
+    "f45cc0eec0049029f08f0227d9950dccf035a4d1",
+    "f5cfd0143b083c907084f5d527a9bd97e02a28f8"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 5.2
+  },
+  {
+   "fix": "ced6e33230048a8266da8ba5393afd2c19504df0",
+   "subject": "Fixed tests.",
+   "revision": "87042f65c9b0bc050a24acb1a41b6eed44b788e4",
+   "targets": [
+    "tests/tests.py"
+   ],
+   "sources": [
+    "httpie/output.py"
+   ],
+   "culprits": [
+    "87042f65c9b0bc050a24acb1a41b6eed44b788e4"
+   ],
+   "culprit_touched_target": true,
+   "ranks": {
+    "recency": 1,
+    "direct_then_recency": 1,
+    "prescore": 1,
+    "model": 1
+   },
+   "model_runs": 8,
+   "seconds": 4.3
+  },
+  {
+   "fix": "f29c4586110c04ed418cd8b2eec19b77628f9a32",
+   "subject": "Python 3 fixes.",
+   "revision": "2d7df0afb4836aed5bdf5fa10c2cb36d072db8ae",
+   "targets": [
+    "tests/tests.py"
+   ],
+   "sources": [
+    "httpie/pretty.py"
+   ],
+   "culprits": [
+    "36de166b2871ec52f3e2483fbb61e1e4ba8ff8f0"
+   ],
+   "culprit_touched_target": false,
+   "ranks": {
+    "recency": 5,
+    "direct_then_recency": 15,
+    "prescore": 20,
+    "model": 20
+   },
+   "model_runs": 8,
+   "seconds": 5.0
+  }
+ ]
+}
