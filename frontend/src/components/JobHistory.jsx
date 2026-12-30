@@ -57,7 +57,13 @@ export default function JobHistory({ onRetry }) {
               {row.progress?.stage || row.status} ·{" "}
               {row.progress?.elapsed_seconds || 0}s
             </small>
-            {row.error && <p role="status">{row.error}</p>}
+            {(row.error || row.warning) && <p role="status">{row.error || row.warning}</p>}
+            {row.detail && (
+              <details>
+                <summary>Technical details</summary>
+                <pre>{row.detail}</pre>
+              </details>
+            )}
           </div>
           <span className={`job-state ${row.status}`}>{row.status}</span>
           {["failed", "cancelled"].includes(row.status) && (

@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "frontend"
 WINDOWS = sys.platform == "win32"
 REQUIRED_MODULES = ["fastapi", "uvicorn", "numpy", "xgboost", "torch", "transformers", "tree_sitter"]
-FRONTEND_TESTS = ["src/graph/view.test.js", "src/graph/snapshot.test.js", "src/v3/plan.test.js", "src/v3/diff.test.js"]
+FRONTEND_TESTS = ["src/graph/view.test.js", "src/graph/snapshot.test.js", "src/v3/plan.test.js", "src/v3/diff.test.js",
+                  "src/api/client.test.js"]
 
 
 def say(message):

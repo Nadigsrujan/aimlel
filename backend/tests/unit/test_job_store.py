@@ -52,4 +52,4 @@ class JobStoreTests(unittest.TestCase):
                 )
             result = JobStore(store.path).get(identifier)
             self.assertEqual(result["status"], "failed")
-            self.assertIn("heartbeat", result["error"])
+            self.assertIn("Press Retry", result["error"])

@@ -38,7 +38,7 @@ class JobStore:
             for identifier, payload in stale:
                 value = json.loads(payload)
                 value.update(
-                    status="failed", error="Worker heartbeat expired; retry ingestion"
+                    status="failed", error="The app was closed before this finished. Press Retry."
                 )
                 self._save(connection, identifier, value)
             yield connection
@@ -68,9 +68,9 @@ class JobStore:
                 "SELECT repo FROM jobs WHERE status IN ('running','cancelling')"
             ).fetchall()
             if any(row[0].casefold() == repo.casefold() for row in active):
-                raise JobError(409, "Repository ingestion already running")
+                raise JobError(409, "This repository is already being added.")
             if len(active) >= maximum:
-                raise JobError(429, "Two ingestion jobs are already running")
+                raise JobError(429, "Two repositories are already being added. Wait for one to finish, then try again.")
             # Retain the newest 100 terminal jobs; active records are never pruned.
             connection.execute(
                 "DELETE FROM jobs WHERE id IN (SELECT id FROM jobs WHERE status NOT IN ('running','cancelling') ORDER BY updated DESC LIMIT -1 OFFSET 99)"

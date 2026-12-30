@@ -407,9 +407,26 @@ def submit(request: Submission):
     manifests = [
         json.loads(p.read_text()) for p in (ROOT / "data/manifests").glob("*.json")
     ]
-    if any(m["repo"].lower() == repo.lower() for m in manifests):
-        raise HTTPException(409, "Repository already ingested")
-    return launch_job(repo, request.url.strip())
+    known = next((m for m in manifests if m["repo"].lower() == repo.lower()), None)
+    if known is None:
+        return launch_job(repo, request.url.strip())
+    if indexed(known):
+        raise HTTPException(
+            409,
+            "This repository is already added. Choose it from the Repository list at the top.",
+        )
+    # Listed but not downloaded on this computer: fetch its recorded revision.
+    return launch_job(known["repo"], "https://github.com/" + known["repo"])
+
+
+def indexed(manifest):
+    directory = (
+        ROOT
+        / "data/processed"
+        / manifest["repo"].replace("/", "__")
+        / manifest["revision"]
+    )
+    return all((directory / name).is_file() for name in ("summary.json", "graph.json"))
 
 
 def launch_job(repo, url):
@@ -444,13 +461,10 @@ def retry_job(job_id: str):
     repo = previous["repo"]
     public_repo_id("https://github.com/" + repo)
     manifest_path = ROOT / "data/manifests" / (repo.replace("/", "__") + ".json")
-    if (
-        manifest_path.is_file()
-        and json.loads(manifest_path.read_text())["split"] != "submitted"
-    ):
-        raise HTTPException(
-            409, "Pinned study repositories cannot be retried as submissions"
-        )
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text())
+        if manifest["split"] != "submitted" and indexed(manifest):
+            raise HTTPException(409, "This repository is already added.")
     return launch_job(repo, "https://github.com/" + repo)
 
 

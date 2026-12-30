@@ -76,3 +76,26 @@ class ApiTests(unittest.TestCase):
             ):
                 api.delete_repository("a", "b")
             self.assertEqual(context.exception.status_code, 409)
+
+    def test_listed_repository_is_downloaded_until_its_data_exists(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifests = root / "data/manifests"
+            manifests.mkdir(parents=True)
+            (manifests / "a__b.json").write_text(
+                json.dumps({"repo": "A/b", "split": "train", "revision": "c" * 40})
+            )
+            request = api.Submission(url="https://github.com/a/B")
+            with (
+                patch.object(api, "ROOT", root),
+                patch.object(api, "launch_job", side_effect=lambda *a: a) as launch,
+            ):
+                self.assertEqual(api.submit(request), ("A/b", "https://github.com/A/b"))
+                out = root / "data/processed/A__b" / ("c" * 40)
+                out.mkdir(parents=True)
+                for name in ("summary.json", "graph.json"):
+                    (out / name).write_text("{}")
+                with self.assertRaises(HTTPException) as context:
+                    api.submit(request)
+            self.assertEqual(context.exception.status_code, 409)
+            self.assertEqual(launch.call_count, 1)

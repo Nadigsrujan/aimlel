@@ -988,6 +988,16 @@ pre {
   font-size: 12px;
   overflow-wrap: anywhere;
 }
+.job-row details {
+  font-size: 12px;
+  color: var(--muted);
+}
+.job-row pre {
+  max-height: 160px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .job-state {
   padding: 5px 9px;
   border-radius: 20px;

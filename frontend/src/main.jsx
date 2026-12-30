@@ -160,11 +160,14 @@ function App() {
           timer = setTimeout(poll, 1500);
         } else {
           setJob(null);
-          if (v.error) setError(v.error);
+          if (v.error) {
+            setError(v.error);
+            setStatus(job.repo + " was not added");
+          }
           else if (v.status === "processed") {
             await refresh(job.repo);
             setTab("forecast");
-            setStatus("Repository indexed");
+            setStatus(v.warning || "Repository indexed");
           } else setStatus("Indexing cancelled");
         }
       } catch (e) {
