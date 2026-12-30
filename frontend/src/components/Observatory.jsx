@@ -16,6 +16,7 @@ import ChangeWorkbench from "./ChangeWorkbench.jsx";
 import { TestPlan, MergedTable, RehearseAnswer, CompareAnswer, OutcomeView, ImportChain, CommitLinks, PushBars, reasons, isTest, FEATURE_WORDS } from "./Readable.jsx";
 import { GoLink, Info, Plain, Term } from "./Explain.jsx";
 import { demoDefaults, samplePatch } from "../demo.js";
+import { rehearsalExamples } from "../examples.js";
 
 // Ranking model used on the explore pages unless the user picks another one:
 // LambdaMART on the original 7 features, the winner of the frozen Stage 2 study.
@@ -143,6 +144,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
         const files = g.nodes.filter((n) => n.kind === "file");
         const first = files.find((n) => n.path === demo.seed) || files[0];
         setSelected(first?.path || "");
+        setPracticeSeed(first?.path || "");
         if (first?.path === demo.seed) setDiff(samplePatch(demo.seed));
       })
       .catch((e) => id === generation.current && setError(e.message));
@@ -195,14 +197,19 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
     if (!graph.nodes.some((n) => n.kind === "file" && n.path === selected))
       setSelected(graph.nodes.find((n) => n.kind === "file")?.path || "");
   }
-  async function forecast(e, selectedOnly = false, stay = false, path = selected) {
+  async function rehearse(x) {
+    if (target) stopReplay();
+    setComparison(null);
+    await forecast(null, true, true, x.seeds, x.title + ": " + x.what);
+  }
+  async function forecast(e, selectedOnly = false, stay = false, path = selected, label = "") {
     e?.preventDefault();
     const id = ++generation.current;
     // Only the Rehearse button replays a past commit; every other forecast reads the latest code.
     const at = selectedOnly ? "" : target;
     if (selectedOnly && target) stopReplay();
     const requestedSeeds = selectedOnly
-      ? [path]
+      ? [].concat(path)
       : seeds.length
         ? seeds
         : [selected];
@@ -215,7 +222,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
         seeds: requestedSeeds,
         target: at,
         ranker,
-        name: selectedOnly && target ? "Change rehearsal" : name,
+        name: label || (selectedOnly && target ? "Change rehearsal" : name),
       });
       if (id !== generation.current) return;
       setRun(value);
@@ -276,6 +283,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
   };
   const files = (displayGraph?.nodes || []).filter((n) => n.kind === "file").map((n) => n.path).sort();
   const planned = seeds.length ? seeds : [selected].filter(Boolean);
+  const [practiceSeed, setPracticeSeed] = useState("");
+  const practice = useMemo(() => (graph ? rehearsalExamples(repo, graph, practiceSeed) : []), [repo, graph, practiceSeed]);
   const sameFiles = !run || (run.request.seeds.join("|") === planned.join("|") && (run.request.target || "") === target);
   const stale = !!result && result.graph_revision !== graph?.revision;
   // An old message must not follow the user to another tab.
@@ -600,6 +609,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
           <div hidden={page !== "Change Intelligence"}>
             <ChangeWorkbench
               key={repo + graph.revision}
+              active={page === "Change Intelligence"}
               repo={repo}
               graph={graph}
               selectedPath={selected}
@@ -629,6 +639,19 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   Think of this as a practice run. You say “I am going to edit this file”, and the tool answers “then you will probably
                   have to touch these files too”. Nothing in the project is really edited.
                 </Plain>
+                {!target && practice.length > 0 && <>
+                  <p className="v5-caption">Try a ready example. Real changes often touch several files at once, so two of them start from more than one.</p>
+                  <div className="rd-examples">
+                    {practice.map((x) => (
+                      <button key={x.title} type="button" disabled={busy} aria-pressed={x.seeds.join("|") === planned.join("|")} onClick={() => rehearse(x)}>
+                        <small>{x.title}</small>
+                        <strong>{x.what}</strong>
+                        <span>{x.seeds.map((p) => p.split("/").pop()).join(" + ")}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="v5-caption">Or choose your own files. Files you plan to change:</p>
+                </>}
                 <div className="rd-chips">
                   {planned.map((s) => (
                     <span className="rd-chip" key={s}>
@@ -715,6 +738,11 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   <section className="analysis-panel">
                     <h3><span className="rd-num">2</span> What else may need changes</h3>
                     {!sameFiles && <p className="alert">You changed step 1. This answer is still for {run.request.seeds.map((p) => p.split("/").pop()).join(" + ")}; press the green button to update it.</p>}
+                    {run.request.seeds.length > 1 && <Plain title="Several files at once">
+                      You are changing {run.request.seeds.length} files. The tool made one list for <b>each</b> of them and then joined the
+                      lists: a file that is high in one list, or appears in several, comes first. “Points to it” shows which of your files
+                      led to each suggestion.
+                    </Plain>}
                     <RehearseAnswer run={run} />
                     {run.request.target && (
                       <div className="rd-replay">

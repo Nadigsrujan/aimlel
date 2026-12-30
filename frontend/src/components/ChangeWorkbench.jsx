@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api/client.js";
 import ModelDetails from "./ModelDetails.jsx";
 import NeuralTrace from "./NeuralTrace.jsx";
@@ -11,6 +11,8 @@ import FeedbackPanel from "./FeedbackPanel.jsx";
 import { buildPlan, toHtml, toJson, toMarkdown } from "../v3/plan.js";
 import { Info, Plain, Term } from "./Explain.jsx";
 import { demoDefaults } from "../demo.js";
+import { OPERATION_GUIDE, changeExamples } from "../examples.js";
+import { isTest, reasons } from "./Readable.jsx";
 
 const operations = [
   ["add_required_parameter", "Add a required parameter"],
@@ -26,7 +28,19 @@ const operations = [
   ["change_public_interface", "Change a public interface"],
 ];
 
-const readable = (value) => value.replaceAll("_", " ");
+const KIND_WORDS = {
+  unspecified_change: "a change, exact kind not stated",
+  ambiguous_symbol_identity: "same name defined more than once",
+  internal_implementation_change: "inner working changed",
+  added_function: "function added",
+  deleted_function: "function deleted",
+  rename_symbol: "rename",
+  remove_symbol: "delete",
+  change_return: "return something different",
+  change_exception: "raise a different error",
+  change_control_flow: "change a condition or the order of steps",
+};
+const readable = (value) => KIND_WORDS[value] || value.replaceAll("_", " ");
 
 function download(content, extension, type) {
   const target = URL.createObjectURL(new Blob([content], { type }));
@@ -68,6 +82,97 @@ function Comparison({ rows, other, heading, selected, choose }) {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/** A small before/after of the edit, so the kind of change is easy to picture. */
+function BeforeAfter({ before, after }) {
+  return (
+    <div className="rd-diff">
+      <div className="old"><small>Before</small><code>{before}</code></div>
+      <div className="new"><small>After</small><code>{after}</code></div>
+    </div>
+  );
+}
+
+// How one piece of code uses another, from the relation read in the source.
+const LINK_WORDS = { CALLS: "calls", INHERITS: "is built on", REFERENCES: "mentions", IMPORTS: "imports" };
+function howLinked(n, propagation) {
+  const edge = propagation.edges.find((e) => e.source === n.id && e.depth === n.depth) || propagation.edges.find((e) => e.source === n.id);
+  if (!edge) return n.depth === 1 ? "uses it directly" : "uses it through other code";
+  const via = propagation.nodes.find((x) => x.id === edge.target);
+  const word = LINK_WORDS[edge.relation] || "uses";
+  return `${word} ${n.depth === 1 ? "it" : `${via?.symbol || "code"}, which uses it`}${edge.line ? ` (line ${edge.line})` : ""}`;
+}
+
+const fileName = (p) => (p || "").split("/").pop();
+
+/** The forecast in three short lists: certain users, likely files, tests. */
+function ChangeAnswer({ result, onOpen }) {
+  const events = result.events.filter((e) => e.symbol);
+  const names = [...new Set(events.map((e) => e.symbol))];
+  const kinds = [...new Set(result.events.flatMap((e) => e.categories))];
+  const users = [];
+  for (const n of result.propagation?.nodes || []) {
+    if (n.depth > 0 && !names.includes(n.symbol) && !users.some((u) => u.symbol === n.symbol && u.path === n.path)) users.push(n);
+  }
+  users.sort((a, b) => a.depth - b.depth);
+  const files = result.candidates.filter((c) => !isTest(c.path)).slice(0, 5);
+  // Tests that use the changed code themselves come first, then the predicted ones.
+  const tests = [...new Set([...users.filter((n) => n.depth === 1).map((n) => n.path), ...result.candidates.map((c) => c.path), ...result.test_files.map((t) => t.path)])].filter(isTest).slice(0, 3);
+  const chance = (c) => c.calibrated_probability;
+  return (
+    <div className="rd-rehearse">
+      <Plain title="Answer">
+        You are changing <b>{names.slice(0, 3).join(", ") || fileName(result.seed)}</b> in <code>{result.seed}</code> ({kinds.map(readable).join(", ")}).{" "}
+        {users.length
+          ? <><b>{users.length} other {users.length === 1 ? "piece" : "pieces"} of code</b> can be seen using it, directly or through other code. </>
+          : <>No code can be seen calling it by name. </>}
+        {files.length > 0 && <>The file most likely to need a change too is <b>{files[0].path}</b>. </>}
+        {tests.length > 0 && <>Afterwards, run <b>{fileName(tests[0])}</b> first.</>}
+        {OPERATION_GUIDE[kinds[0]] && <> <br />{OPERATION_GUIDE[kinds[0]].effect}</>}
+      </Plain>
+      <div className="rd-three">
+        <div>
+          <h4>1. Code that uses it</h4>
+          <p className="v5-caption"><b>Real links</b>, read from the code with line numbers. Check these first. Some uses cannot be seen this way.</p>
+          {users.length ? (
+            <ol className="rd-test-list">
+              {users.slice(0, 6).map((n) => (
+                <li key={n.id}>
+                  <button type="button" className="link" onClick={() => onOpen(n.path, n.symbol)}>{n.symbol}</button>
+                  <p className="rd-because flat">{n.path.split("/").slice(-2).join("/")} · {howLinked(n, result.propagation)}</p>
+                </li>
+              ))}
+            </ol>
+          ) : <p>None found by name. Methods and constructors are often called through an object, which cannot be traced without running the code. Rely on lists 2 and 3.</p>}
+          {users.length > 6 && <p className="v5-caption">and {users.length - 6} more in the diagram under All details.</p>}
+        </div>
+        <div>
+          <h4>2. Files that may need changes</h4>
+          <p className="v5-caption"><b>A prediction</b> from past commits and imports. The percentage is a rough chance.</p>
+          <ol className="rd-test-list">
+            {files.map((c) => (
+              <li key={c.path}>
+                <button type="button" className="link" onClick={() => onOpen(c.path, "")}>{c.path}</button>
+                {chance(c) !== undefined && <span className="rd-tier next">{Math.round(100 * chance(c))}% chance</span>}
+                <p className="rd-because flat">{reasons(c, result.seed).filter((r) => r.kind !== "recent").slice(0, 1).map((r) => r.text).join("") || "Weaker signals only"}.</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <h4>3. Tests to run</h4>
+          <p className="v5-caption"><b>Your safety net.</b> Run them after the edit; nothing is run here.</p>
+          {tests.length ? (
+            <ol className="rd-test-list">
+              {tests.map((p) => <li key={p}><button type="button" className="link" onClick={() => onOpen(p, "")}>{p}</button><p className="rd-because flat">{users.some((n) => n.path === p && n.depth === 1) ? "Uses the changed code directly." : "Tied to this file by past commits or imports."}</p></li>)}
+            </ol>
+          ) : <p>No linked test file was found.</p>}
+          {tests.length > 0 && <pre className="rd-cmd">python -m pytest {tests.join(" ")}</pre>}
+        </div>
+      </div>
     </div>
   );
 }
@@ -197,8 +302,12 @@ export default function ChangeWorkbench({
   selectedPath,
   onSelectPath,
   onOverlay,
+  active = true,
 }) {
   const [mode, setMode] = useState("hypothesis");
+  const examples = useMemo(() => changeExamples(repo, graph), [repo, graph]);
+  const [example, setExample] = useState(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [path, setPath] = useState(selectedPath || "");
   const [symbol, setSymbol] = useState("");
   const [operation, setOperation] = useState(operations[0][0]);
@@ -278,8 +387,63 @@ export default function ChangeWorkbench({
     };
   }
 
-  async function run(action) {
-    const change = changeRequest();
+  // Puts an example into the form and works out its answer straight away.
+  async function tryExample(x) {
+    setExample(x);
+    setError("");
+    const location = { repo, revision: graph.revision };
+    if (x.intent) {
+      setMode("intent");
+      setInput(x.intent);
+      return run("forecast", { ...location, mode: "intent", intent: x.intent });
+    }
+    if (x.patch) {
+      setBusy("forecast");
+      try {
+        const demo = await api("/api/v3/demo");
+        if (!demo.available) throw new Error(demo.reason || "This example is not available.");
+        setMode("patch");
+        setInput(demo.patch);
+        return run("forecast", { ...location, mode: "patch", patch: demo.patch });
+      } catch (reason) {
+        setBusy("");
+        setError(reason.message);
+      }
+      return;
+    }
+    setMode("hypothesis");
+    setInput("");
+    setPath(x.path);
+    setSymbol(x.symbol);
+    setOperation(x.operation);
+    return run("forecast", { ...location, mode: "hypothesis", path: x.path, symbol: x.symbol, operations: [x.operation] });
+  }
+  // The first example is already worked out when the page opens; a saved answer for it is reused.
+  const started = useRef(false);
+  useEffect(() => {
+    if (!active || started.current || result || busy || !examples.length) return;
+    started.current = true;
+    const x = examples[0];
+    (async () => {
+      const list = await api("/api/v3/scenarios?" + new URLSearchParams({ repo, revision: graph.revision })).catch(() => []);
+      for (const item of list.filter((s) => s.seed === x.path && s.categories.join() === x.operation).slice(0, 3)) {
+        const value = await api("/api/v3/scenarios/" + item.id).catch(() => null);
+        if (value?.events.length === 1 && value.events[0].symbol === x.symbol && !value.patch_sha256 && !value.intervention) {
+          setExample(x);
+          setPath(x.path);
+          setSymbol(x.symbol);
+          setOperation(x.operation);
+          setPreview(value);
+          setResult(value);
+          setCandidate(value.candidates[0]?.path || "");
+          return;
+        }
+      }
+      tryExample(x);
+    })();
+  }, [active, examples]);
+
+  async function run(action, change = changeRequest()) {
     setBusy(action);
     setError("");
     setPlaying(false);
@@ -316,13 +480,35 @@ export default function ChangeWorkbench({
     <section className="analysis-panel v3-panel">
       <h3>Describe the edit, see where it lands</h3>
       <Plain>
-        Describe a planned change and see where it lands, down to single functions. An example is filled in:{" "}
-        <b>{readable(operation)}</b> on <code>{symbol || symbols[0]?.qualified_name || "a function"}</code> in <code>{path || "a file"}</code>.
-        Three buttons: <b>Inspect</b> checks what kind of change it is; <b>Trace static relationships</b> follows the code's own calls
-        and imports outward from it; <b>Forecast change</b> ranks the files and functions likely to need edits, with tests to run and
-        an exportable plan. This page uses an experimental <Term t="Change-aware ranker">change-aware model</Term> (Stage 3); it did not
-        beat the plain ranker on files, so each result is shown next to the plain ranker's rank for comparison. Its function-level
-        ranking did beat static analysis on the development projects (21.9% against 11.0%).
+        Rehearse a change only asks <b>which file</b> you edit. This page also asks <b>which function</b> and <b>what kind of edit</b>,
+        because they matter: renaming a function breaks everyone who uses its name, while changing a condition breaks nobody but can
+        change results. Click an example to see its answer, or describe your own change under it.
+      </Plain>
+      {examples.length > 0 && <>
+        <h4><span className="rd-num">1</span> Try an example</h4>
+        <div className="rd-examples">
+          {examples.map((x) => (
+            <button key={x.title} type="button" disabled={Boolean(busy)} aria-pressed={example === x} onClick={() => tryExample(x)}>
+              <small>{x.tag}</small>
+              <strong>{x.title}</strong>
+              <span>{x.symbol || (x.intent ? `“${x.intent}”` : "2 files")}</span>
+            </button>
+          ))}
+        </div>
+      </>}
+      {example && (
+        <div className="rd-story">
+          <p><b>{example.title}{example.symbol && <>: <code>{example.symbol}</code></>}</b>{example.path && <> in <code>{example.path}</code></>}. {example.story}</p>
+          {(example.before || OPERATION_GUIDE[example.operation]) && !example.patch && !example.intent && (
+            <BeforeAfter before={example.before || OPERATION_GUIDE[example.operation].before} after={example.after || OPERATION_GUIDE[example.operation].after} />
+          )}
+          {example.operation && !example.before && <p className="v5-caption">A made-up snippet, to show what this kind of edit looks like.</p>}
+        </div>
+      )}
+      <details className="rd-section">
+        <summary>Or describe your own change</summary>
+      <Plain>
+        <b>Forecast change</b> gives the full answer. The other two buttons do only one part of it, faster.
       </Plain>
       <div className="rd-steps">
         {[["1", "Inspect proposed change", "What kind of edit is it, and which function does it touch? No prediction yet."],
@@ -331,47 +517,18 @@ export default function ChangeWorkbench({
           <div key={n} className="rd-step"><span className="step-n">{n}</span><div><strong>{h}</strong><p>{d}</p></div></div>
         ))}
       </div>
-      <DemoGuide
-        state={{
-          mode,
-          input,
-          classified,
-          result,
-          reviewed,
-          exported,
-          busy: Boolean(busy),
-          runtime: plan?.runtime.state,
-        }}
-        actions={{
-          load: (patch) => {
-            setMode("patch");
-            setInput(patch);
-            setClassified(false);
-            setReviewed(false);
-            setExported(false);
-          },
-          classify: () => run("preview"),
-          forecast: () => run("forecast"),
-          review: () => {
-            setReviewed(true);
-            document
-              .getElementById("v3-inspection-plan")
-              ?.scrollIntoView({ behavior: "smooth", block: "start" });
-          },
-          export: () => {
-            download(toMarkdown(plan), "md", "text/markdown");
-            setExported(true);
-          },
-        }}
-      />
       <fieldset disabled={Boolean(busy)} className="v3-fields">
         <label>
-          <span>Input mode<Info text="How to describe the change: pick an operation on a function (hypothetical), describe it in words (intent), paste a real git diff (patch), or paste the whole new file (replacement source)." /></span>{" "}
+          <span>How do you want to describe it?<Info text="How to describe the change: pick an operation on a function (hypothetical), describe it in words (intent), paste a real git diff (patch), or paste the whole new file (replacement source)." /></span>{" "}
           <select
             value={mode}
             onChange={(event) => {
-              setMode(event.target.value);
-              setInput("");
+              const next = event.target.value;
+              setMode(next);
+              setExample(null);
+              setInput(next === "intent" ? examples.find((x) => x.intent)?.intent || "" : "");
+              if (next === "patch" && examples.some((x) => x.patch))
+                api("/api/v3/demo").then((d) => d.available && setInput((v) => v || d.patch)).catch(() => {});
             }}
           >
             <option value="hypothesis">Pick a function and a kind of edit (easiest)</option>
@@ -400,7 +557,7 @@ export default function ChangeWorkbench({
         {mode === "hypothesis" ? (
           <>
             <label>
-              <span>Symbol<Info text="The function, method or class you plan to change. Names are written Class::method." /></span>{" "}
+              <span>Function or class<Info text="The function, method or class you plan to change. Names are written Class::method." /></span>{" "}
               <select
                 value={symbol || symbols[0]?.qualified_name || ""}
                 onChange={(event) => setSymbol(event.target.value)}
@@ -416,7 +573,7 @@ export default function ChangeWorkbench({
               </select>
             </label>
             <label>
-              <span>Proposed operation<Info text="The kind of edit. Different edits ripple differently: adding a required parameter breaks every caller, while changing a default value usually does not." /></span>{" "}
+              <span>Kind of edit<Info text="The kind of edit. Different edits ripple differently: adding a required parameter breaks every caller, while changing a default value usually does not." /></span>{" "}
               <select
                 value={operation}
                 onChange={(event) => setOperation(event.target.value)}
@@ -430,7 +587,7 @@ export default function ChangeWorkbench({
             </label>
           </>
         ) : (
-          <label>
+          <label className="v3-wide">
             {mode === "intent"
               ? "Describe the change"
               : mode === "patch"
@@ -443,6 +600,12 @@ export default function ChangeWorkbench({
               onChange={(event) => setInput(event.target.value)}
             />
           </label>
+        )}
+        {mode === "hypothesis" && OPERATION_GUIDE[operation] && (
+          <div className="rd-story">
+            <p><b>What this kind of edit looks like</b> (a made-up snippet). {OPERATION_GUIDE[operation].effect}</p>
+            <BeforeAfter {...OPERATION_GUIDE[operation]} />
+          </div>
         )}
         {mode !== "hypothesis" && <Plain>
           {mode === "intent"
@@ -478,7 +641,7 @@ export default function ChangeWorkbench({
           <button
             className="primary"
             type="button"
-            onClick={() => run("forecast")}
+            onClick={() => { setExample(null); run("forecast"); }}
           >
             Forecast change
           </button>
@@ -498,6 +661,7 @@ export default function ChangeWorkbench({
                 setResult(value);
                 setPreview(value);
                 setForecastChange(null);
+                setExample(null);
                 setCandidate(value.candidates[0]?.path || "");
               } catch (reason) {
                 setError(reason.message);
@@ -513,23 +677,67 @@ export default function ChangeWorkbench({
           </select>
         </label>
       )}
-      {busy && (
-        <p role="status">
-          Preparing{" "}
-          {busy === "forecast"
-            ? "the model inputs and rankings"
-            : "snapshot evidence"}
-          …
-        </p>
-      )}
+      <DemoGuide
+        state={{
+          mode,
+          input,
+          classified,
+          result,
+          reviewed,
+          exported,
+          busy: Boolean(busy),
+          runtime: plan?.runtime.state,
+        }}
+        actions={{
+          load: (patch) => {
+            setMode("patch");
+            setInput(patch);
+            setClassified(false);
+            setReviewed(false);
+            setExported(false);
+          },
+          classify: () => run("preview"),
+          forecast: () => run("forecast"),
+          review: () => {
+            setReviewed(true);
+            setDetailsOpen(true);
+            setTimeout(() => document
+              .getElementById("v3-inspection-plan")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+          },
+          export: () => {
+            download(toMarkdown(plan), "md", "text/markdown");
+            setExported(true);
+          },
+        }}
+      />
+      </details>
+      {busy && <p role="status">{busy === "forecast" ? "Working out the answer, a few seconds…" : "Reading the code…"}</p>}
       {error && (
         <p className="alert" role="alert">
           {error}
         </p>
       )}
+      {result && (
+        <div className={busy ? "rd-stale" : undefined}>
+          <h4><span className="rd-num">2</span> The answer</h4>
+          <ChangeAnswer result={result} onOpen={(p, s) => onSelectPath(p, s, result)} />
+        </div>
+      )}
+      {result && (
+        <details className="rd-section" open={detailsOpen} onToggle={(event) => event.target === event.currentTarget && setDetailsOpen(event.currentTarget.open)}>
+          <summary>All details: the diagram, full ranking, model inputs, comparison and downloads</summary>
+          <Plain>
+            Everything behind the answer above, for anyone who wants to check it. This page uses an experimental{" "}
+            <Term t="Change-aware ranker">change-aware model</Term> (Stage 3). On files it did not beat the plain ranker, so both ranks are
+            shown side by side. On single functions it did better than only following the code (21.9% against 11.0% on the development projects).
+          </Plain>
+        </details>
+      )}
+      {(!result || detailsOpen) && <>
       {preview && (
         <>
-          <h4>Detected change events</h4>
+          <h4>What the tool understood</h4>
           <Plain>
             What the tool understood about the change: which function or class is affected, what kind of change it is, and how sure the
             code comparison is. Line numbers show where the code was before and after.
@@ -841,7 +1049,7 @@ export default function ChangeWorkbench({
           <Plain>Test files linked to the change by imports or past co-change, to run first. They are suggestions; nothing is run unless you use the verification panel below.</Plain>
           <p className="result-note">{result.test_evidence}</p>
           <ul>
-            {result.test_files.map((row) => (
+            {result.test_files.filter((row) => isTest(row.path)).map((row) => (
               <li key={row.path}>{row.path}</li>
             ))}
           </ul>
@@ -877,6 +1085,7 @@ export default function ChangeWorkbench({
           </div>
         </>
       )}
+      </>}
       {mode === "patch" && <Plain>
         <b>Experimental Verification and Regression Planner</b> (below) can apply this patch in a locked-down Docker container and run
         chosen tests, to see which tests really fail. It is optional, needs Docker and your approval, and is kept separate from the prediction.

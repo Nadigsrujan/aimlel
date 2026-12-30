@@ -96,13 +96,13 @@ export const PAGE_INFO = {
     title: "Rehearse a change",
     lead: "“If I edit this file, what else will I probably have to touch?” Pick the file, get a short list.",
     plain: <>Files in a project depend on each other, so one edit often forces others. Before you start, name the file you plan to edit. The tool looks at which files changed together with it in the past and which ones import it, and tells you <b>which files to check</b> and <b>which tests to run</b>. It is only a practice run: no code is touched.</>,
-    steps: ["Step 1 already holds an example file. Keep it, or choose others.", "Press “Show what else may need changes”.", "Read step 2: files to check on the left, tests to run on the right, each with the reason. You can stop there; the closed sections below are extra."],
+    steps: ["One example is already worked out. Click “Two files together” or “Three files together” to see how it works when you change several files, or choose your own.", "Press “Show what else may need changes”.", "Read step 2: files to check on the left, tests to run on the right, each with the reason. You can stop there; the closed sections below are extra."],
   },
   intel: {
     title: "Change intelligence",
-    lead: "Describe or paste a proposed change and get file-level and function-level suggestions, plus tests to run.",
-    plain: <>This page goes one level deeper than files: it can point to the functions and classes likely to be affected, and suggest which tests to run first. You can describe the change in words, as an operation, or as a real patch, and export an inspection plan at the end. It uses the experimental change-aware model from Stage 3, so its file ranking is shown next to the plain ranker's for comparison.</>,
-    steps: ["An example is filled in: add a required parameter to Blueprint::__init__ in src/flask/blueprints.py (for Flask).", "Press “Forecast change” (or first “Inspect proposed change” and “Trace static relationships”).", "Read the ranked files and functions, the suggested tests, and export the inspection plan. The “Guided demo” runs a real Flask patch step by step."],
+    lead: "“If I rename this function, or make it return something else, who is affected?” Works on single functions, not just files.",
+    plain: <>Different edits cause different damage. This page takes one exact edit (which function, and what kind of change) and answers three questions: <b>what code uses it</b> (real links, read from the code), <b>which other files may need changes</b> (a prediction), and <b>which tests to run</b>. Nothing is really edited.</>,
+    steps: ["The first example is already worked out. Read its before and after, then its answer.", "Click other examples to see how the kind of edit changes the answer.", "For your own change, open “Or describe your own change”, pick a file, a function and a kind of edit, and press “Forecast change”.", "Optional: “All details” has the diagram, the full ranking and a plan you can download."],
   },
   evolution: {
     title: "History timeline",

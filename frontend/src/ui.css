@@ -491,3 +491,23 @@ button.small { padding: 8px 12px; font-size: 12px; }
 .rd-section { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 14px 0; background: var(--panel); }
 .rd-savedlist { max-height: 320px; overflow: auto; }
 .rd-replay { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 6px; }
+.rd-examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.rd-examples button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-2); }
+.rd-examples button:hover, .rd-examples button:focus-visible { border-color: var(--mint); }
+.rd-examples button[aria-pressed="true"] { border-color: var(--mint); background: rgba(126,232,196,.1); }
+.rd-examples button:disabled { cursor: progress; opacity: .65; }
+.rd-examples small { color: var(--mint); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+.rd-examples span { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.rd-story { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 6px 0 14px; background: var(--panel-2); }
+.rd-story p { margin: 0 0 8px; }
+.rd-diff { display: grid; gap: 6px; }
+.rd-diff > div { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: baseline; padding: 7px 12px; border-radius: 8px; }
+.rd-diff .old { background: rgba(255,107,107,.1); }
+.rd-diff .new { background: rgba(126,231,135,.1); }
+.rd-diff code, .rd-cmd { overflow-wrap: anywhere; white-space: pre-wrap; }
+.rd-diff small { color: var(--muted); }
+.rd-because.flat { margin-left: 0; }
+.rd-stale { opacity: .5; }
+.rd-cmd { background: #0a0f14; border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var(--mint); }
+.v3-panel .rd-examples button, .v3-panel .rd-test-list .link { font-size: inherit; }
+.v3-panel .rd-test-list .rd-tier { justify-self: start; width: max-content; }

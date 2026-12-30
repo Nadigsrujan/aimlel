@@ -183,7 +183,9 @@ function support(run, path) {
   }
   return best;
 }
-const names = (paths) => paths.map(base).join(", ");
+/** Short file name; the folder is added when two files of the project share the name. */
+const label = (p, all) => (all.some((q) => q !== p && base(q) === base(p)) ? p.split("/").slice(-2).join("/") : base(p));
+const names = (paths, all = paths) => paths.map((p) => label(p, all)).join(", ");
 
 /** The whole answer of a practice run in one glance: files to check, why, and tests to run. */
 export function RehearseAnswer({ run }) {
@@ -196,6 +198,7 @@ export function RehearseAnswer({ run }) {
     return (
       <li key={p}>
         <div className="rd-test-head"><span className="rd-rank">{i + 1}</span><code>{p}</code></div>
+        {seeds.length > 1 && <p className="rd-because">Points to it: {run.results.map((res) => [base(res.seed), res.candidates.findIndex((c) => c.path === p) + 1]).filter(([, n]) => n > 0 && n <= 20).map(([f, n]) => `${f} (#${n})`).join(", ") || "all, weakly"}</p>}
         <p className="rd-because">Why: {s ? reasons(s.row, s.seed).filter((r) => r.kind !== "recent").slice(0, 2).map((r) => r.text).join(". ") || "weak signals only" : "linked in the forecast"}.</p>
       </li>
     );
@@ -203,8 +206,8 @@ export function RehearseAnswer({ run }) {
   return (
     <div className="rd-rehearse">
       <Plain title="Answer">
-        If you change <b>{seeds.map(base).join(" and ")}</b>, look at <b>{names(files.slice(0, 3))}</b> next
-        {tests.length ? <>, and run <b>{names(tests.slice(0, 2))}</b> afterwards</> : null}. In this project&#39;s past, these are the files
+        If you change <b>{seeds.length > 2 ? seeds.slice(0, -1).map(base).join(", ") + " and " + base(seeds[seeds.length - 1]) : seeds.map(base).join(" and ")}</b>, look at <b>{names(files.slice(0, 3), all)}</b> next
+        {tests.length ? <>, and run <b>{names(tests.slice(0, 2), all)}</b> afterwards</> : null}. In this project&#39;s past, these are the files
         most tied to your change.
       </Plain>
       <div className="rd-two">
