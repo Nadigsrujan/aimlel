@@ -6,16 +6,18 @@ Steps, each skipped when already done:
   3. Frontend build: npm run build when the frontend sources differ from the ones the build was made from
      (a content fingerprint, so edits, pulls, merges and deleted files are all caught).
   4. Optional --test: backend unit tests, frontend tests and a production build.
-  5. Start the server and open the browser. A server already running is reused only if it serves this
+  5. Demo project: on a new computer, download and index Flask (about a minute) so every page has data.
+  6. Start the server and open the browser. A server already running is reused only if it serves this
      folder's latest build and code; otherwise this version starts on the next free port.
 
-It never trains models, re-ingests repositories or edits the frozen study files.
+It never trains models, re-ingests a repository that is already indexed or edits the frozen study files.
 Usage: run.cmd [--test] [--no-open] [--port 8080] [--setup-only] [--dry-run]
 """
 
 import argparse
 import hashlib
 import importlib.util
+import json
 import os
 from pathlib import Path
 import shutil
@@ -113,6 +115,29 @@ def tests(dry):
         say("Node.js not found; skipping frontend tests")
 
 
+def demo_project(dry):
+    """Index the default project on a new computer. A failure (for example no internet) does not stop the app."""
+    pin = json.loads((ROOT / "data/manifests/pallets__flask.json").read_text(encoding="utf-8"))
+    indexed = ROOT / "data/processed/pallets__flask" / pin["revision"]
+    if (ROOT / "data/raw/pallets__flask").is_dir() and all((indexed / n).is_file() for n in ("summary.json", "graph.json")):
+        say("Demo project (Flask): ready")
+        return
+    if not shutil.which("git"):
+        say("Git is needed to download the demo project: https://git-scm.com. Starting without it.")
+        return
+    say("Demo project: downloading and indexing Flask, about a minute (first time only)")
+    # The indexer rewrites this tracked study record; put it back so later git pulls stay clean.
+    record = ROOT / "artifacts/reports/ingestion.json"
+    before = record.read_bytes() if record.is_file() else None
+    try:
+        run([sys.executable, ROOT / "scripts/ingest.py", "--repo", "pallets/flask", "--clone", "--workers", "1"], dry)
+    except subprocess.CalledProcessError:
+        say("Flask could not be prepared (check the internet connection). Run this again, or use 'Add a repository' in the app.")
+    finally:
+        if before is not None and not dry:
+            record.write_bytes(before)
+
+
 def data_notice():
     raw = ROOT / "data/raw"
     clones = [p for p in raw.iterdir() if p.is_dir()] if raw.is_dir() else []
@@ -121,7 +146,7 @@ def data_notice():
         say("No repositories are cloned yet. Use 'Connect repository' in the app to add one.")
     if not models.is_file():
         say("Explainable-impact models are not in this folder (artifacts/models/v5); that tab will say so. "
-            "See docs/v5/README.md to reproduce them.")
+            "Run git pull to get them.")
 
 
 def main():
@@ -140,6 +165,7 @@ def main():
     frontend(args.dry_run, args.rebuild)
     if args.test:
         tests(args.dry_run)
+    demo_project(args.dry_run)
     data_notice()
     if args.setup_only or args.dry_run:
         say("Setup finished." + (" (dry run: nothing was changed)" if args.dry_run else ""))

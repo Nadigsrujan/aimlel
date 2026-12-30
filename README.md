@@ -4,6 +4,14 @@ A local Python repository explorer for change-impact ranking, revision-specific 
 
 The learned system uses typed GraphSAGE, CodeBERT file vectors, and seed/candidate features. Learned checkpoints are exposed only after training; heuristic and semantic scores are uncalibrated ranking values. Final research results are not implied by a successful UI demonstration. See `docs/implementation-status.md` for the verified completion boundary, and [docs/index.md](docs/index.md) for a map of all documentation.
 
+## New computer: get it running
+
+1. Install [Git](https://git-scm.com), [Node.js LTS](https://nodejs.org) and [Python 3.12](https://www.python.org/downloads/release/python-31210/) (tick "Add python.exe to PATH").
+2. `git clone https://github.com/Nadigsrujan/aimlel` and open the folder. If you cloned it earlier, run `git pull`.
+3. Double-click `run.cmd`. The first start downloads the Python and website packages and the Flask demo project, so it needs internet and takes several minutes. Later starts take seconds.
+
+The first prediction also downloads the code-reading model (about 500 MB). Without it, predictions still work from history and code structure.
+
 ## Daily start (already installed in this folder)
 
 The [Change Intelligence implementation and demo guide](docs/v3/README.md) covers Change Intelligence, the live frozen LambdaMART baseline and the change-aware development pilot.
@@ -14,7 +22,7 @@ Run everything with one command from the project folder (or double-click **START
 .\run.cmd
 ```
 
-It creates the Python environment if it is missing (with `uv`), installs any missing Python or npm packages, rebuilds the website when its sources changed, then starts the server and opens http://127.0.0.1:8080. Every step is skipped when already done; it never re-ingests or retrains. Options: `--test` runs the backend and frontend tests first, `--no-open` skips the browser, `--port 8090` picks another port, `--setup-only` prepares without starting, `--dry-run` shows the steps. On macOS/Linux use `./run.sh`. In the Claude desktop app, `.claude/launch.json` starts the same command in the preview pane.
+It creates the Python environment if it is missing (with `uv`, or an installed Python 3.12), installs any missing Python or npm packages, rebuilds the website when its sources changed, then starts the server and opens http://127.0.0.1:8080. On a new computer it also downloads and indexes the Flask demo project (about a minute). Every step is skipped when already done; it never re-ingests an indexed project or retrains. Options: `--test` runs the backend and frontend tests first, `--no-open` skips the browser, `--port 8090` picks another port, `--setup-only` prepares without starting, `--dry-run` shows the steps. On macOS/Linux use `./run.sh`. In the Claude desktop app, `.claude/launch.json` starts the same command in the preview pane.
 
 Keep the terminal open; press **Ctrl+C** to stop. A server that is already running is reused only if it runs this folder's latest code and website build; otherwise the latest version starts on the next free port. The website is rebuilt automatically whenever its source changes (for example after `git pull`).
 
@@ -38,7 +46,7 @@ npm --prefix frontend run build
 
 Open http://127.0.0.1:8080. OpenAPI is at http://127.0.0.1:8080/docs. On other platforms, create a supported Python 3.10–3.12 environment and install `requirements-ml.txt` and `requirements-dev.txt`; use that environment's Python for the same scripts.
 
-Clones, processed datasets, encoder weights, model checkpoints and frontend build output are local artifacts excluded from Git. A fresh checkout shows which catalog entries still need local data.
+Clones, processed datasets, encoder weights, the Stage 1 checkpoints and frontend build output are local artifacts excluded from Git. The final v5 models (`artifacts/models/v5`) and the v2 model archive are included. A fresh checkout shows which catalog entries still need local data.
 
 ## Restore development data
 
