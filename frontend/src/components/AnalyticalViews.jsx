@@ -2,6 +2,7 @@ import React, { useMemo, useState, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { CanvasBoundary } from "./CodeMetropolis.jsx";
 import { OrbitControls, Line, Html } from "@react-three/drei";
+import { Plain, Info } from "./Explain.jsx";
 const testPath = (p) =>
   /(^|\/)tests?(\/|$)|(^|\/)test_[^/]*\.py$|_test\.py$/.test(p);
 function Stage({ children }) {
@@ -73,8 +74,7 @@ export function TestStars({ graph, result, onSelect }) {
   if (!result)
     return (
       <p>
-        Forecast a change to populate the constellation from actual
-        recommendations.
+        Run a forecast first; the map is drawn from its suggestions.
       </p>
     );
   return (
@@ -124,9 +124,7 @@ export function TestStars({ graph, result, onSelect }) {
         })}
       </Stage>
       <p>
-        {nodes.length} displayed files · {edges.length} verified import tethers
-        · disconnected satellites retain ranking evidence without invented
-        coverage links.
+        {nodes.length} files shown · {edges.length} import links between a test and a source file. Drag to rotate, scroll to zoom.
       </p>
       <ul>
         {nodes.map((n) => (
@@ -140,7 +138,7 @@ export function TestStars({ graph, result, onSelect }) {
             >
               {n.path}
             </button>{" "}
-            · {n.test ? "recommended test" : "source"} · ranking score{" "}
+            · {n.test ? "suggested test" : "source file"} · ranking value{" "}
             {n.score.toFixed(3)}
           </li>
         ))}
@@ -149,7 +147,7 @@ export function TestStars({ graph, result, onSelect }) {
   );
 }
 export function CodeMRI({ graph, path, onEntity }) {
-  const [depth, setDepth] = useState(0),
+  const [depth, setDepth] = useState(1),
     [selected, setSelected] = useState("");
   const nodes = graph.nodes.filter((n) => n.path === path),
     root = nodes.find((n) => n.kind === "file"),
@@ -191,13 +189,21 @@ export function CodeMRI({ graph, path, onEntity }) {
     .slice(0, 50);
   return (
     <section>
-      <h3>Code MRI · source hierarchy cutaway</h3>
-      <p>
-        {path} · {nodes.length} real entities. Layer is actual CONTAINS depth;
-        visibility limit 200 entities.
-      </p>
+      <h3>Code MRI: what is inside this file</h3>
+      <Plain>
+        The big slab at the bottom is the file <code>{path}</code>. Move the slider up to add floors: first its classes and functions,
+        then the methods inside the classes. Click a tile to open its code below. It shows how the file is organised, and is not a
+        prediction.
+      </Plain>
+      <div className="legend">
+        <i className="sw" style={{ background: "#243d55" }} />file
+        <i className="sw" style={{ background: "#b69cff" }} />class
+        <i className="sw" style={{ background: "#50d9e8" }} />function or method
+        <i className="sw" style={{ background: "#efab69" }} />selected
+      </div>
+      <p className="v5-caption">Blue lines: one calls the other. Violet lines: one inherits from the other.</p>
       <label>
-        Hierarchy depth {depth} / {maximum}
+        Floors shown: {depth} of {maximum} ({visible.length} of {nodes.length} parts visible)
         <input
           type="range"
           min="0"
@@ -267,19 +273,19 @@ export function CodeMRI({ graph, path, onEntity }) {
         })}
       </Stage>
       <p className="result-note">
-        Dependency X-ray: up to 50 conservative same-file CALLS / INHERITS
-        relations touching visible layers. Direction and exact source lines are
-        listed below; unresolved dynamic calls are not drawn.
+        {relations.length
+          ? "The lines in words (up to 50): who calls or inherits from whom inside this file. Click one to open the code."
+          : "No calls between the visible parts of this file were found."}{" "}
+        Calls that are only decided while the program runs cannot be seen this way.
       </p>
       <ul>
         {relations.map((e, i) => (
           <li key={i}>
             <button className="link" onClick={() => onEntity(e.source)}>
               {nodes.find((n) => n.id === e.source)?.qualified_name} →{" "}
-              {e.relation} →{" "}
+              {e.relation === "CALLS" ? "calls" : "inherits from"} →{" "}
               {nodes.find((n) => n.id === e.target)?.qualified_name}
             </button>{" "}
-            · {e.resolution}{" "}
             {e.line && (
               <a
                 href={`https://github.com/${graph.repo}/blob/${graph.revision}/${path}#L${e.line}`}
@@ -314,7 +320,7 @@ export function CodeMRI({ graph, path, onEntity }) {
 export function EvolutionSculpture({ history, onCommit }) {
   const [mode, setMode] = useState("corridor"),
     [selected, setSelected] = useState("");
-  const rows = [...history].reverse().slice(-40),
+  const rows = history.slice(0, 40).reverse(),
     a = rows.map((r, i) => {
       const t = i * 0.5,
         rad = 2 + Math.log1p(r.added_lines + r.deleted_lines);
@@ -333,25 +339,28 @@ export function EvolutionSculpture({ history, onCommit }) {
         Math.sin(t) * rad,
       ];
     });
+  const picked = rows.find((r) => r.revision === selected);
   return (
     <section>
-      <h3>{mode === "dna" ? "Commit DNA" : "Temporal Rift Corridor"}</h3>
+      <h3>{mode === "dna" ? "The last 40 commits as a double helix" : "The last 40 commits as a row of slabs"}</h3>
       <div className="filters">
         <button
           className="secondary"
           onClick={() => setMode(mode === "dna" ? "corridor" : "dna")}
         >
           {mode === "dna"
-            ? "Show timeline layers"
-            : "Show empirical double helix"}
+            ? "Show as slabs"
+            : "Show as double helix"}
         </button>
       </div>
-      <p className="result-note">
-        Up to 40 actual first-parent commits, oldest → newest. Structural strand
-        radius = 2 + ln(1 + added/deleted Python lines); history strand radius =
-        2 + ln(1 + changed-file pairs). A bridge is one observed commit, not a
-        causal edge or the AST-filtered training label.
-      </p>
+      <Plain>
+        {mode === "dna"
+          ? <>Each rung is one commit, oldest at the bottom. The <b>cyan</b> strand swings wider when more Python lines were edited; the
+            <b> violet</b> strand swings wider when more files changed together. Wide on both sides = a big change across many files.</>
+          : <>Each slab is one commit, oldest on the left, newest on the right. <b>Taller</b> = more Python lines edited.
+            <b> Deeper</b> = more Python files changed together. A small slab means the commit touched no Python code.</>}
+        {" "}Click one to see what it was. This is a picture of real history, not a prediction.
+      </Plain>
       <Stage>
         {mode === "dna" ? (
           <>
@@ -402,11 +411,13 @@ export function EvolutionSculpture({ history, onCommit }) {
           ))
         )}
       </Stage>
-      {selected && (
+      {picked && (
         <p>
-          Selected commit {selected}. Use the conventional commit list below to
-          start its parent-snapshot forecast; observed modified-file labels stay
-          hidden until a completed run is revealed.
+          <code>{picked.revision.slice(0, 9)}</code> · {new Date(picked.timestamp * 1000).toLocaleDateString()} · <b>{picked.subject}</b> ·{" "}
+          {picked.changed_python_files} Python files, {picked.added_lines} lines added, {picked.deleted_lines} removed.{" "}
+          {picked.replayable
+            ? <button className="secondary" onClick={() => onCommit(picked)}>Replay this commit ↗</button>
+            : "This one cannot be replayed (see below)."}
         </p>
       )}
     </section>
@@ -415,6 +426,11 @@ export function EvolutionSculpture({ history, onCommit }) {
 export function RiskTerrain({ graph, result, onSelect }) {
   const [metric, setMetric] = useState("mean");
   const islands = useMemo(() => {
+    // Ranking values can be negative, so they are put on a 0-100 scale before being averaged or added.
+    const all = (result?.candidates || []).map((r) => r.score),
+      low = Math.min(...all),
+      span = Math.max(...all) - low;
+    const strength = (score) => (span > 0 ? (100 * (score - low)) / span : 100);
     const groups = new Map();
     for (const row of result?.candidates || []) {
       const group = row.path.split("/").slice(0, -1).join("/") || "root";
@@ -426,7 +442,7 @@ export function RiskTerrain({ graph, result, onSelect }) {
       .map(([name, rows]) => ({
         name,
         rows,
-        sum: rows.reduce((v, r) => v + r.score, 0),
+        sum: rows.reduce((v, r) => v + strength(r.score), 0),
         count: rows.length,
         total: graph.nodes.filter(
           (n) =>
@@ -442,23 +458,22 @@ export function RiskTerrain({ graph, result, onSelect }) {
     side = Math.ceil(Math.sqrt(islands.length));
   return (
     <section>
-      <h3>Risk Topography · module inspection burden</h3>
-      <p className="result-note">
-        Aggregated over the saved visible ranking, not the whole repository.
-        Height = 1 + 10 × metric / displayed maximum. Footprint width = 1 +
-        √module file count. Scores are uncalibrated, so sums are inspection
-        indicators, not failure probabilities.
-      </p>
+      <h3>Risk terrain: which folders need the most checking</h3>
+      <Plain>
+        The forecast, added up by folder. Each hill is a folder that has suggested files: a <b>taller</b> hill means more to check there, a
+        <b> wider</b> hill means the folder holds more files. Only the files in the current forecast list count. Click a hill or a
+        folder name to open its top file.
+      </Plain>
       <label>
-        Aggregate metric
+        <span>What the height shows<Info text="Average: how strongly the folder's suggested files are related to the change. Total: average times number of files, so folders with many suggestions stand out. Number: just how many files were suggested." /></span>
         <select value={metric} onChange={(e) => setMetric(e.target.value)}>
-          <option value="mean">Mean model score</option>
-          <option value="sum">Sum model scores</option>
-          <option value="count">Ranked file count</option>
+          <option value="mean">Average strength</option>
+          <option value="sum">Total strength</option>
+          <option value="count">Number of suggested files</option>
         </select>
       </label>
       {!islands.length ? (
-        <p>No forecast yet; no risk terrain is drawn.</p>
+        <p>No forecast yet. Press the green Forecast button at the top and the hills will appear.</p>
       ) : (
         <Stage>
           {islands.map((r, i) => {
@@ -489,11 +504,11 @@ export function RiskTerrain({ graph, result, onSelect }) {
         <table>
           <thead>
             <tr>
-              <th>Module</th>
-              <th>Ranked / {graph.slice ? "graph slice" : "all"} files</th>
-              <th>Mean score</th>
-              <th>Sum score</th>
-              <th>Height</th>
+              <th>Folder</th>
+              <th>Suggested / {graph.slice ? "loaded" : "all"} files</th>
+              <th>Average strength<Info text="0 = the weakest file in this forecast list, 100 = the strongest. It is a relative scale, not a chance." /></th>
+              <th>Total strength</th>
+              <th>Hill height</th>
             </tr>
           </thead>
           <tbody>
@@ -510,9 +525,9 @@ export function RiskTerrain({ graph, result, onSelect }) {
                 <td>
                   {r.count} / {r.total}
                 </td>
-                <td>{(r.sum / r.count).toFixed(3)}</td>
-                <td>{r.sum.toFixed(3)}</td>
-                <td>{(1 + (10 * values[i]) / maximum).toFixed(2)}</td>
+                <td>{(r.sum / r.count).toFixed(0)}</td>
+                <td>{r.sum.toFixed(0)}</td>
+                <td>{(1 + (10 * values[i]) / maximum).toFixed(1)}</td>
               </tr>
             ))}
           </tbody>

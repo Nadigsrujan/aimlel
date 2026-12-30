@@ -47,7 +47,27 @@ const EVENT_WORDS = {
   explanation_completed: "Written summary made",
   job_observed: "Indexing job",
   reading_completed: "Written summary made",
+  prediction_failed: "Forecast failed",
 };
+
+/** Lets the evidence and tests pages switch to another changed file without leaving the page. */
+function ChangedFilePicker({ files, seed, busy, label, onRun }) {
+  const [path, setPath] = useState(seed);
+  useEffect(() => setPath(seed), [seed]);
+  return (
+    <div className="rd-switch">
+      <label>
+        <span>File you are changing<Info text="The answers on this page are for a change to this file. Pick another file and press the button to redo the forecast for it." /></span>
+        <select value={path} onChange={(e) => setPath(e.target.value)}>
+          {files.map((f) => <option key={f}>{f}</option>)}
+        </select>
+      </label>
+      <button className={path === seed ? "secondary" : "primary"} disabled={busy || path === seed} onClick={() => onRun(path)}>
+        {busy ? "Forecast running…" : label}
+      </button>
+    </div>
+  );
+}
 
 export default function Observatory({ repo, onJobs, onResearch, page: controlledPage, onPage }) {
   const [innerPage, setInnerPage] = useState("Command Deck");
@@ -71,6 +91,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
     [name, setName] = useState("Change rehearsal"),
     [k, setK] = useState(10),
     [target, setTarget] = useState(""),
+    [allCommits, setAllCommits] = useState(false),
     [provider, setProvider] = useState("local"),
     [style, setStyle] = useState("concise"),
     [consent, setConsent] = useState(false),
@@ -157,11 +178,29 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
     setReadingBusy(false);
     setOutcome(null);
   }, [selected, run?.id, activeSeed, provider, style]);
-  async function forecast(e, selectedOnly = false, stay = false) {
+  // Opens Rehearse set to just before a past commit, starting from a file that commit really changed.
+  function replay(commit) {
+    setTarget(commit.revision);
+    setSeeds([commit.replay_seed]);
+    setSelected(commit.replay_seed);
+    setName("Replay of " + commit.revision.slice(0, 9));
+    setPage("Impact Lab");
+  }
+  function stopReplay() {
+    setTarget("");
+    setSeeds([]);
+    setName("Change rehearsal");
+    if (!graph.nodes.some((n) => n.kind === "file" && n.path === selected))
+      setSelected(graph.nodes.find((n) => n.kind === "file")?.path || "");
+  }
+  async function forecast(e, selectedOnly = false, stay = false, path = selected) {
     e?.preventDefault();
     const id = ++generation.current;
+    // Only the Rehearse button replays a past commit; every other forecast reads the latest code.
+    const at = selectedOnly ? "" : target;
+    if (selectedOnly && target) stopReplay();
     const requestedSeeds = selectedOnly
-      ? [selected]
+      ? [path]
       : seeds.length
         ? seeds
         : [selected];
@@ -172,9 +211,9 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
       const value = await api("/api/v1/observatory/runs", {
         repo,
         seeds: requestedSeeds,
-        target,
+        target: at,
         ranker,
-        name,
+        name: selectedOnly && target ? "Change rehearsal" : name,
       });
       if (id !== generation.current) return;
       setRun(value);
@@ -233,6 +272,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
     graph_revision: graph?.revision,
     entities: graph?.nodes,
   };
+  const files = (displayGraph?.nodes || []).filter((n) => n.kind === "file").map((n) => n.path).sort();
   const stale = !!result && result.graph_revision !== graph?.revision;
   async function explain() {
     const id = ++readingRequest.current;
@@ -419,12 +459,10 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
           )}
           {stale && (
             <p className="alert">
-              Historical result: {result.graph_revision.slice(0, 12)}. The city
-              uses{" "}
-              {displayGraph.slice
-                ? "a saved graph slice while the full map loads"
-                : "the full historical source map"}
-              . Source and evidence retain that SHA.
+              You are looking at a past version of the project (<code>{result.graph_revision.slice(0, 9)}</code>), because the open
+              forecast replays an old commit. The city, evidence and tests all show the code as it was then.
+              {displayGraph.slice && " The full map of that version is still loading; part of it is shown."}{" "}
+              <button className="secondary" onClick={() => { stopReplay(); setRun(null); setComparison(null); }}>Back to the latest code</button>
             </p>
           )}
           {["Command Deck", "Code Metropolis"].includes(page) && (
@@ -432,9 +470,9 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
               {changeOverlay && (
                 <p className="result-note">
                   {changeOverlay.runtimeCoverage
-                    ? "Observed patched-run coverage on the pinned source map."
-                    : "Proposed-change ranking on the pinned source map."}{" "}
-                  <button className="secondary" onClick={() => setChangeOverlay(null)}>Clear change overlay</button>
+                    ? "The city is showing which files the tests really ran (from Change intelligence)."
+                    : "The city is showing the forecast from Change intelligence."}{" "}
+                  <button className="secondary" onClick={() => setChangeOverlay(null)}>Remove it from the city</button>
                 </p>
               )}
               <CodeMetropolis
@@ -451,8 +489,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 onClick={() => setTerrain(!terrain)}
               >
                 {terrain
-                  ? "Hide module risk terrain"
-                  : "Show module risk terrain"}
+                  ? "Hide risk terrain (hills by folder)"
+                  : "Show risk terrain (hills by folder)"}
               </button>
               {terrain && (
                 <RiskTerrain
@@ -461,19 +499,17 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   onSelect={setSelected}
                 />
               )}
-              {!result && !changeOverlay && terrain && (
-                <p>
-                  No prediction yet; neutral baseline heights carry no risk
-                  claim.
-                </p>
-              )}
             </>
           )}
           {["Command Deck", "Code Metropolis"].includes(page) && (
             <Plain>
-              Each building is a file (or a class or function inside it), grouped into districts by folder; height grows with
-              the amount of code. <b>{selected || "The selected file"}</b> is preselected: press <b>Forecast</b> at the top to light up the
-              files most likely to change with it (amber), with linked tests in green. Click any building to read its source below.
+              Each building is one file; buildings in the same folder stand together, and a longer file is a taller building.{" "}
+              {shown
+                ? <>The amber buildings are the {shown.candidates.length} files most likely to need a change when <b>{shown.seed}</b> (white)
+                  changes. The best one is <b>{shown.candidates[0]?.path}</b>.</>
+                : <><b>{selected || "The selected file"}</b> is selected: press <b>Forecast</b> at the top to light up the files most
+                  likely to change with it (amber).</>}{" "}
+              Green buildings are test files. Click any building to read its code below.
             </Plain>
           )}
           {page === "Command Deck" && (
@@ -500,16 +536,16 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   disabled={seeds.includes(selected) || seeds.length >= 5}
                   onClick={() => setSeeds([...seeds, selected])}
                 >
-                  ＋ Add owning file to scenario
+                  {seeds.includes(selected) ? "✓ In your scenario" : seeds.length >= 5 ? "Scenario is full (5 files)" : "＋ Add to Rehearse a change"}
                 </button>
               </div>
               <Plain>
-                The source of <code>{selected}</code> exactly as it was at the pinned commit. <b>Add owning file to scenario</b> adds it as
-                a changed file on <b>Rehearse a change</b> (up to five). The <b>Code MRI</b> is a cutaway of this one file: its classes and
+                The source of <code>{selected}</code> exactly as it was at the pinned commit. <b>Add to Rehearse a change</b> adds it as
+                one of the files you plan to change there (up to five). The <b>Code MRI</b> is a cutaway of this one file: its classes and
                 functions stacked like floors, so you can see how it is organised.
               </Plain>
               <button className="secondary" onClick={() => setMRI(!mri)}>
-                {mri ? "Hide Code MRI" : "Open Code MRI cutaway"}
+                {mri ? "Hide Code MRI" : "Open Code MRI (what is inside this file)"}
               </button>
               {mri && (
                 <CodeMRI
@@ -518,10 +554,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   onEntity={setEntity}
                 />
               )}
-              <p className="result-note">
-                Use the entity selector to open the pinned source for a function.
-                Change Intelligence provides separate file and symbol rankings.
-              </p>
+              <p className="v5-caption">Pick a class or function in the box below to jump to its code.</p>
               <SymbolSource
                 key={repo + selected + (changeOverlay ? graph : displayGraph).revision + entity}
                 initialEntity={entity}
@@ -625,6 +658,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   <button
                     className="secondary"
                     key={s}
+                    disabled={!!target && seeds.length === 1}
                     onClick={() => setSeeds(seeds.filter((v) => v !== s))}
                   >
                     Remove {s} ×
@@ -641,18 +675,20 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   />
                   {k}
                 </label>
+                {target && <Plain title="Replay mode">
+                  This scenario replays commit <code>{target.slice(0, 9)}</code>
+                  {(() => { const c = history.find((h) => h.revision === target); return c ? <> (“{c.subject}”)</> : null; })()}. The forecast
+                  is made from the code just before it, starting from <code>{seeds[0] || selected}</code>, one of the files it changed.
+                  Afterwards you can reveal the other files it changed and see how many were found.{" "}
+                  <button className="link" type="button" onClick={stopReplay}>Stop replaying, use the latest code</button>
+                </Plain>}
                 <button
                   className="primary"
                   disabled={busy || (!selected && !seeds.length)}
                   onClick={forecast}
                 >
-                  Save & forecast scenario
+                  {busy ? "Forecast running…" : "Save & forecast scenario"}
                 </button>
-                {target && <Plain>
-                  This scenario is a <b>replay</b> of commit <code>{target.slice(0, 9)}</code> (chosen on History timeline): the forecast is
-                  made from the code just before it, and after the forecast you can reveal which files that commit really changed, to check
-                  the prediction.
-                </Plain>}
                 <p className="result-note">
                   Nothing in the project is edited. With several seeds, each seed gets its own forecast and the lists are merged; each
                   seed's own list stays available below.
@@ -662,7 +698,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 <>
                   {run.results.length > 1 && (
                     <label className="seed-inspection">
-                      Inspect one seed's original result
+                      Show the forecast of one changed file
                       <select
                         value={activeSeed}
                         onChange={(e) => {
@@ -682,9 +718,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                         ))}
                       </select>
                       <small>
-                        The aggregate queue combines ranks. The city, source
-                        evidence and explanation below follow this selected
-                        seed.
+                        You changed several files, so there is one forecast for each. The merged list combines them; the city and the
+                        evidence below follow the file chosen here.
                       </small>
                     </label>
                   )}
@@ -726,19 +761,19 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                       className="secondary"
                       onClick={() => exportRun("json")}
                     >
-                      Export immutable run JSON
+                      Download everything (JSON)
                     </button>
                     <button
                       className="secondary"
                       onClick={() => exportRun("csv")}
                     >
-                      Export aggregate CSV
+                      Download the list (CSV, for Excel)
                     </button>
                     <button
                       className="secondary"
                       onClick={() => exportRun("html")}
                     >
-                      Export inspection report HTML
+                      Download as a web page (HTML)
                     </button>
                   </div>
                   {run.results.length > 1 && (
@@ -772,28 +807,31 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 </>
               )}
               <section className="evidence-panel">
-                <h3>Saved scenarios & parallel universes</h3>
+                <h3>Saved scenarios: open or compare</h3>
                 <Plain>
-                  Every forecast is saved. <b>Open</b> brings one back; <b>Compare</b> puts it next to the current one (“parallel
-                  universes”): a flow chart shows how each file moved between the two rankings, and two cities show both forecasts with the
+                  Every forecast is saved. <b>Open</b> brings one back; <b>Compare</b> puts it next to the current one: a flow chart shows how each file moved between the two rankings, and two cities show both forecasts with the
                   same camera. Use it to compare two models, or two ways of making the same change.
                 </Plain>
                 <p className="v5-caption">
                   Comparison uses the first seed of each forecast. Scores are only directly comparable when both use the same seed and
                   the same snapshot.
                 </p>
+                {!run && <p className="v5-caption">To compare, first run or open a forecast, then press Compare on another one.</p>}
                 {saved
                   .filter((s) => s.request.repo === repo)
                   .map((s) => (
                     <div className="saved-run" key={s.id}>
                       <span>
-                        {s.name} · {s.revision.slice(0, 8)} · {modelName(s.request.ranker)}
+                        {s.name} · {s.request.seeds.map((p) => p.split("/").pop()).join(" + ")} · {modelName(s.request.ranker)} ·{" "}
+                        {new Date(s.created * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}
+                        {s.request.target ? " · replay" : ""}{s.id === run?.id ? " · open now" : ""}
                       </span>
                       <button className="secondary" onClick={() => load(s.id)}>
                         Open
                       </button>
                       <button
                         className="secondary"
+                        disabled={!run || s.id === run.id}
                         onClick={() => load(s.id, true)}
                       >
                         Compare
@@ -845,34 +883,46 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
           )}
           {page === "Evolution Observatory" && (
             <section className="evidence-panel">
-              <EvolutionSculpture history={history} onCommit={setTarget} />
-              <h3>Temporal Rift · actual pinned Git history</h3>
+              <EvolutionSculpture history={history} onCommit={replay} />
+              <h3>Replay a past commit: was the forecast right?</h3>
               <Plain>
-                The sculpture and the list show the project's real commits over time (newest first). Picking a commit opens
-                <b> Rehearse a change</b> set to that moment: the forecast is made from the code as it was just before the commit, and you
-                can then reveal the files it really changed, a hands-on version of how the model was tested.
+                This is a time machine and a quiz for the model. Pick an old commit: the tool rewinds the code to just before it, tells the
+                model only <b>one</b> of the files that commit changed, and asks it to guess the rest. Then you reveal the real answer.
+                It is the same way the model was tested in the study.
               </Plain>
               <div className="rd-steps">
-                {[["1", "Pick a past commit", "from the list below (newest first)."], ["2", "Forecast", "Rehearse a change opens set to the code just before it; press Save & forecast."], ["3", "Reveal", "see which files the commit really changed and how many the forecast found."]].map(([n, h, d]) => (
+                {[["1", "Pick a past commit", "from the list below (newest first)."], ["2", "Forecast", "Rehearse a change opens with the code rewound and one changed file filled in; press Save & forecast."], ["3", "Reveal", "see which files the commit really changed and how many the forecast found."]].map(([n, h, d]) => (
                   <div key={n} className="rd-step"><span className="step-n">{n}</span><div><strong>{h}</strong><p>{d}</p></div></div>
                 ))}
               </div>
-              <p className="v5-caption">Main-line commits only. A commit not seen before can take a little longer, because its snapshot is built first.</p>
+              <p className="v5-caption">
+                {history.filter((h) => h.replayable).length} of the {history.length} commits listed can be replayed. A commit needs at least
+                two edited Python files (one to start from, one to guess) and must not be a merge, which only joins other commits.
+                The first replay of a commit takes a little longer, because that old version of the code is read first.
+              </p>
+              <label className="rd-check">
+                <input type="checkbox" checked={allCommits} onChange={(e) => setAllCommits(e.target.checked)} /> Also list commits that
+                cannot be replayed
+              </label>
               <ol className="commit-ribbon">
-                {history.map((h, i) => (
+                {history.filter((h) => allCommits || h.replayable).map((h) => (
                   <li key={h.revision}>
                     <button
                       className="secondary"
-                      onClick={() => {
-                        setTarget(h.revision);
-                        setPage("Impact Lab");
-                      }}
+                      disabled={!h.replayable}
+                      onClick={() => replay(h)}
                     >
                       <code>{h.revision.slice(0, 9)}</code>
                       <time>
                         {new Date(h.timestamp * 1000).toLocaleDateString()}
                       </time>
-                      <span>{h.subject}</span>
+                      <span>
+                        {h.subject}
+                        <small className="muted">
+                          {" "}· {h.changed_python_files} Python {h.changed_python_files === 1 ? "file" : "files"}
+                          {h.replayable ? `, starts from ${h.replay_seed.split("/").pop()}` : h.merge ? ", merge" : ""}
+                        </small>
+                      </span>
                     </button>
                   </li>
                 ))}
@@ -881,7 +931,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 <p>
                   Replaying commit <code>{target.slice(0, 10)}</code>.{" "}
                   <button className="secondary" onClick={() => setPage("Impact Lab")}>Open it in Rehearse ↗</button>{" "}
-                  <button className="secondary" onClick={() => setTarget("")}>Back to the latest code</button>
+                  <button className="secondary" onClick={stopReplay}>Back to the latest code</button>
                 </p>
               )}
             </section>
@@ -890,7 +940,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
             <section className="evidence-panel">
               <h3>Why is this file on the list?</h3>
               <Plain>
-                Pick a suggested file under <b>Candidate</b>. Each box below holds one kind of evidence; a highlighted box means that kind
+                You change one file; the model suggests others. Pick a suggested file under <b>Suggested file to explain</b>. Each box below holds one kind of evidence; a highlighted box means that kind
                 of evidence was found for this file. The written summary never changes the ranking; hosted providers receive file paths
                 and commit details only, never source code.
               </Plain>
@@ -903,8 +953,10 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 </p>
               ) : (
                 <>
+                  <ChangedFilePicker files={files} seed={result.seed} busy={busy} label="Show evidence for this file's forecast"
+                    onRun={(p) => forecast(null, true, true, p)} />
                   <label>
-                    <span>Candidate<Info text="A file from the forecast's ranked list. Its evidence is shown below." /></span>
+                    <span>Suggested file to explain<Info text="A file from the forecast's ranked list. Its evidence is shown below." /></span>
                     <select
                       value={selected}
                       onChange={(e) => setSelected(e.target.value)}
@@ -968,21 +1020,21 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                       value={provider}
                       onChange={(e) => setProvider(e.target.value)}
                     >
-                      <option value="local">Local deterministic</option>
-                      <option value="groq">Groq · citation selection</option>
+                      <option value="local">Local: fixed templates, nothing leaves this computer</option>
+                      <option value="groq">Groq (online AI, needs a key)</option>
                       <option value="gemini">
-                        Gemini · citation selection
+                        Gemini (online AI, needs a key)
                       </option>
                     </select>
                   </label>
                   <label>
-                    <span>Reading style<Info text="Concise: a few short sentences. Technical: names the features and numbers. Evaluator: also states the limits of the evidence." /></span>
+                    <span>Reading style<Info text="Short: a few sentences. Detailed: every past commit and measured number. Reviewer: the ranking value first, then the main evidence." /></span>
                     <select
                       value={style}
                       onChange={(e) => setStyle(e.target.value)}
                     >
                       {["concise", "technical", "evaluator"].map((s) => (
-                        <option key={s}>{s}</option>
+                        <option key={s} value={s}>{{ concise: "Short", technical: "Detailed, with the numbers", evaluator: "For a reviewer: score and main evidence" }[s]}</option>
                       ))}
                     </select>
                   </label>
@@ -1047,6 +1099,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 </p>
               ) : (
                 <>
+                  <ChangedFilePicker files={files} seed={result.seed} busy={busy} label="Find tests for this file"
+                    onRun={(p) => forecast(null, true, true, p)} />
                   <TestPlan
                     result={result}
                     selected={selected}
@@ -1072,7 +1126,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
           )}
           {page === "Settings & Provenance" && (
             <section className="evidence-panel">
-              <h3>Immutable source. Honest predictions.</h3>
+              <h3>Where the results come from</h3>
               <Plain>
                 Where every number on the explore pages comes from. The code is read at one fixed commit (the snapshot) and never run.
                 The final explainable model, with calibrated chances, is used on the <b>Predict &amp; explain</b> pages; the explore pages

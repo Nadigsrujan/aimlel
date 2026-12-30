@@ -65,8 +65,8 @@ export default function FeedbackPanel({ scenario, selected }) {
     <details className="v3-model-details" open={rows.length > 0 || undefined}>
       <summary>Outcome feedback ({rows.length})</summary>
       <p className="result-note">
-        Feedback stays on this machine, separate from the frozen evaluation labels. It is used
-        for error analysis in the Research Bench, never for training.
+        Tell the tool what really happened: was the suggested file affected, or did the forecast miss one? Your answers stay on this
+        computer and only help to study mistakes; the model does not learn from them.
       </p>
       <label className="v3-fields">
         Note (optional)

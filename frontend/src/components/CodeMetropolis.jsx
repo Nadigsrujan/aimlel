@@ -587,7 +587,7 @@ export default function CodeMetropolis({
     <section className="metropolis">
       <div className="city-toolbar">
         <div>
-          <span className="section-tag">LIVE SOURCE CARTOGRAPHY</span>
+          <span className="section-tag">ONE BUILDING = ONE FILE</span>
           <h2>
             {title || (mode === "terrain" ? "Risk Topography" : "Code Metropolis")}
           </h2>
@@ -597,14 +597,14 @@ export default function CodeMetropolis({
             className="secondary"
             onClick={() => setView(view === "3d" ? "table" : "3d")}
           >
-            {view === "3d" ? "Entity table [2]" : "3D city [1]"}
+            {view === "3d" ? "File table [2]" : "3D city [1]"}
           </button>
           <button
             className="secondary"
             aria-pressed={view === "districts"}
             onClick={() => setView("districts")}
           >
-            Directory summary [3]
+            Folder summary [3]
           </button>
           <button className="secondary" onClick={() => setFocus((v) => v + 1)}>
             Focus [F]
@@ -622,11 +622,17 @@ export default function CodeMetropolis({
         Height:{" "}
         {mode === "terrain"
           ? heightLabel
-          : "log₂ source extent"}{" "}
-        · Cyan selection / green tests / amber predictions
-        {coverage.size > 0 && " / violet observed coverage"}
-        {marks?.size > 0 && " / green added / pink changed / red removed by the patch"}
+          : "taller = longer file"}
       </p>
+      <div className="legend">
+        {scores.size > 0 && <><i className="sw" style={{ background: "#e0fcff" }} />the changed file</>}
+        <i className="sw" style={{ background: "#50d9e8" }} />the file you clicked
+        {scores.size > 0 && <><i className="sw" style={{ background: "#efab69" }} />predicted to change</>}
+        <i className="sw" style={{ background: "#65d6ad" }} />test file
+        <i className="sw" style={{ background: "#577c9c" }} />other file
+        {coverage.size > 0 && <><i className="sw" style={{ background: "#b69cff" }} />run by a test (observed)</>}
+        {marks?.size > 0 && <><i className="sw" style={{ background: "#7ee787" }} />added by the patch<i className="sw" style={{ background: "#ff7bd5" }} />changed by it<i className="sw" style={{ background: "#ff6b6b" }} />removed by it</>}
+      </div>
       {view === "3d" && supported ? (
         <CanvasBoundary onFailure={() => setView("table")}>
           <div className="city-canvas">
@@ -635,9 +641,10 @@ export default function CodeMetropolis({
               dpr={[1, 1.5]}
               camera={{ position: [65, 55, 80], fov: 48 }}
               onCreated={({ gl }) =>
-                gl.domElement.addEventListener("webglcontextlost", () =>
-                  setView("table"),
-                )
+                // Leaving the 3D view also releases its context; only a real loss needs the table.
+                gl.domElement.addEventListener("webglcontextlost", () => {
+                  if (gl.domElement.isConnected) setView("table");
+                })
               }
             >
               <Suspense fallback={null}>
@@ -661,8 +668,7 @@ export default function CodeMetropolis({
               </Suspense>
             </Canvas>
             <div className="city-watermark">
-              PINNED SOURCE / {graph.quality?.entities || graph.nodes.length}{" "}
-              ENTITIES
+              {graph.quality?.entities || graph.nodes.length} FILES, CLASSES AND FUNCTIONS
               <br />
               Drag to orbit · Scroll to zoom · Click to inspect
             </div>
@@ -730,9 +736,9 @@ export default function CodeMetropolis({
         </div>
       )}
       <p className="result-note">
-        Lines show parsed import relationships touching the selected file.{" "}
-        {graph.quality?.unresolved_edges || 0} unresolved/external edges
-        omitted.
+        The lines join the file you clicked to the files it imports, or that import it. {graph.quality?.unresolved_edges || 0} links
+        to code outside the project are left out. Keys: <kbd>1</kbd> 3D city, <kbd>2</kbd> file table, <kbd>3</kbd> folder summary,{" "}
+        <kbd>F</kbd> move the camera to the clicked file{scores.size > 0 ? "; “Replay ranked reveal” lights the predictions one by one, best first" : ""}.
       </p>
     </section>
   );

@@ -90,7 +90,7 @@ export const PAGE_INFO = {
     title: "Code city",
     lead: "The whole project as a 3D city. Each building is a file or code element, grouped into districts by folder.",
     plain: <>Drag to rotate, scroll to zoom, click a building to open its source code. Use the search box to find any file, class or function. After a forecast, predicted files light up in amber, so you can see where a change ripples to. The numbers below count files, code elements and links between them.</>,
-    steps: ["An example file is preselected. Press “Forecast <file>” at the top to light up the files likely to change with it.", "Drag, scroll and click buildings; the source of the clicked file opens below.", "Optional: “Show module risk terrain” draws each folder as a hill, and the Code MRI shows one file's classes and functions as floors."],
+    steps: ["An example file is preselected. Press “Forecast <file>” at the top to light up the files likely to change with it.", "Drag, scroll and click buildings; the source of the clicked file opens below.", "Optional: “Show risk terrain” draws each folder as a hill, and the Code MRI shows one file's classes and functions as floors."],
   },
   rehearse: {
     title: "Rehearse a change",
@@ -107,14 +107,14 @@ export const PAGE_INFO = {
   evolution: {
     title: "History timeline",
     lead: "The project's real Git history, drawn over time. Pick any past commit to see the code as it was.",
-    plain: <>Each point is a real commit. Choosing one opens Rehearse a change set to the code as it was just before that commit, so you can replay an old change and, after the forecast, reveal which files it really changed.</>,
-    steps: ["Click a commit in the list.", "On Rehearse a change, press “Save & forecast scenario”.", "Press “Reveal observed co-change” to compare the forecast with what really happened."],
+    plain: <>Each slab or point is a real commit. Choosing one opens Rehearse a change set to the code as it was just before that commit, so you can replay an old change and, after the forecast, reveal which files it really changed.</>,
+    steps: ["Click a commit in the list (only commits that can be replayed are listed).", "On Rehearse a change, press “Save & forecast scenario”.", "Press “Reveal what the commit really changed” to compare the forecast with what really happened."],
   },
   evidence: {
     title: "Evidence & AI reading",
     lead: "Every piece of evidence behind a forecast, grouped by kind, with an optional short written summary that cites its sources.",
     plain: <>After a forecast, this page lists the raw evidence for each suggested file: the import path, the past commits that changed both files, and every number the model received. “Explain with verified citations” writes a short summary with a link for each statement. The local option uses fixed templates (no AI model); Groq or Gemini, if configured, only word the evidence and never change the ranking.</>,
-    steps: ["If no forecast exists yet, press “Run a forecast for <file>”.", "Pick a suggested file under Candidate and read its evidence boxes.", "Choose a provider and style and press “Explain with verified citations”."],
+    steps: ["If no forecast exists yet, press “Run a forecast for <file>”.", "Pick a file under “Suggested file to explain” and read its evidence boxes.", "Choose a provider and style and press “Explain with verified citations”."],
   },
   tests: {
     title: "Tests to run",

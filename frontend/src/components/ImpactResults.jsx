@@ -6,6 +6,7 @@ import EvidenceSummary from "./EvidenceSummary.jsx";
 import ModelDetails from "./ModelDetails.jsx";
 import { graphView } from "../graph/view.js";
 import { Info, Plain, Term } from "./Explain.jsx";
+import { reasons } from "./Readable.jsx";
 
 const CHANNEL_WORDS = { structural: "imports", history: "past co-change", directory: "same folder", semantic: "similar code" };
 const words = (channels) => (channels || []).map((c) => CHANNEL_WORDS[c] || c).join(", ");
@@ -63,8 +64,9 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
           {result.seed ? <>Changing <code>{result.seed}</code>: the</> : "The"} file most related to it is <code>{result.candidates[0].path}</code>
           {result.candidates[0].channels?.length ? <> (linked by {words(result.candidates[0].channels)})</> : null}, out of{" "}
           {result.candidate_count} files. The list is ordered by a <Term t="Ranking value">ranking value</Term>, higher means more
-          related, not a percentage. The graph on the left draws the import links between the changed file and the suggestions. Click
-          any file to see its source and the evidence for it.
+          related, not a percentage. The graph on the left shows the changed file and the suggestions; when you
+          click a file, an arrow path appears if imports connect the two. No arrow means the link comes from history or another signal.
+          The reasons and source of the clicked file are below.
         </Plain>
       )}
       <div className="filters">
@@ -120,6 +122,7 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
               <li key={row.path}>
                 <button
                   className="link"
+                  title={reasons(row, result.seed).map((r) => r.text).join(". ")}
                   aria-pressed={selected === row.path}
                   onClick={() => setSelected(row.path)}
                 >
@@ -160,6 +163,9 @@ export default function ImpactResults({ result, selectedPath, onSelect }) {
             reading of why it was suggested, the model's inputs and how each one pushed the score, the import path from the changed
             file, and the past commits that changed both files (each links to GitHub).
           </Plain>
+          {candidate.features && result.seed && (
+            <Plain title="Why it is here">{reasons(candidate, result.seed).map((r) => r.text).join(". ")}.</Plain>
+          )}
           <p>
             Cutoff<Info text="Only code and history up to this commit were used, so the result could have been produced at that time." />:{" "}
             <code>{result.evidence_cutoff || result.graph_revision}</code>

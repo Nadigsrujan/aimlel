@@ -468,3 +468,12 @@ button.small { padding: 8px 12px; font-size: 12px; }
 
 .ds .v5-table td:first-child, .ds .v5-table td:last-child { white-space: nowrap; }
 .v5-table.compact td:last-child { white-space: nowrap; }
+
+/* explore pages: file switcher and check row */
+.rd-switch { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 8px 0 14px; }
+.rd-switch label { flex: 1 1 320px; min-width: 0; }
+.rd-check { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; }
+.rd-check input { width: auto; }
+.commit-ribbon button:disabled { opacity: .5; }
+.rd-step .step-n { flex: none; }
+.metropolis > .legend { padding: 0 24px; }

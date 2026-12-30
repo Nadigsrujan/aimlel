@@ -11,18 +11,16 @@ export default function RankedSymbols({ ranking, onSelectPath }) {
       {ranking.candidates ? (
         <>
           <p className="result-note">
-            {ranking.candidate_count} existing definitions from{" "}
-            {ranking.files_scanned}/{ranking.eligible_files} files scanned.
-            Higher positions mean the model suggests inspecting these symbols
-            sooner.
+            {ranking.candidate_count} functions, methods and classes from {ranking.files_scanned} of {ranking.eligible_files} files were
+            compared. Check the ones at the top first; click one to see what pushed it up.
           </p>
           <div className="v3-table">
             <table>
               <thead>
                 <tr>
                   <th>Rank</th>
-                  <th>Symbol</th>
-                  <th>Pinned location</th>
+                  <th>Function, method or class</th>
+                  <th>Where it is</th>
                 </tr>
               </thead>
               <tbody>
@@ -53,7 +51,7 @@ export default function RankedSymbols({ ranking, onSelectPath }) {
                 type="button"
                 onClick={() => onSelectPath(active.path, active.symbol)}
               >
-                Open pinned symbol source
+                Open its code
               </button>
               <ModelDetails candidate={active} model={ranking} />
             </>

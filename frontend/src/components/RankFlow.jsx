@@ -1,4 +1,6 @@
 import React from "react";
+import { Plain } from "./Explain.jsx";
+import { modelName } from "../labels.js";
 export default function RankFlow({ left, right, onSelect }) {
   const a = left.results[0],
     b = right.results[0],
@@ -17,15 +19,18 @@ export default function RankFlow({ left, right, onSelect }) {
   const same = a.graph_revision === b.graph_revision && a.seed === b.seed;
   return (
     <section className="rank-flow">
-      <h4>Measured rank-flow · saved forecast comparison</h4>
-      <p className="result-note">
-        {same
-          ? "Same snapshot and inspected seed."
-          : "Different seed or snapshot — descriptive comparison only."}{" "}
-        First seed in each saved run: {a.seed} / {b.seed}. Union of each run’s
-        first ten targets; labels retain actual cached ranks. Line position
-        orders the displayed subset, not a probability.
-      </p>
+      <h4>How each file moved between the two forecasts</h4>
+      <Plain>
+        <b>Left:</b> the open forecast, “{left.name}” ({modelName(left.request.ranker)}, starting from <code>{a.seed}</code>).{" "}
+        <b>Right:</b> the one you compare with, “{right.name}” ({modelName(right.request.ranker)}, starting from <code>{b.seed}</code>).
+        Each line is one file and the number is its rank. Flat lines mean both forecasts agree; steep lines mean they disagree. Every file
+        in either top 10 is drawn.{" "}
+        {!same && "These two start from a different file or code version, so differences are expected."}
+      </Plain>
+      <div className="legend">
+        <i className="sw" style={{ background: "#65d6ad" }} />same rank or higher on the right
+        <i className="sw" style={{ background: "#b69cff" }} />lower on the right
+      </div>
       <svg
         viewBox={`0 0 850 ${height}`}
         role="img"

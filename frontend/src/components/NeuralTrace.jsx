@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { api } from "../api/client.js";
+import { Plain } from "./Explain.jsx";
 
 export default function NeuralTrace({ repo, revision, seed, candidate }) {
   const [result, setResult] = useState(null);
@@ -41,10 +42,7 @@ export default function NeuralTrace({ repo, revision, seed, candidate }) {
   return (
     <details className="v3-model-details">
       <summary>Neural Inference Observatory</summary>
-      <p>
-        Read intermediate tensors from the frozen GraphSAGE checkpoint at
-        this revision.
-      </p>
+      <p className="v5-caption">Runs the Stage 1 graph network once on this pair of files and shows the numbers inside it.</p>
       <button type="button" onClick={trace} disabled={loading}>
         {loading ? "Computing trace…" : "Inspect GraphSAGE forward pass"}
       </button>
@@ -55,6 +53,12 @@ export default function NeuralTrace({ repo, revision, seed, candidate }) {
       )}
       {active && (
         <>
+          <Plain>
+            The network turns every file into a list of numbers. At each layer, a file mixes in the numbers of its neighbours (files it
+            imports or changed with), so files with similar surroundings end up with similar numbers. The table shows the first eight
+            numbers for the changed file and for the suggested one; single numbers have no meaning on their own. In the dot picture
+            below, <b>dots close together</b> are files the network sees as similar.
+          </Plain>
           <p className="result-note">
             GraphSAGE ranking value {result.score.toFixed(5)} ·{" "}
             {result.aggregation} ·{" "}
@@ -89,11 +93,11 @@ export default function NeuralTrace({ repo, revision, seed, candidate }) {
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">Seed</th>
+                  <th scope="row">Changed file</th>
                   <td>{active.seed.map((n) => n.toFixed(3)).join(", ")}</td>
                 </tr>
                 <tr>
-                  <th scope="row">Candidate</th>
+                  <th scope="row">Suggested file</th>
                   <td>
                     {active.candidate.map((n) => n.toFixed(3)).join(", ")}
                   </td>
@@ -101,21 +105,20 @@ export default function NeuralTrace({ repo, revision, seed, candidate }) {
               </tbody>
             </table>
           </div>
-          <p>Incoming neighbors by relation</p>
+          <p>How many neighbours each file received information from, by kind of link</p>
           <ul>
             {result.incoming_neighbors
               .filter((row) => row.seed_incoming || row.candidate_incoming)
               .map((row) => (
                 <li key={row.relation}>
-                  {row.relation} · {row.seed_incoming} seed,{" "}
-                  {row.candidate_incoming} candidate
+                  {row.relation.replaceAll("_", " ").toLowerCase()} · {row.seed_incoming} for the changed file,{" "}
+                  {row.candidate_incoming} for the suggested file
                 </li>
               ))}
           </ul>
-          <h4>File representation projection</h4>
+          <h4>All files as the network sees them</h4>
           <p className="result-note">
-            PCA displays two dimensions from the final tensor. Distances are
-            approximate in this view.
+            The long lists of numbers squeezed into two dimensions (PCA), so distances are only approximate. Click a dot to name it.
           </p>
           <svg
             className="v3-projection"

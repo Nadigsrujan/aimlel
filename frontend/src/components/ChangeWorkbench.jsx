@@ -44,8 +44,8 @@ function Comparison({ rows, other, heading, selected, choose }) {
       <table>
         <thead>
           <tr>
-            <th>Candidate file</th>
-            <th>Change-aware rank</th>
+            <th>Suggested file</th>
+            <th>Rank here (knows the edit)</th>
             <th>{heading}</th>
           </tr>
         </thead>
@@ -63,7 +63,7 @@ function Comparison({ rows, other, heading, selected, choose }) {
                 </button>
               </th>
               <td>{i + 1}</td>
-              <td>{index.get(row.path) ?? "Outside shown ranks"}</td>
+              <td>{index.get(row.path) ?? "not in its list"}</td>
             </tr>
           ))}
         </tbody>
@@ -314,7 +314,7 @@ export default function ChangeWorkbench({
 
   return (
     <section className="analysis-panel v3-panel">
-      <h3>Change Intelligence</h3>
+      <h3>Describe the edit, see where it lands</h3>
       <Plain>
         Describe a planned change and see where it lands, down to single functions. An example is filled in:{" "}
         <b>{readable(operation)}</b> on <code>{symbol || symbols[0]?.qualified_name || "a function"}</code> in <code>{path || "a file"}</code>.
@@ -324,6 +324,13 @@ export default function ChangeWorkbench({
         beat the plain ranker on files, so each result is shown next to the plain ranker's rank for comparison. Its function-level
         ranking did beat static analysis on the development projects (21.9% against 11.0%).
       </Plain>
+      <div className="rd-steps">
+        {[["1", "Inspect proposed change", "What kind of edit is it, and which function does it touch? No prediction yet."],
+          ["2", "Trace static relationships", "Who calls or uses that function? Follows real links in the code only."],
+          ["3", "Forecast change", "The model's ranked files, functions and tests, including links the code does not show."]].map(([n, h, d]) => (
+          <div key={n} className="rd-step"><span className="step-n">{n}</span><div><strong>{h}</strong><p>{d}</p></div></div>
+        ))}
+      </div>
       <DemoGuide
         state={{
           mode,
@@ -367,10 +374,10 @@ export default function ChangeWorkbench({
               setInput("");
             }}
           >
-            <option value="hypothesis">Hypothetical operation</option>
-            <option value="intent">Change intent</option>
-            <option value="patch">Unified patch</option>
-            <option value="source">Replacement file source</option>
+            <option value="hypothesis">Pick a function and a kind of edit (easiest)</option>
+            <option value="intent">Describe it in one sentence</option>
+            <option value="patch">Paste a patch (git diff)</option>
+            <option value="source">Paste the whole new file</option>
           </select>
         </label>
         {(mode === "hypothesis" || mode === "source") && (
@@ -437,18 +444,28 @@ export default function ChangeWorkbench({
             />
           </label>
         )}
+        {mode !== "hypothesis" && <Plain>
+          {mode === "intent"
+            ? <>Write one sentence and <b>name the function or class</b> as it appears in the code (for example “rename register_blueprint”).
+              The tool matches your words to names in the code; it does not understand free text like a chatbot. Press
+              <b> Inspect</b> to see which function it picked; if it is the wrong one, choose another from the list of matches.</>
+            : mode === "patch"
+              ? <>Paste the output of <code>git diff</code>. The change is compared with the code to find the exact functions edited, so this is
+                the most precise option. Nothing on disk is changed.</>
+              : <>Pick a file and paste its complete new version. The tool compares it with the current one to find what changed.</>}
+        </Plain>}
         <label>
-          <span>Compare a feature intervention<Info k="Feature intervention" /></span>{" "}
+          <span>What if the model could not see…<Info k="Feature intervention" /></span>{" "}
           <select
             value={mask}
             onChange={(event) => setMask(event.target.value)}
           >
-            <option value="none">Compare models only</option>
-            <option value="history">Set history inputs to zero</option>
+            <option value="none">Nothing hidden (normal forecast)</option>
+            <option value="history">Hide the project history</option>
             <option value="relationships">
-              Set symbol relationship inputs to zero
+              Hide who calls whom
             </option>
-            <option value="change">Set change context inputs to zero</option>
+            <option value="change">Hide what kind of edit it is</option>
           </select>
         </label>
         <div className="v3-actions">
@@ -518,7 +535,8 @@ export default function ChangeWorkbench({
             code comparison is. Line numbers show where the code was before and after.
           </Plain>
           <p className="result-note">
-            <code>{preview.revision.slice(0, 12)}</code> · Source preview only
+            Read from code version <code>{preview.revision.slice(0, 9)}</code>. “Inferred” means the tool took your word for the edit;
+            “observed” means it saw the edit in your patch.
           </p>
           {preview.events.length ? (
             <ul>
@@ -536,11 +554,11 @@ export default function ChangeWorkbench({
               ))}
             </ul>
           ) : (
-            <p>No matching symbol or source change was found.</p>
+            <p>No function or class matching this change was found. Name it exactly as in the code, or pick it from the lists above.</p>
           )}
           {!!preview.matches?.length && (
             <details>
-              <summary>Other lexical matches</summary>
+              <summary>Not the right one? Other names that match your words</summary>
               <ul>
                 {preview.matches.map((row, i) => (
                   <li key={row.path + row.symbol + i}>
@@ -570,8 +588,8 @@ export default function ChangeWorkbench({
             files that only change together by habit; the learned ranking adds those.
           </Plain>
           <p className="result-note">
-            {propagation.files_scanned} of {propagation.eligible_files} files
-            scanned. Paths are resolved source relationships.
+            {propagation.files_scanned} of {propagation.eligible_files} files read. Each box is a function or class; an arrow means one uses the
+            other. The number after “d” is how many steps it is from the change.
           </p>
           <div className="v3-actions">
             <button
@@ -605,13 +623,13 @@ export default function ChangeWorkbench({
             </label>
           </div>
           <fieldset className="v3-layers">
-            <legend>Evidence layers</legend>
+            <legend>Show in the diagram</legend>
             {[
-              ["static", "Static links (resolved source)"],
-              ["model", "Model ranking (prediction)", !result],
+              ["static", "Links in the code"],
+              ["model", "Files the model suggests (after a forecast)", !result],
               [
                 "observed",
-                "Observed coverage (matching run)",
+                "Code the tests really ran (after a Docker run)",
                 plan?.runtime.state !== "attached",
               ],
             ].map(([key, text, disabled]) => (
@@ -659,30 +677,32 @@ export default function ChangeWorkbench({
           </ul>
           {!propagation.edges.length && (
             <p>
-              No proven incoming symbol links were resolved within this scan.
+              Nothing in the project was found that directly calls or uses this function by name, so there is nothing to draw. That is
+              common for constructors and for methods called on an object, because Python only decides those calls while running. Use
+              <b> Forecast change</b> for those, or try a plain function such as <code>_called_with_wrong_args</code> in
+              <code> src/flask/cli.py</code> (Flask) to see a full diagram.
             </p>
           )}
         </>
       )}
       {result && (
         <>
-          <h4>Learned file rankings</h4>
+          <h4>Files likely to need a change</h4>
           <Plain>
             Files ranked by the change-aware model, best first. The last column gives the same file's rank from the plain ranker that
             only knows the changed file, not the kind of edit; when the two agree, you can be more confident. Click a file to see its
             score, its model inputs and the functions inside it.
           </Plain>
           <p>
-            {result.candidate_count} eligible files · {result.model.status} ·{" "}
-            <code>{result.model.feature_schema}</code>
+            {result.candidate_count} files were compared<Info text={"Model: " + result.model.status + ", inputs " + result.model.feature_schema} />
           </p>
           <button type="button" onClick={() => onOverlay(result)}>
-            Show forecast in Code Metropolis
+            Show this forecast in the code city
           </button>
           <Comparison
             rows={result.candidates}
             other={result.baseline}
-            heading="Seed-only baseline rank"
+            heading="Rank from the plain ranker (knows only the file)"
             selected={candidate}
             choose={setCandidate}
           />
@@ -716,7 +736,7 @@ export default function ChangeWorkbench({
                 <Comparison
                   rows={result.candidates}
                   other={reference.candidates}
-                  heading="Earlier proposal rank"
+                  heading="Rank for the earlier change"
                   selected={candidate}
                   choose={setCandidate}
                 />
@@ -724,20 +744,20 @@ export default function ChangeWorkbench({
             )}
           {!!result.intervention && (
             <>
-              <h4>Feature intervention<Info k="Feature intervention" /></h4>
+              <h4>With those inputs hidden<Info k="Feature intervention" /></h4>
               <p className="result-note">
-                True inference with selected inputs set to zero. The original
-                training and weights still apply.
+                The model ranked the files again without the information you chose to hide. Files that drop a lot depended on it; files
+                that stay put are supported by other evidence.
               </p>
               <Comparison
                 rows={result.candidates}
                 other={result.intervention.candidates}
-                heading="Intervened rank"
+                heading="Rank with those inputs removed"
                 selected={candidate}
                 choose={setCandidate}
               />
               <p className="result-note">
-                Entered the shown results:{" "}
+                New in the list when it is hidden:{" "}
                 {result.intervention.candidates
                   .filter(
                     (row) =>
@@ -750,22 +770,22 @@ export default function ChangeWorkbench({
           )}
           {selected && (
             <p className="result-note">
-              Raw score {selected.score.toFixed(5)}
+              <b>{selected.path}</b> · ranking value {selected.score.toFixed(2)}
               {selected.calibrated_probability !== undefined && result.calibration && (
                 <>
                   {" "}
                   · <abbr title={result.calibration.target + ". " + result.calibration.source + "."}>
-                    Calibrated co-edit chance
+                    chance of changing too
                   </abbr>{" "}
                   {(100 * selected.calibrated_probability).toFixed(0)}%
                 </>
               )}{" "}
-              · Earlier shared commits{" "}
+              · past commits that changed both:{" "}
               {selected.evidence.past_commits.length}
               {selected.temporal && (
                 <>
                   {" "}
-                  · Time-decayed co-change{" "}
+                  · same, but recent commits count more:{" "}
                   {selected.temporal.decayed_cochange.toFixed(3)}
                 </>
               )}{" "}
@@ -773,7 +793,7 @@ export default function ChangeWorkbench({
                 type="button"
                 onClick={() => onSelectPath(selected.path, "", result)}
               >
-                Open pinned source
+                Open its code
               </button>
             </p>
           )}
@@ -829,7 +849,8 @@ export default function ChangeWorkbench({
             Inspection plan<Info k="Inspection plan" />
           </h4>
           <p className="result-note" role="status">
-            Runtime evidence: {plan.runtime.reason}
+            A summary of everything above as a file you can attach to a review: the change, the files to check and the tests to run.
+            Real test results: {plan.runtime.reason}
           </p>
           <div className="v3-actions">
             <button
@@ -839,19 +860,19 @@ export default function ChangeWorkbench({
                 setExported(true);
               }}
             >
-              Export Markdown inspection plan
+              Download plan (Markdown)
             </button>
             <button
               type="button"
               onClick={() => download(toHtml(plan), "html", "text/html")}
             >
-              Export HTML inspection plan
+              Download plan (web page)
             </button>
             <button
               type="button"
               onClick={() => download(toJson(plan), "json", "application/json")}
             >
-              Export inspection plan JSON
+              Download plan (JSON)
             </button>
           </div>
         </>

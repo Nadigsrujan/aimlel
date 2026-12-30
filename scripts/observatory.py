@@ -195,22 +195,28 @@ def install(core):
             "log",
             "--first-parent",
             "--no-renames",
-            "-60",
-            "--format=%x00%H%x09%ct%x09%s",
+            "-400",
+            "--format=%x00%H%x09%ct%x09%P%x09%s",
+            "--raw",
             "--numstat",
             row["revision"],
         ).decode("utf-8", "replace")
-        output = []
+        output, replayable = [], 0
         for chunk in raw.split("\0"):
             lines = chunk.strip().splitlines()
             if not lines:
                 continue
-            head = lines[0].split("\t", 2)
-            if len(head) != 3:
+            head = lines[0].split("\t", 3)
+            if len(head) != 4:
                 continue
             added = deleted = files = 0
+            modified, churn = set(), {}
             for line in lines[1:]:
                 parts = line.split("\t", 2)
+                if line.startswith(":"):
+                    if len(parts) == 2 and parts[0].endswith(" M"):
+                        modified.add(parts[1])
+                    continue
                 if (
                     len(parts) == 3
                     and parts[0].isdigit()
@@ -220,11 +226,29 @@ def install(core):
                     added += int(parts[0])
                     deleted += int(parts[1])
                     files += 1
+                    churn[parts[2]] = int(parts[0]) + int(parts[1])
+            # A replay needs one parent, a file to start from and another to find.
+            starts = sorted(
+                (path for path in churn if path in modified),
+                key=lambda path: (
+                    bool(re.search(r"(^|/)(tests?|docs|examples)/", path)),
+                    -churn[path],
+                    path,
+                ),
+            )
+            can_replay = len(head[2].split()) == 1 and len(starts) >= 2
+            # Newest 60 commits, then only older ones that can be replayed.
+            if len(output) >= 60 and (not can_replay or replayable >= 25):
+                continue
+            replayable += can_replay
             output.append(
                 {
                     "revision": head[0],
                     "timestamp": int(head[1]),
-                    "subject": head[2],
+                    "subject": head[3],
+                    "merge": len(head[2].split()) > 1,
+                    "replayable": can_replay,
+                    "replay_seed": starts[0] if can_replay else None,
                     "added_lines": added,
                     "deleted_lines": deleted,
                     "changed_python_files": files,

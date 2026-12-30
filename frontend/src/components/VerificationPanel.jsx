@@ -232,7 +232,7 @@ export default function VerificationPanel({
         plan from measured coverage and durations.
       </p>
       {ready && !ready.available && (
-        <p role="status">Execution unavailable. {ready.reason}.</p>
+        <p role="status">Not set up on this computer, so tests cannot be run here. Everything else on this page works without it. To enable it, a reviewed Docker image is needed ({ready.reason}).</p>
       )}
       {ready?.available && (
         <fieldset disabled={active || submitting} className="v3-fields">
