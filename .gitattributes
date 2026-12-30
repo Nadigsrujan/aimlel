@@ -19,3 +19,5 @@ scripts/v4/*.py text eol=lf
 artifacts/v4/*.json text eol=lf
 *.cmd text eol=crlf
 *.sh text eol=lf
+# Frozen model files are checked by SHA-256: never change their line endings.
+artifacts/models/v5/* -text

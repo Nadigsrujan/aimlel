@@ -25,6 +25,9 @@ data/external/**
 
 # Artifacts, models & encoder caches
 artifacts/models/**
+# The frozen final models are small and the app needs them, so they are shared.
+!artifacts/models/v5/
+!artifacts/models/v5/**
 artifacts/encoders/**
 artifacts/jobs/**
 
