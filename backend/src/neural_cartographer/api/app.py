@@ -136,7 +136,10 @@ def models():
 @app.get("/", response_class=HTMLResponse)
 def index():
     if (FRONTEND_DIST / "index.html").is_file():
-        return FileResponse(FRONTEND_DIST / "index.html")
+        # Always ask for the newest page, so a browser never keeps running an older version.
+        return FileResponse(
+            FRONTEND_DIST / "index.html", headers={"Cache-Control": "no-cache"}
+        )
     return '<h1>Neural Cartographer</h1><p>Build the frontend with <code>cd frontend &amp;&amp; npm ci &amp;&amp; npm run build</code>, then restart the server.</p><a href="/docs">API documentation</a>'
 
 

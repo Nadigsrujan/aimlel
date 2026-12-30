@@ -172,6 +172,79 @@ export function TestPlan({ result, onSelect, selected, testCount }) {
   );
 }
 
+/** One ranked list for a run: the merged list for several changed files, else the single forecast. */
+const runList = (run) => (run.results.length > 1 ? run.aggregate : run.results[0].candidates).filter((r) => !run.request.seeds.includes(r.path));
+/** The row and changed file that support a path best. */
+function support(run, path) {
+  let best = null;
+  for (const res of run.results) {
+    const i = res.candidates.findIndex((c) => c.path === path);
+    if (i >= 0 && (!best || i < best.i)) best = { i, row: res.candidates[i], seed: res.seed };
+  }
+  return best;
+}
+const names = (paths) => paths.map(base).join(", ");
+
+/** The whole answer of a practice run in one glance: files to check, why, and tests to run. */
+export function RehearseAnswer({ run }) {
+  const all = runList(run).map((r) => r.path);
+  const files = all.filter((p) => !isTest(p)).slice(0, 5);
+  const tests = all.filter(isTest).slice(0, 3);
+  const seeds = run.request.seeds;
+  const item = (p, i) => {
+    const s = support(run, p);
+    return (
+      <li key={p}>
+        <div className="rd-test-head"><span className="rd-rank">{i + 1}</span><code>{p}</code></div>
+        <p className="rd-because">Why: {s ? reasons(s.row, s.seed).filter((r) => r.kind !== "recent").slice(0, 2).map((r) => r.text).join(". ") || "weak signals only" : "linked in the forecast"}.</p>
+      </li>
+    );
+  };
+  return (
+    <div className="rd-rehearse">
+      <Plain title="Answer">
+        If you change <b>{seeds.map(base).join(" and ")}</b>, look at <b>{names(files.slice(0, 3))}</b> next
+        {tests.length ? <>, and run <b>{names(tests.slice(0, 2))}</b> afterwards</> : null}. In this project&#39;s past, these are the files
+        most tied to your change.
+      </Plain>
+      <div className="rd-two">
+        <div>
+          <h4>Files to check, most likely first</h4>
+          {files.length ? <ol className="rd-test-list">{files.map(item)}</ol> : <p>No other source file stands out.</p>}
+        </div>
+        <div>
+          <h4>Tests to run after the change</h4>
+          {tests.length ? <ol className="rd-test-list">{tests.map(item)}</ol> : <p>No test file stands out.</p>}
+        </div>
+      </div>
+      <p className="v5-caption">
+        This is a list of places to look, not a promise that they will break. The order comes from past commits and imports.
+      </p>
+    </div>
+  );
+}
+
+/** Two runs compared in words. */
+export function CompareAnswer({ left, right }) {
+  const a = runList(left).slice(0, 5).map((r) => r.path), b = runList(right).slice(0, 5).map((r) => r.path);
+  const both = a.filter((p) => b.includes(p));
+  const list = (paths) => (paths.length ? <ul>{paths.map((p) => <li key={p}><code>{p}</code></li>)}</ul> : <p>None</p>);
+  return (
+    <div>
+      <Plain title="Comparison">
+        Of the top 5 files in each run, <b>{both.length}</b> {both.length === 1 ? "is" : "are"} the same.{" "}
+        {both.length >= 4 ? "The two runs point to nearly the same places." : both.length >= 2 ? "They partly overlap." : "They point to mostly different places."}
+        {left.results[0].graph_revision !== right.results[0].graph_revision && " They read different versions of the code, so compare them loosely."}
+      </Plain>
+      <div className="rd-three">
+        <div><h4>Only in the open run ({names(left.request.seeds)})</h4>{list(a.filter((p) => !b.includes(p)))}</div>
+        <div><h4>In both</h4>{list(both)}</div>
+        <div><h4>Only in the other run ({names(right.request.seeds)})</h4>{list(b.filter((p) => !a.includes(p)))}</div>
+      </div>
+    </div>
+  );
+}
+
 /** Multi-seed merged list as a readable table. */
 export function MergedTable({ run, k, onPick }) {
   const rows = run.aggregate.slice(0, k);
@@ -182,7 +255,7 @@ export function MergedTable({ run, k, onPick }) {
         <tr>
           <th>#</th>
           <th>File</th>
-          <th>Rank in each seed's list<Info text="Where this file appeared in the separate forecast for each changed file. A dash means it was not in that list." /></th>
+          <th>Place in each list<Info text="Where this file appeared in the separate forecast for each changed file. A dash means it was not in that list." /></th>
           <th>Combined<Info text="Reciprocal rank fusion: each list adds 1 / (60 + rank). Files ranked high in any list, or present in several lists, come first." /></th>
         </tr>
       </thead>

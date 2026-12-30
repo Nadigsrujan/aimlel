@@ -94,9 +94,9 @@ export const PAGE_INFO = {
   },
   rehearse: {
     title: "Rehearse a change",
-    lead: "Try out a change scenario with one or more seed files, compare ranking models, and save scenarios side by side.",
-    plain: <>A sandbox for “what if I change these files?”. You can pick several seeds, choose which model ranks the results, and save the scenario to compare with another (for example, two ways of implementing the same feature). Scores here are ranking values, not chances.</>,
-    steps: ["The selected example file is the seed. To use several, press “Use changed files as seeds” on a diff, or add files from Code city.", "Press “Save & forecast scenario”.", "Click files in the list or graph to see their evidence; reopen or compare saved scenarios at the bottom."],
+    lead: "“If I edit this file, what else will I probably have to touch?” Pick the file, get a short list.",
+    plain: <>Files in a project depend on each other, so one edit often forces others. Before you start, name the file you plan to edit. The tool looks at which files changed together with it in the past and which ones import it, and tells you <b>which files to check</b> and <b>which tests to run</b>. It is only a practice run: no code is touched.</>,
+    steps: ["Step 1 already holds an example file. Keep it, or choose others.", "Press “Show what else may need changes”.", "Read step 2: files to check on the left, tests to run on the right, each with the reason. You can stop there; the closed sections below are extra."],
   },
   intel: {
     title: "Change intelligence",
@@ -108,19 +108,19 @@ export const PAGE_INFO = {
     title: "History timeline",
     lead: "The project's real Git history, drawn over time. Pick any past commit to see the code as it was.",
     plain: <>Each slab or point is a real commit. Choosing one opens Rehearse a change set to the code as it was just before that commit, so you can replay an old change and, after the forecast, reveal which files it really changed.</>,
-    steps: ["Click a commit in the list (only commits that can be replayed are listed).", "On Rehearse a change, press “Save & forecast scenario”.", "Press “Reveal what the commit really changed” to compare the forecast with what really happened."],
+    steps: ["Click a commit in the list (only commits that can be replayed are listed).", "On Rehearse a change, press “Show what else may need changes”.", "Press “Reveal what the commit really changed” to compare the forecast with what really happened."],
   },
   evidence: {
     title: "Evidence & AI reading",
     lead: "Every piece of evidence behind a forecast, grouped by kind, with an optional short written summary that cites its sources.",
     plain: <>After a forecast, this page lists the raw evidence for each suggested file: the import path, the past commits that changed both files, and every number the model received. “Explain with verified citations” writes a short summary with a link for each statement. The local option uses fixed templates (no AI model); Groq or Gemini, if configured, only word the evidence and never change the ranking.</>,
-    steps: ["If no forecast exists yet, press “Run a forecast for <file>”.", "Pick a file under “Suggested file to explain” and read its evidence boxes.", "Choose a provider and style and press “Explain with verified citations”."],
+    steps: ["An example is already loaded. To use another file, choose it under “File you are changing”.", "Pick a file under “Suggested file to explain” and read its evidence boxes.", "Choose a provider and style and press “Explain with verified citations”."],
   },
   tests: {
     title: "Tests to run",
     lead: "Answers one question: after changing this file, which test files should I run first?",
     plain: <>When you change a file, some tests are far more likely than others to catch a mistake. This page finds the test files tied to your file, either because they changed together in the past or because they reach it through imports, and puts them in order: <b>Run first</b>, <b>Then run</b>, <b>If time allows</b>. Each test shows the reasons in words, and a ready <code>pytest</code> command runs them. Nothing is executed here; you run the command yourself.</>,
-    steps: ["Flask's blueprints.py is preselected; press “Find tests for …” (or pick another file in Code city first).", "Read the answer box and the ordered list; each test lists why it was chosen.", "Copy the pytest command and run it in the project.", "Optional: the map shows which tests import which source files."],
+    steps: ["The answer for an example file is already shown (for Flask: blueprints.py). To use another file, choose it under “File you are changing” and press “Find tests for this file”.", "Read the answer box and the ordered list; each test lists why it was chosen.", "Copy the pytest command and run it in the project.", "Optional: the map shows which tests import which source files."],
   },
   quick: {
     title: "Quick impact search",

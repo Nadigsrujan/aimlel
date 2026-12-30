@@ -13,7 +13,7 @@ import {
 import SymbolSource from "./SymbolSource.jsx";
 import ImpactResults from "./ImpactResults.jsx";
 import ChangeWorkbench from "./ChangeWorkbench.jsx";
-import { TestPlan, MergedTable, OutcomeView, ImportChain, CommitLinks, PushBars, reasons, isTest, FEATURE_WORDS } from "./Readable.jsx";
+import { TestPlan, MergedTable, RehearseAnswer, CompareAnswer, OutcomeView, ImportChain, CommitLinks, PushBars, reasons, isTest, FEATURE_WORDS } from "./Readable.jsx";
 import { GoLink, Info, Plain, Term } from "./Explain.jsx";
 import { demoDefaults, samplePatch } from "../demo.js";
 
@@ -182,6 +182,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
   function replay(commit) {
     setTarget(commit.revision);
     setSeeds([commit.replay_seed]);
+    setRun(null);
+    setComparison(null);
     setSelected(commit.replay_seed);
     setName("Replay of " + commit.revision.slice(0, 9));
     setPage("Impact Lab");
@@ -273,7 +275,31 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
     entities: graph?.nodes,
   };
   const files = (displayGraph?.nodes || []).filter((n) => n.kind === "file").map((n) => n.path).sort();
+  const planned = seeds.length ? seeds : [selected].filter(Boolean);
+  const sameFiles = !run || (run.request.seeds.join("|") === planned.join("|") && (run.request.target || "") === target);
   const stale = !!result && result.graph_revision !== graph?.revision;
+  // An old message must not follow the user to another tab.
+  useEffect(() => { setError(""); }, [page]);
+  // These tabs open with the ready example already worked out: reuse the saved run for it, or make it once.
+  const autoLoaded = useRef("");
+  useEffect(() => {
+    const wanted = ["Impact Lab", "Evidence & Explainability", "Test Constellation"].includes(page);
+    if (!wanted || !graph || graph.repo !== repo || !selected || run || busy || target || seeds.length || autoLoaded.current === repo) return;
+    autoLoaded.current = repo;
+    const id = generation.current;
+    (async () => {
+      const list = await api("/api/v1/observatory/runs").catch(() => []);
+      const match = list.find((s) => s.request.repo === repo && !s.request.target && s.request.ranker === ranker &&
+        s.revision === graph.revision && s.request.seeds.length === 1 && s.request.seeds[0] === selected);
+      const value = match && (await api("/api/v1/observatory/runs/" + match.id).catch(() => null));
+      if (id !== generation.current) return;
+      if (!value) return forecast(null, true, true);
+      setSeeds(value.request.seeds);
+      setRun(value);
+      setActiveSeed(0);
+      setSelected(value.results[0].candidates[0]?.path || selected);
+    })();
+  }, [page, graph, selected, run, busy, target, seeds, repo, ranker]);
   async function explain() {
     const id = ++readingRequest.current;
     setError("");
@@ -358,6 +384,20 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
     a.click();
     URL.revokeObjectURL(url);
   }
+  const rankerPicker = (
+            <label>
+              <span>Ranking model<Info text="Which model orders the files on these explore pages. The default, LambdaMART on 7 features, won the frozen Stage 2 study (54.9% Recall@5 against 49.1% for the best rule). The others are earlier or simpler methods, kept for comparison. Scores here are ranking values, not chances; the final explainable model with calibrated chances is on Predict impact." /></span>
+              <select
+                value={ranker}
+                onChange={(e) => setRanker(e.target.value)}
+              >
+                {models.map((m) => (
+                  <option key={m} value={m}>{modelName(m)}</option>
+                ))}
+              </select>
+            </label>
+  );
+  const inCity = ["Command Deck", "Code Metropolis"].includes(page);
   return (
     <div className="observatory">
       {!controlled && <nav className="observatory-tabs" aria-label="Observatory sections">
@@ -397,7 +437,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
       </div>}
       {graph && (
         <>
-          <div className="command-rail">
+          {inCity && <div className="command-rail">
             <label>
               <span>Search files, classes, functions <kbd>/</kbd><Info text="Finds any file, class or function in the code as it was at the pinned commit. Picking a result opens it in the code city. Press / to jump here." /></span>
               <input
@@ -407,17 +447,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 placeholder="Find an actual entity…"
               />
             </label>
-            <label>
-              <span>Ranking model<Info text="Which model orders the files on these explore pages. The default, LambdaMART on 7 features, won the frozen Stage 2 study (54.9% Recall@5 against 49.1% for the best rule). The others are earlier or simpler methods, kept for comparison. Scores here are ranking values, not chances; the final explainable model with calibrated chances is on Predict impact." /></span>
-              <select
-                value={ranker}
-                onChange={(e) => setRanker(e.target.value)}
-              >
-                {models.map((m) => (
-                  <option key={m} value={m}>{modelName(m)}</option>
-                ))}
-              </select>
-            </label>
+            {rankerPicker}
             <button
               className="primary"
               disabled={busy || !selected}
@@ -425,8 +455,8 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
             >
               {busy ? "Forecast running…" : `Forecast ${selected ? selected.split("/").pop() : "selected file"} ↗`}
             </button>
-          </div>
-          {!!query && (
+          </div>}
+          {inCity && !!query && (
             <div className="search-results">
               {visible.length ? (
                 visible.map((n) => (
@@ -594,26 +624,62 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
           {page === "Impact Lab" && (
             <>
               <section className="analysis-panel">
-                <h3>Rehearse a change</h3>
+                <h3><span className="rd-num">1</span> Which files are you planning to change?</h3>
                 <Plain>
-                  A safe “what if”: nothing in the project is edited. A sample diff for <code>{selected}</code> is filled in below. Press
-                  <b> Use changed files as seeds</b> to take the changed files from it (or keep the selected file), name the scenario and
-                  press <b>Save &amp; forecast scenario</b>. With several seeds, the lists of each seed are merged with
-                  <Term t="Reciprocal rank fusion"> reciprocal rank fusion</Term>: a file ranked high for any seed rises to the top. Saved
-                  scenarios can be reopened and compared side by side below.
+                  Think of this as a practice run. You say “I am going to edit this file”, and the tool answers “then you will probably
+                  have to touch these files too”. Nothing in the project is really edited.
                 </Plain>
-                <label>
-                  <span>Optional unified diff · preview only<Info text="Paste the output of git diff. Only the file names are used, to pick the seeds; the code itself is not changed or run." /></span>
-                  <textarea
-                    rows="4"
-                    value={diff}
-                    onChange={(e) => setDiff(e.target.value)}
-                    placeholder="Paste a unified diff to select changed file seeds"
-                  />
-                </label>
+                <div className="rd-chips">
+                  {planned.map((s) => (
+                    <span className="rd-chip" key={s}>
+                      <code>{s}</code>
+                      {!target && planned.length > 1 && <button type="button" aria-label={"Remove " + s} title="Remove" onClick={() => setSeeds(planned.filter((v) => v !== s))}>×</button>}
+                    </span>
+                  ))}
+                </div>
+                {!target && planned.length < 5 && <div className="rd-switch">
+                  <label>
+                    <span>{planned.length > 1 ? "Add another file" : "Change it, or add more (up to 5)"}</span>
+                    <select value="" onChange={(e) => e.target.value && setSeeds([...planned, e.target.value])}>
+                      <option value="">Choose a file to add…</option>
+                      {files.filter((f) => !planned.includes(f)).map((f) => <option key={f}>{f}</option>)}
+                    </select>
+                  </label>
+                </div>}
+                {target && <Plain title="Replay mode">
+                  This scenario replays commit <code>{target.slice(0, 9)}</code>
+                  {(() => { const c = history.find((h) => h.revision === target); return c ? <> (“{c.subject}”)</> : null; })()}. The forecast
+                  is made from the code just before it, starting from <code>{planned[0]}</code>, one of the files it changed.
+                  Afterwards you can reveal the other files it changed and see how many were found.{" "}
+                  <button className="link" type="button" onClick={stopReplay}>Stop replaying, use the latest code</button>
+                </Plain>}
                 <button
-                  className="secondary"
-                  onClick={() => {
+                  className="primary"
+                  disabled={busy || !planned[0]}
+                  onClick={forecast}
+                >
+                  {busy ? "Working it out…" : "Show what else may need changes"}
+                </button>
+                <details className="rd-more">
+                  <summary>More options (you can skip these)</summary>
+                  <label>
+                    Name for this practice run
+                    <input value={name} onChange={(e) => setName(e.target.value)} />
+                  </label>
+                  <label>
+                    <span>Files listed under “All details”: {k}<Info text="How many ranked files to display. The model ranks the top 100; this only changes how many you see." /></span>
+                    <input type="range" min="1" max="100" value={k} onChange={(e) => setK(+e.target.value)} />
+                  </label>
+                  {rankerPicker}
+                  {!target && <>
+                    <label>
+                      <span>Take the files from a git diff<Info text="Paste the output of git diff. Only the file names are used; the code itself is not changed or run." /></span>
+                      <textarea rows="4" value={diff} onChange={(e) => setDiff(e.target.value)} placeholder="Paste the output of git diff" />
+                    </label>
+                    <button
+                      type="button"
+                      className="secondary"
+                      onClick={() => {
                     const paths = [
                       ...new Set(
                         [...diff.matchAll(/^\+\+\+ b\/(.+)$/gm)].map(
@@ -628,108 +694,32 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                     );
                     if (!known.length) {
                       setError(
-                        "No changed Python files match this pinned source snapshot",
+                        "None of the files in this diff are Python files of this project. Paste the output of git diff from the project.",
                       );
                       return;
                     }
                     if (known.length > 5) {
-                      setError("Scenario limit is five seeds; narrow the diff");
+                      setError("A practice run can hold up to 5 files, and this diff has more. Remove some of them.");
                       return;
                     }
                     setSeeds(known);
                   }}
-                >
-                  Use changed files as seeds
-                </button>
-                <label>
-                  Scenario name
-                  <input
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-                </label>
-                <p>
-                  Seeds:{" "}
-                  {seeds.length
-                    ? seeds.join(" + ")
-                    : selected || "Select a file in the city"}
-                </p>
-                {seeds.map((s) => (
-                  <button
-                    className="secondary"
-                    key={s}
-                    disabled={!!target && seeds.length === 1}
-                    onClick={() => setSeeds(seeds.filter((v) => v !== s))}
-                  >
-                    Remove {s} ×
-                  </button>
-                ))}
-                <label>
-                  <span>Files to show<Info text="How many ranked files to display. The model ranks the top 100; this only changes how many you see." /></span>
-                  <input
-                    type="range"
-                    min="1"
-                    max="100"
-                    value={k}
-                    onChange={(e) => setK(+e.target.value)}
-                  />
-                  {k}
-                </label>
-                {target && <Plain title="Replay mode">
-                  This scenario replays commit <code>{target.slice(0, 9)}</code>
-                  {(() => { const c = history.find((h) => h.revision === target); return c ? <> (“{c.subject}”)</> : null; })()}. The forecast
-                  is made from the code just before it, starting from <code>{seeds[0] || selected}</code>, one of the files it changed.
-                  Afterwards you can reveal the other files it changed and see how many were found.{" "}
-                  <button className="link" type="button" onClick={stopReplay}>Stop replaying, use the latest code</button>
-                </Plain>}
-                <button
-                  className="primary"
-                  disabled={busy || (!selected && !seeds.length)}
-                  onClick={forecast}
-                >
-                  {busy ? "Forecast running…" : "Save & forecast scenario"}
-                </button>
-                <p className="result-note">
-                  Nothing in the project is edited. With several seeds, each seed gets its own forecast and the lists are merged; each
-                  seed's own list stays available below.
-                </p>
+>
+                      Use the files in this diff
+                    </button>
+                  </>}
+                </details>
               </section>
               {run && (
                 <>
-                  {run.results.length > 1 && (
-                    <label className="seed-inspection">
-                      Show the forecast of one changed file
-                      <select
-                        value={activeSeed}
-                        onChange={(e) => {
-                          const index = +e.target.value;
-                          setActiveSeed(index);
-                          setSelected(
-                            run.results[index].candidates[0]?.path ||
-                              run.request.seeds[index],
-                          );
-                          setEntity("");
-                        }}
-                      >
-                        {run.results.map((r, i) => (
-                          <option value={i} key={r.seed}>
-                            {r.seed}
-                          </option>
-                        ))}
-                      </select>
-                      <small>
-                        You changed several files, so there is one forecast for each. The merged list combines them; the city and the
-                        evidence below follow the file chosen here.
-                      </small>
-                    </label>
-                  )}
-
-                  {run.request.target && (
-                    <div className="evidence-panel">
-                      <p>
-                        Replay finished. The forecast was made without knowing what the commit changed. Press the button to
-                        compare it with what really happened.
-                      </p>
+                  <section className="analysis-panel">
+                    <h3><span className="rd-num">2</span> What else may need changes</h3>
+                    {!sameFiles && <p className="alert">You changed step 1. This answer is still for {run.request.seeds.map((p) => p.split("/").pop()).join(" + ")}; press the green button to update it.</p>}
+                    <RehearseAnswer run={run} />
+                    {run.request.target && (
+                      <div className="rd-replay">
+                        <h4>Was the guess right?</h4>
+                        <p>This was a real commit from the past, so the true answer is known. The guess was made without seeing it.</p>
                       <button
                         className="secondary"
                         onClick={async () => {
@@ -748,14 +738,65 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                       >
                         Reveal what the commit really changed
                       </button>
-                      {outcome && <OutcomeView outcome={outcome} shown={shown} k={k} />}
-                    </div>
+                        {outcome && <OutcomeView outcome={outcome} shown={shown} k={k} />}
+                      </div>
+                    )}
+                  </section>
+                  <details className="rd-section">
+                    <summary>All details: the map, the full list, the evidence and downloads</summary>
+                    <Plain>
+                      Everything behind the answer above. The map shows the changed file in white and the suggested files in amber. Under it
+                      is the full list; click a file there to see its code and why it was suggested.
+                    </Plain>
+                  {run.results.length > 1 && (
+                    <>
+                      <h4>One list for all the files you change</h4>
+                      <p className="v5-caption">
+                        Each file you change gets its own list. This table joins them: a file near the top of any list, or in several lists,
+                        comes first. The middle column shows its place in each list.
+                      </p>
+                      <MergedTable run={run} k={k} onPick={(r) => {
+                        const bestSeed = Object.entries(r.seed_ranks).sort((a, b) => a[1] - b[1])[0]?.[0];
+                        const index = run.results.findIndex((result) => result.seed === bestSeed);
+                        if (index >= 0) setActiveSeed(index);
+                        setSelected(r.path);
+                      }} />
+                    <label className="seed-inspection">
+                      The map and evidence below are for this changed file:
+                      <select
+                        value={activeSeed}
+                        onChange={(e) => {
+                          const index = +e.target.value;
+                          setActiveSeed(index);
+                          setSelected(
+                            run.results[index].candidates[0]?.path ||
+                              run.request.seeds[index],
+                          );
+                          setEntity("");
+                        }}
+                      >
+                        {run.results.map((r, i) => (
+                          <option value={i} key={r.seed}>
+                            {r.seed}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    </>
                   )}
-                  <p className="v5-caption">
-                    Saved as “{run.name}” · took {run.duration_seconds.toFixed(1)} s ·{" "}
-                    {run.results.length > 1 ? `${run.results.length} seeds, lists merged (reciprocal rank fusion)` : "one seed"} ·
-                    ranking values, not chances<Info text="The explore pages show ranking values: higher means more related. Calibrated chances are on Predict impact." />
-                  </p>
+                  <CodeMetropolis
+                    graph={displayGraph}
+                    selected={selected}
+                    onSelect={setSelected}
+                    onSelectEntity={setEntity}
+                    result={shown}
+                  />
+                  <ImpactResults
+                    key={run.id + activeSeed + k}
+                    result={shown}
+                    selectedPath={selected}
+                    onSelect={setSelected}
+                  />
                   <div className="filters">
                     <button
                       className="secondary"
@@ -776,47 +817,17 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                       Download as a web page (HTML)
                     </button>
                   </div>
-                  {run.results.length > 1 && (
-                    <>
-                      <h4>Merged list for all seeds</h4>
-                      <Plain>
-                        One forecast was made for each changed file; the table merges them. A file near the top of any list, or present
-                        in several lists, ranks high. The columns show where it stood in each separate list.
-                      </Plain>
-                      <MergedTable run={run} k={k} onPick={(r) => {
-                        const bestSeed = Object.entries(r.seed_ranks).sort((a, b) => a[1] - b[1])[0]?.[0];
-                        const index = run.results.findIndex((result) => result.seed === bestSeed);
-                        if (index >= 0) setActiveSeed(index);
-                        setSelected(r.path);
-                      }} />
-                    </>
-                  )}
-                  <CodeMetropolis
-                    graph={displayGraph}
-                    selected={selected}
-                    onSelect={setSelected}
-                    onSelectEntity={setEntity}
-                    result={shown}
-                  />
-                  <ImpactResults
-                    key={run.id + activeSeed + k}
-                    result={shown}
-                    selectedPath={selected}
-                    onSelect={setSelected}
-                  />
+                  </details>
                 </>
               )}
-              <section className="evidence-panel">
-                <h3>Saved scenarios: open or compare</h3>
+              <details className="rd-section" open={!!comparison || undefined}>
+                <summary>Earlier practice runs ({saved.filter((s) => s.request.repo === repo).length}): open or compare</summary>
                 <Plain>
-                  Every forecast is saved. <b>Open</b> brings one back; <b>Compare</b> puts it next to the current one: a flow chart shows how each file moved between the two rankings, and two cities show both forecasts with the
-                  same camera. Use it to compare two models, or two ways of making the same change.
+                  Every run is saved here. <b>Open</b> shows its answer again. <b>Compare</b> puts it next to the answer you have open now, for
+                  example to see whether changing file A affects more files than changing file B.
                 </Plain>
-                <p className="v5-caption">
-                  Comparison uses the first seed of each forecast. Scores are only directly comparable when both use the same seed and
-                  the same snapshot.
-                </p>
-                {!run && <p className="v5-caption">To compare, first run or open a forecast, then press Compare on another one.</p>}
+                {!run && <p className="v5-caption">To compare, first run or open one, then press Compare on another.</p>}
+                <div className="rd-savedlist">
                 {saved
                   .filter((s) => s.request.repo === repo)
                   .map((s) => (
@@ -838,14 +849,12 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                       </button>
                     </div>
                   ))}
+                </div>
                 {comparison && run && (
                   <>
-                    <p>
-                      {comparison.results[0].graph_revision ===
-                      result.graph_revision
-                        ? "Both forecasts read the same snapshot of the code, so the lists are directly comparable."
-                        : "The two forecasts read different snapshots of the code; compare them only loosely."}
-                    </p>
+                    <CompareAnswer left={run} right={comparison} />
+                    <details className="rd-more">
+                      <summary>Show the comparison as a chart and two maps</summary>
                     <RankFlow
                       left={run}
                       right={comparison}
@@ -876,9 +885,10 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                         </section>
                       ))}
                     </div>
+                    </details>
                   </>
                 )}
-              </section>
+              </details>
             </>
           )}
           {page === "Evolution Observatory" && (
@@ -891,7 +901,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                 It is the same way the model was tested in the study.
               </Plain>
               <div className="rd-steps">
-                {[["1", "Pick a past commit", "from the list below (newest first)."], ["2", "Forecast", "Rehearse a change opens with the code rewound and one changed file filled in; press Save & forecast."], ["3", "Reveal", "see which files the commit really changed and how many the forecast found."]].map(([n, h, d]) => (
+                {[["1", "Pick a past commit", "from the list below (newest first)."], ["2", "Forecast", "Rehearse a change opens with the code rewound and one changed file filled in; press the green button."], ["3", "Reveal", "see which files the commit really changed and how many the forecast found."]].map(([n, h, d]) => (
                   <div key={n} className="rd-step"><span className="step-n">{n}</span><div><strong>{h}</strong><p>{d}</p></div></div>
                 ))}
               </div>
@@ -1169,7 +1179,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
               </p>
             </section>
           )}
-          <section className="flight-recorder">
+          {page === "Settings & Provenance" && <section className="flight-recorder">
             <div className="section-heading">
               <h3>What the server just did</h3>
               <span className="snapshot-badge">LIVE SERVER LOG</span>
@@ -1198,7 +1208,7 @@ export default function Observatory({ repo, onJobs, onResearch, page: controlled
                   </li>
                 ))}
             </ol>
-          </section>
+          </section>}
         </>
       )}
       {!graph && !error && (
